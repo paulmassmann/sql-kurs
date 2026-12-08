@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SQL Selbstlernkurs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,11 +13,12 @@
   --panel:#161b22;--bg2:#0d1117;--green:#58a6ff;--ok:#3fb950;--bad:#f85149;
   --purple:#d2a8ff;--gold:#e3b341;--run:#238636;
   --mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box}
 :root{color-scheme:dark}
-html,body{height:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 var(--sans);overflow:hidden}
+html,body{height:100vh;height:100dvh}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 var(--sans);overflow:hidden;-webkit-text-size-adjust:100%}
 button{font-family:inherit}
 svg{display:block;flex-shrink:0}
 ::-webkit-scrollbar{width:10px;height:10px}
@@ -25,7 +26,7 @@ svg{display:block;flex-shrink:0}
 ::-webkit-scrollbar-track{background:transparent}
 
 /* Layout */
-.app{display:flex;height:100vh}
+.app{display:flex;height:100vh;height:100dvh}
 
 /* Sidebar */
 .side{width:290px;flex:0 0 290px;background:var(--panel);border-right:1px solid var(--line);
@@ -233,7 +234,7 @@ svg{display:block;flex-shrink:0}
 .completion p{margin:0 0 16px}
 
 /* Toast */
-.toast{position:fixed;bottom:20px;right:22px;padding:9px 13px;background:#21262d;color:var(--ink);
+.toast{position:fixed;bottom:calc(20px + var(--safe-b));right:22px;padding:9px 13px;background:#21262d;color:var(--ink);
   border:1px solid var(--line);border-radius:6px;font-size:12px;opacity:0;transition:opacity .18s;
   pointer-events:none;z-index:100;max-width:280px}
 .toast.show{opacity:1}
@@ -248,6 +249,79 @@ svg{display:block;flex-shrink:0}
   .topbar{padding:0 14px}
   .lesson-bar{padding:8px 14px}
   .crumbs{display:none}
+}
+
+/* ============================================================
+   iPAD / TABLET RESPONSIVE
+   ============================================================ */
+
+/* Safe-area unten an inneren Containern statt am .app,
+   damit die Sidebar vollständig bis zum Rand reicht */
+.nav{padding-bottom:calc(10px + var(--safe-b))}
+.sidefoot{padding-bottom:calc(12px + var(--safe-b))}
+.content{padding-bottom:var(--safe-b)}
+
+/* Tap-Highlight ausblenden (iOS) */
+@media (hover: none) {
+  * { -webkit-tap-highlight-color: transparent; }
+}
+
+/* Touch-Geräte: größere Ziele + Smooth-Scrolling */
+@media (hover: none) and (pointer: coarse) {
+  .btn,
+  .opt,
+  .subbtn,
+  .chapbtn,
+  .linkbtn,
+  .navtoggle,
+  .copybtn,
+  .step-head {
+    touch-action: manipulation;
+  }
+  .btn { min-height: 40px; padding-top: 9px; padding-bottom: 9px; }
+  .opt { min-height: 44px; padding: 12px 14px; }
+  .subbtn { min-height: 40px; padding-top: 10px; padding-bottom: 10px; }
+  .chapbtn { min-height: 40px; padding-top: 10px; padding-bottom: 10px; }
+  .navtoggle { width: 40px; height: 40px; }
+  .linkbtn { min-height: 32px; padding: 6px 2px; }
+  .copybtn { padding: 8px; opacity: .8; }
+  .step-head { min-height: 42px; }
+  .advance-btn { min-height: 42px; padding: 10px 18px; }
+  .txtin { font-size: 16px; } /* verhindert iOS-Zoom beim Fokus */
+
+  .nav, .content {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  /* Tap-Feedback statt :hover */
+  .btn:active { background: #30363d; border-color: #484f58; }
+  .btn-primary:active { background: #2ea043; border-color: #2ea043; }
+  .btn-tip:active { background: rgba(227,179,65,.12); border-color: rgba(227,179,65,.5); }
+  .btn-solution:active { background: rgba(88,166,255,.12); border-color: rgba(88,166,255,.5); }
+  .opt:active { background: #1c2128; border-color: #484f58; }
+  .subbtn:active { background: #1c2128; color: var(--ink); }
+  .chapbtn:active { background: #1c2128; color: var(--ink); }
+  .step-head:active { color: var(--ink); }
+
+  /* Copy-Button immer sichtbar (kein Hover auf Touch) */
+  .codeblock .copybtn { opacity: .75; }
+}
+
+/* iPad Landscape (ca. 1024px): Sidebar schlanker, etwas mehr Rand */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .side { width: 260px; flex-basis: 260px; }
+  .inner { padding: 20px 26px 70px; }
+  .lesson-bar { padding: 8px 26px; }
+}
+
+/* iPad Mini / iPad Portrait: Sidebar-Overlay etwas schmaler */
+@media (max-width: 900px) {
+  .side { width: 270px; flex-basis: 270px; }
+  .subbtn { padding-top: 9px; padding-bottom: 9px; }
+  .chapbtn { padding-top: 9px; padding-bottom: 9px; }
+  .opt { padding: 11px 13px; }
+  .navtoggle { font-size: 16px; }
 }
 </style>
 </head>
@@ -306,20 +380,6 @@ function icon(n,size=14){
 
 /* ==========================================================================
    ►►►  INHALTE — HIER TRÄGST DU DEINE KAPITEL EIN  ◄◄◄
-
-   chapters: [
-     { title: "1 · Kapitelname",
-       subs: [
-         { id: "eindeutige-id",
-           title: "1.1 Unterkapitelname",
-           blocks: [ ... ] }
-       ] }
-   ]
-
-   Block-Typen: goal, theory, syntax, quiz, task, check, tip, note,
-   deepen, summary, text, code.
-
-   Text: **fett**, `code`, Leerzeile = Absatz, "- " = Liste, "1. " = Nummernliste.
    ========================================================================== */
 const COURSE = {
   chapters: [
@@ -356,75 +416,7 @@ const COURSE = {
               text:"Die Bearbeitungszeit kann je nach Unterkapitel und deinem **individuellen Lerntempo** variieren. " +
                       "\n\n Plane **ausreichend Zeit** ein, um die Erklärungen durchzugehen und die Aufgaben selbstständig zu bearbeiten. " +
                       "\n\n Es empfiehlt sich, falls möglich, täglich ca. ein Kapitel innehalb von **0,5 - 2 Stunden** zu bearbeiten."
-            },
-            /*
-            { type:"quiz", title:"Quiz",
-              question:"Welche Aussage über Spalten und Zeilen ist richtig?",
-              options:[
-                { text:"Eine Spalte ist ein einzelner Datensatz.",
-                  feedback:"Nicht ganz — ein einzelner Datensatz ist eine **Zeile**." },
-                { text:"Eine Spalte beschreibt eine Eigenschaft, eine Zeile ist ein Datensatz.",
-                  correct:true,
-                  feedback:"Genau: Spalte = Attribut (Eigenschaft), Zeile = Datensatz (ein Objekt)." },
-                { text:"Jede Tabelle hat genau drei Spalten.",
-                  feedback:"Nein — die Anzahl der Spalten ergibt sich aus dem Datenmodell." }
-              ],
-              explanation:"Merke: **Spalte = Attribut**, **Zeile = Datensatz**."
-            },
-            { type:"syntax", title:"SQL-Syntax · CREATE TABLE",
-              text:"Mit `CREATE TABLE` legst du eine neue Tabelle an. Der allgemeine Aufbau:",
-              code:"CREATE TABLE tabellenname (\n  spalte1 TYP [einschraenkung],\n  spalte2 TYP [einschraenkung],\n  ...\n);",
-              note:"Ein konkretes Beispiel:\n\n```\nCREATE TABLE fach (\n  id INTEGER PRIMARY KEY,\n  bezeichnung TEXT NOT NULL\n);\n```\n\n`PRIMARY KEY` markiert den Primärschlüssel, `NOT NULL` verbietet leere Werte."
-            },
-            { type:"task", title:"Aufgabe 1", level:"Basis",
-              text:"Erstelle eine Tabelle `schueler` mit den Spalten:\n\n- `id` — ganze Zahl, Primärschlüssel\n- `vorname` — Text\n- `nachname` — Text\n- `klasse` — Text",
-              hint:"Beginne mit `CREATE TABLE schueler (` und beende den Befehl mit `);`. Jede Spalte braucht **einen Namen und einen Typ**, getrennt durch ein Komma.",
-              solution:"CREATE TABLE schueler (\n  id INTEGER PRIMARY KEY,\n  vorname TEXT,\n  nachname TEXT,\n  klasse TEXT\n);",
-              explain:"Wichtig: Der Primärschlüssel wird **direkt hinter den Typ** der Spalte `id` geschrieben. Die anderen drei Spalten brauchen keine Einschränkung. Vergiss das Semikolon am Ende nicht."
-            },
-            { type:"check", title:"Überprüfungsfrage",
-              question:"Wie viele Spalten hat die neu erstellte Tabelle `schueler`? (Zahl eingeben)",
-              accept:["4","vier"],
-              explanation:"Es sind **4 Spalten**: `id`, `vorname`, `nachname` und `klasse`."
-            },
-            { type:"check", title:"Überprüfungsfrage",
-              question:"Was passiert, wenn du in der Tabelle `schueler` zwei Zeilen mit derselben `id` einfügst?",
-              options:[
-                { text:"Beide Zeilen werden gespeichert.", feedback:"Nein — der Primärschlüssel muss eindeutig sein." },
-                { text:"Die Datenbank meldet einen Fehler und lehnt die zweite Zeile ab.", correct:true,
-                  feedback:"Richtig: `PRIMARY KEY` erzwingt Eindeutigkeit." },
-                { text:"Die erste Zeile wird automatisch überschrieben.", feedback:"Nein — es gibt eine Fehlermeldung, kein Überschreiben." }
-              ],
-              explanation:"Der Primärschlüssel ist **eindeutig und niemals NULL**."
-            },
-            { type:"deepen", title:"Thema vertiefen · Constraints",
-              text:"Neben `PRIMARY KEY` gibt es weitere Einschränkungen:\n\n- `NOT NULL` — Pflichtfeld\n- `UNIQUE` — jeder Wert nur einmal\n- `DEFAULT wert` — Standardwert\n- `AUTOINCREMENT` — automatisch hochzählen\n\nDu kannst sie kombinieren, z. B. `TEXT NOT NULL UNIQUE`.",
-              code:"CREATE TABLE fach (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  bezeichnung TEXT NOT NULL UNIQUE,\n  stunden INTEGER DEFAULT 2\n);"
-            },
-            { type:"task", title:"Aufgabe 2", level:"Vertiefung",
-              text:"Erstelle eine Tabelle `kurs` mit folgenden Spalten:\n\n- `id` — Primärschlüssel, zählt automatisch hoch\n- `titel` — Text, **Pflichtfeld**\n- `raum` — Text, darf leer sein",
-              hint:"`AUTOINCREMENT` steht **hinter** `PRIMARY KEY`. Ein Pflichtfeld markierst du mit `NOT NULL`.",
-              solution:"CREATE TABLE kurs (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  titel TEXT NOT NULL,\n  raum TEXT\n);",
-              explain:"`AUTOINCREMENT` vergibt automatisch die nächste Zahl. `NOT NULL` bei `titel` erzwingt eine Eingabe; `raum` bleibt optional."
-            },
-            { type:"check", title:"Überprüfungsfrage",
-              question:"Du willst verhindern, dass zwei Schüler dieselbe E-Mail haben, ohne dass die E-Mail der Primärschlüssel wird. Welche Einschränkung verwendest du?",
-              options:[
-                { text:"NOT NULL", feedback:"`NOT NULL` verhindert nur leere Werte." },
-                { text:"UNIQUE", correct:true, feedback:"Richtig: `UNIQUE` erlaubt beliebige Werte, aber jeden nur einmal." },
-                { text:"PRIMARY KEY", feedback:"Es gibt nur einen Primärschlüssel pro Tabelle — die `id` ist es schon." },
-                { text:"DEFAULT", feedback:"`DEFAULT` setzt nur einen Standardwert." }
-              ],
-              explanation:"`UNIQUE` = jeder Wert höchstens einmal."
-            },
-            { type:"summary", title:"Zusammenfassung",
-              points:[
-                "Eine Tabelle besteht aus **Spalten (Attribute)** und **Zeilen (Datensätze)**.",
-                "`CREATE TABLE name (spalte TYP, …);` legt eine Tabelle an.",
-                "Datentypen: `INTEGER`, `TEXT`, `REAL`.",
-                "`PRIMARY KEY` = eindeutig, nie NULL. `NOT NULL` = Pflichtfeld. `UNIQUE` = keine Doppelten. `DEFAULT` = Standardwert. `AUTOINCREMENT` = automatisch hochzählen."
-              ]
-            }*/
+            }
           ]
         },
         {
@@ -460,416 +452,92 @@ const COURSE = {
     {
       title: "2 Wdh. der Grundlagen",
       subs: [
-        {
-          id: "k2.1",
-          title: "2.1 Warum Datenbanksysteme",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k2.2",
-          title: "2.2 Datenbanken und DBMS",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k2.3",
-          title: "2.3 Aufbau relationaler Datenbanken",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k2.4",
-          title: "2.4 Klassen, Objekte, Attribute",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k2.5",
-          title: "2.5 SQL Grundlagen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k2.6",
-          title: "2.6 Einführung in unsere Datenbank",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k2.7",
-          title: "2.7 Kapitelzusammenfassung",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        }
+        { id: "k2.1", title: "2.1 Warum Datenbanksysteme", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k2.2", title: "2.2 Datenbanken und DBMS", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k2.3", title: "2.3 Aufbau relationaler Datenbanken", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k2.4", title: "2.4 Klassen, Objekte, Attribute", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k2.5", title: "2.5 SQL Grundlagen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k2.6", title: "2.6 Einführung in unsere Datenbank", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k2.7", title: "2.7 Kapitelzusammenfassung", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] }
       ]
     },
     {
       title: "3. Klassen und Tabellen",
       subs: [
-        {
-          id: "k3.1",
-          title: "3.1 Klassen planen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k3.2",
-          title: "3.2 Attribute und Datentypen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k3.3",
-          title: "3.3 Tabellen erstellen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k3.4",
-          title: "3.4 Tabellen verändern",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k3.5",
-          title: "3.5 Tabellen löschen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k3.6",
-          title: "3.6 Kapitelzusammenfassung",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        }
+        { id: "k3.1", title: "3.1 Klassen planen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k3.2", title: "3.2 Attribute und Datentypen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k3.3", title: "3.3 Tabellen erstellen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k3.4", title: "3.4 Tabellen verändern", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k3.5", title: "3.5 Tabellen löschen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k3.6", title: "3.6 Kapitelzusammenfassung", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] }
       ]
     },
     {
       title: "4. Objekte und Datensätze",
       subs: [
-        {
-          id: "k4.1",
-          title: "4.1 Objekte verstehen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k4.2",
-          title: "4.2 Datensätze einfügen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k4.3",
-          title: "4.3 Datensätze verändern",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k4.4",
-          title: "4.4 Datensätze löschen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k4.5",
-          title: "4.5 Datensätze abfragen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k4.6",
-          title: "4.6 Datensätze filtern",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k4.7",
-          title: "4.7 Datensätze sortieren",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k4.8",
-          title: "4.8 Kapitelzusammenfassung",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        }
+        { id: "k4.1", title: "4.1 Objekte verstehen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k4.2", title: "4.2 Datensätze einfügen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k4.3", title: "4.3 Datensätze verändern", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k4.4", title: "4.4 Datensätze löschen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k4.5", title: "4.5 Datensätze abfragen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k4.6", title: "4.6 Datensätze filtern", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k4.7", title: "4.7 Datensätze sortieren", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k4.8", title: "4.8 Kapitelzusammenfassung", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] }
       ]
     },
     {
       title: "5. Beziehungen",
       subs: [
-        {
-          id: "k5.1",
-          title: "5.1 Wann brauchen wir Beziehungen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k5.2",
-          title: "5.2 Was sind Beziehungen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k5.3",
-          title: "5.3 Was sind Kardinalitäten",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k5.4",
-          title: "5.4 Beziehungstypen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k5.5",
-          title: "5.5 Von Kardinalität zu Beziehungstyp",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k5.6",
-          title: "5.6 Fremdschlüssel",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k5.7",
-          title: "5.7 1:1 Beziehungen umsetzen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k5.8",
-          title: "5.8 1:n Beziehungen umsetzen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k5.9",
-          title: "5.9 n:m Beziehungen umsetzen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k5.10",
-          title: "5.10 Tabellen zusammenführen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k5.11",
-          title: "5.11 Kapitelzusammenfassung",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        }
+        { id: "k5.1", title: "5.1 Wann brauchen wir Beziehungen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k5.2", title: "5.2 Was sind Beziehungen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k5.3", title: "5.3 Was sind Kardinalitäten", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k5.4", title: "5.4 Beziehungstypen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k5.5", title: "5.5 Von Kardinalität zu Beziehungstyp", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k5.6", title: "5.6 Fremdschlüssel", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k5.7", title: "5.7 1:1 Beziehungen umsetzen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k5.8", title: "5.8 1:n Beziehungen umsetzen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k5.9", title: "5.9 n:m Beziehungen umsetzen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k5.10", title: "5.10 Tabellen zusammenführen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k5.11", title: "5.11 Kapitelzusammenfassung", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] }
       ]
     },
     {
       title: "6. Redundanzen und Anomalien",
       subs: [
-        {
-          id: "k6.1",
-          title: "6.1 Warum keine große Tabelle?",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k6.2",
-          title: "6.2 Redundanzen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k6.3",
-          title: "6.3 Anomalien",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k6.4",
-          title: "6.4 Einfügeanomalien",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k6.5",
-          title: "6.5 Änderungsanomalien",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k6.6",
-          title: "6.6 Löschanomalien",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k6.7",
-          title: "6.7 Redundanzen vermeiden",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k6.8",
-          title: "6.8 Kapitelzusammenfassung",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
+        { id: "k6.1", title: "6.1 Warum keine große Tabelle?", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k6.2", title: "6.2 Redundanzen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k6.3", title: "6.3 Anomalien", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k6.4", title: "6.4 Einfügeanomalien", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k6.5", title: "6.5 Änderungsanomalien", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k6.6", title: "6.6 Löschanomalien", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k6.7", title: "6.7 Redundanzen vermeiden", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k6.8", title: "6.8 Kapitelzusammenfassung", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] }
       ]
     },
     {
       title: "7. Vertiefung",
       subs: [
-        {
-          id: "k7.1",
-          title: "7.1 Einführung in eine neue Situation",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k7.2",
-          title: "7.2 Datenbank modellieren",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k7.3",
-          title: "7.3 Tabellen und Datensätze verwalten",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k7.4",
-          title: "7.4 Daten abfragen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k7.5",
-          title: "7.5 komplexe Beziehungen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k7.6",
-          title: "7.6 Fehler erkennen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k7.8",
-          title: "7.8 Kapitelzusammenfassung",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        }
+        { id: "k7.1", title: "7.1 Einführung in eine neue Situation", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k7.2", title: "7.2 Datenbank modellieren", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k7.3", title: "7.3 Tabellen und Datensätze verwalten", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k7.4", title: "7.4 Daten abfragen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k7.5", title: "7.5 komplexe Beziehungen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k7.6", title: "7.6 Fehler erkennen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k7.8", title: "7.8 Kapitelzusammenfassung", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] }
       ]
     },
     {
       title: "8. Abschluss des Kurses",
       subs: [
-        {
-          id: "k8.1",
-          title: "8.1 Überblick über alle Themen",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k8.2",
-          title: "8.2 Überblick über alle SQL-Befehle",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k8.3",
-          title: "8.3 Wichtige Zusammenhänge",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k8.4",
-          title: "8.4 Typische Fehler vermeiden",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k8.5",
-          title: "8.5 Abschlussquiz",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k8.6",
-          title: "8.6 Tipps zur Problemlösung",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
-        {
-          id: "k8.7",
-          title: "8.7 Abschluss",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
-          ]
-        },
+        { id: "k8.1", title: "8.1 Überblick über alle Themen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k8.2", title: "8.2 Überblick über alle SQL-Befehle", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k8.3", title: "8.3 Wichtige Zusammenhänge", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k8.4", title: "8.4 Typische Fehler vermeiden", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k8.5", title: "8.5 Abschlussquiz", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k8.6", title: "8.6 Tipps zur Problemlösung", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        { id: "k8.7", title: "8.7 Abschluss", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] }
       ]
-    },
+    }
   ]
 };
 
