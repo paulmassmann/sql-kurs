@@ -331,11 +331,33 @@ const COURSE = {
           title: "1.1 Wie dieser Selbstlernkurs funktioniert",
           blocks: [
             { type:"goal", title:"Ziel",
-              text:"Eine Datenbank ist nur so gut wie ihr Modell. Bevor du irgendetwas speichern kannst, musst du festlegen, **welche Tabellen** es gibt und **welche Spalten** sie haben.\n\nIn der Schulaufgabe bekommst du ein Datenmodell (z. B. als ER-Diagramm oder als Tabelle) und musst es in SQL übersetzen — genau das übst du hier."
+              text:"\n" +
+                      "In diesem Kurs beschäftigst du dich mit **relationalen Datenbanken** und **SQL** (=Structured Query Language). " +
+                      "\n\n Du lernst, wie Datenbanken aufgebaut sind, wie Tabellen miteinander zusammenhängen " +
+                      "und wie du Daten mithilfe von SQL erstellen, verwalten und abfragen kannst. " +
+                      "\n\n Mit Erklärungen und praktischen Aufgaben, welche du direkt in der **SQL-IDE** bearbeitest, " +
+                      "kannst du dein Wissen direkt anwenden und dich Schritt für Schritt auf die Kurzarbeit vorbereiten."
             },
-            { type:"theory", title:"Theorie · Vom Modell zur Tabelle",
-              text:"Eine Tabelle besteht aus **Zeilen** (Datensätzen) und **Spalten** (Attributen). Jede Spalte hat einen **Namen** und einen **Datentyp**.\n\nBeim Entwerfen gehst du immer in derselben Reihenfolge vor:\n\n1. **Entitäten sammeln:** Welche Dinge kommen in der Aufgabe vor? (Schüler, Klasse, Fach …) → je Entität eine Tabelle.\n2. **Attribute sammeln:** Welche Eigenschaften hat eine Entität? → das werden die Spalten.\n3. **Datentypen festlegen:** Zahlen → `INTEGER`, Text → `TEXT`, Kommazahlen → `REAL`.\n4. **Schlüssel bestimmen:** Welche Spalte identifiziert eine Zeile eindeutig? → Primärschlüssel.\n\nGrundsatz: Jede Information wird **nur einmal** gespeichert (Redundanz vermeiden)."
+            { type:"theory", title:"Aufbau dieses Kurses",
+              text:"Dieser Kurs ist in mehrere **Kapitel** unterteilt, die aufeinander aufbauen. \n\n Jedes Kapitel besteht aus verschiedenen **Unterkapiteln**, " +
+                      "die jeweils einen bestimmten Bereich behandeln und kurze Erklärungen, Beispiele oder Aufgaben enthalten." +
+                      "\n\n So kannst du dir die Inhalte **Schritt für Schritt** erarbeiten und dein Wissen direkt in der **SQL-IDE** anwenden."
             },
+            { type:"theory", title:"Aufbau des Lernmaterials",
+              text:"Jedes Unterkapitel ist in mehrere **Abschnitte** gegliedert:\n\n" +
+                      "- **Einführung:** Lernziel und Hintergrund des Themas.\n\n" +
+                      "- **Theorie:** Verständliche Erklärungen und Beispiele zur SQL-Syntax.\n\n" +
+                      "- **Quiz:** zum Überprüfen des Verständnisses.\n\n" +
+                      "- **Aufgaben:** verschiedene Aufgabenstellungen zum selbstständigen Anwenden in der SQL-IDE des Gelernten mit anschließender Kontrollfrage und Lösung.\n\n" +
+                      "- **Vertiefung:** Schwierigere Aufgaben, um Gelerntes auf andere Situationen zu übertragen.\n\n" +
+                      "- **Zusammenfassung:** Die wichtigsten Inhalte auf einen Blick."
+            },
+            { type:"theory", title:"Bearbeitungsdauer",
+              text:"Die Bearbeitungszeit kann je nach Unterkapitel und deinem **individuellen Lerntempo** variieren. " +
+                      "\n\n Plane **ausreichend Zeit** ein, um die Erklärungen durchzugehen und die Aufgaben selbstständig zu bearbeiten. " +
+                      "\n\n Es empfiehlt sich, falls möglich, täglich ca. ein Kapitel innehalb von **0,5 - 2 Stunden** zu bearbeiten."
+            },
+            /*
             { type:"quiz", title:"Quiz",
               question:"Welche Aussage über Spalten und Zeilen ist richtig?",
               options:[
@@ -402,22 +424,35 @@ const COURSE = {
                 "Datentypen: `INTEGER`, `TEXT`, `REAL`.",
                 "`PRIMARY KEY` = eindeutig, nie NULL. `NOT NULL` = Pflichtfeld. `UNIQUE` = keine Doppelten. `DEFAULT` = Standardwert. `AUTOINCREMENT` = automatisch hochzählen."
               ]
-            }
+            }*/
           ]
         },
         {
           id: "k1.2",
-          title: "1.2 Aufbau des Kurses",
+          title: "1.2 Einführung in die SQL IDE",
           blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." },
-            { type:"theory", title:"Theorie", text:"Platzhalter — Erklärung des Ansatzes (ohne SQL)." }
-          ]
-        },
-        {
-          id: "k1.3",
-          title: "1.3 Einführung in die SQL IDE",
-          blocks: [
-            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+            { type:"theory", title:"Die SQL-IDE",
+              text:"Für die praktischen Aufgaben nutzt du die verlinkte online **SQL-IDE**. " +
+                      "\n\n Diese stellt dir eine **Entwicklungsumgebung** bereit, in der du **Datenbanken verwalten** und eigene SQL-Abfragen schreiben und ausführen kannst. " +
+                      "\n\n Stelle beim Verwenden der IDE sicher, dass du die **der Aufgabe entsprechende Datenbank** importiert hast. Wir werden hauptsächlich mit der Datenbank `schule.sqlite` arbeiten" +
+                      "\n\n Die IDE erreichst du über folgenden Link: **https://paulmassmann.github.io/sql-playground/**"
+            },
+            { type:"theory", title:"Aufbau der SQL-IDE",
+              text:"Auf den ersten Blick kann die SQL-IDE überwältigend aussehen, allerdings ist sie übersichtlich in mehrere Bereiche unterteilt:" +
+                      "\n\n- **Seitenleiste** (links): Hier siehst du die geöffnete Datenbank und ihre Tabellenschema und dessen Attribute. Außerdem kannst du hier eine Datenbank öffnen." +
+                      "\n\n- **Menüleiste** (oben): Über die drei Ansichten **Editor, Tabellendaten und Beziehungen** kannst du zwischen den verschiedenen Arbeitsbereichen wechseln. Ganz rechts findest du außerdem die Möglichkeit, deine Datenbank zu exportieren." +
+                      "\n\n- **Arbeitsbereich** (rechts): Hier befindet sich der eigentliche Arbeitsbereich. Im Editor schreibst du deine SQL-Abfragen und führst diese aus. Darunter werden die Ergebnisse angezeigt. Je nach ausgewählter Ansicht siehst du dort stattdessen Tabellendaten oder eine Visualisierung der Beziehungen zwischen Tabellen. " +
+                      "\n\n Schau dir den Aufbau der IDE gerne in Ruhe an: **https://paulmassmann.github.io/sql-playground/**"
+            },
+            { type:"theory", title:"Fehlerbehebungen und sonstige Probleme",
+              text:"Wenn du auf **Fehler** stößt, **nicht weiterkommst** oder etwas **nicht verstehst**, ist das kein Problem. " +
+                      "\n\n Lies dir die Erklärung noch einmal durch und **überprüfe deine Eingaben**. Versuche, den Fehler **selbst zu finden** oder nutze KI um dit Fehler zu erklären. " +
+                      "\n\n Wenn du trotzdem nicht weiterkommst, kannst du **jederzeit nachfragen** oder dir Hilfe holen."
+            },
+            { type:"theory", title:"Viel Erfolg",
+              text:"Jetzt weißt du, wie dieser Selbstlernkurs aufgebaut ist und wie du mit den Lernmaterialien und der SQL-IDE arbeitest. " +
+                      "\n\n Damit bist du bereit, loszulegen. **Viel Erfolg** beim Lernen und bei der Vorbereitung auf die Kurzarbeit. "
+            },
           ]
         }
       ]
@@ -427,14 +462,49 @@ const COURSE = {
       subs: [
         {
           id: "k2.1",
-          title: "2.1 SELECT, WHERE, ORDER BY",
+          title: "2.1 Warum Datenbanksysteme",
           blocks: [
             { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
           ]
         },
         {
           id: "k2.2",
-          title: "2.2 Tabellen verknüpfen (JOIN)",
+          title: "2.2 Datenbanken und DBMS",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k2.3",
+          title: "2.3 Aufbau relationaler Datenbanken",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k2.4",
+          title: "2.4 Klassen, Objekte, Attribute",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k2.5",
+          title: "2.5 SQL Grundlagen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k2.6",
+          title: "2.6 Einführung in unsere Datenbank",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k2.7",
+          title: "2.7 Kapitelzusammenfassung",
           blocks: [
             { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
           ]
@@ -446,7 +516,42 @@ const COURSE = {
       subs: [
         {
           id: "k3.1",
-          title: "3.1 INSERT, UPDATE, DELETE",
+          title: "3.1 Klassen planen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k3.2",
+          title: "3.2 Attribute und Datentypen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k3.3",
+          title: "3.3 Tabellen erstellen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k3.4",
+          title: "3.4 Tabellen verändern",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k3.5",
+          title: "3.5 Tabellen löschen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k3.6",
+          title: "3.6 Kapitelzusammenfassung",
           blocks: [
             { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
           ]
@@ -458,7 +563,56 @@ const COURSE = {
       subs: [
         {
           id: "k4.1",
-          title: "4.1 INSERT, UPDATE, DELETE",
+          title: "4.1 Objekte verstehen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k4.2",
+          title: "4.2 Datensätze einfügen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k4.3",
+          title: "4.3 Datensätze verändern",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k4.4",
+          title: "4.4 Datensätze löschen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k4.5",
+          title: "4.5 Datensätze abfragen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k4.6",
+          title: "4.6 Datensätze filtern",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k4.7",
+          title: "4.7 Datensätze sortieren",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k4.8",
+          title: "4.8 Kapitelzusammenfassung",
           blocks: [
             { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
           ]
@@ -470,7 +624,77 @@ const COURSE = {
       subs: [
         {
           id: "k5.1",
-          title: "5.1 INSERT, UPDATE, DELETE",
+          title: "5.1 Wann brauchen wir Beziehungen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k5.2",
+          title: "5.2 Was sind Beziehungen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k5.3",
+          title: "5.3 Was sind Kardinalitäten",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k5.4",
+          title: "5.4 Beziehungstypen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k5.5",
+          title: "5.5 Von Kardinalität zu Beziehungstyp",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k5.6",
+          title: "5.6 Fremdschlüssel",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k5.7",
+          title: "5.7 1:1 Beziehungen umsetzen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k5.8",
+          title: "5.8 1:n Beziehungen umsetzen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k5.9",
+          title: "5.9 n:m Beziehungen umsetzen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k5.10",
+          title: "5.10 Tabellen zusammenführen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k5.11",
+          title: "5.11 Kapitelzusammenfassung",
           blocks: [
             { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
           ]
@@ -482,11 +706,60 @@ const COURSE = {
       subs: [
         {
           id: "k6.1",
-          title: "6.1 INSERT, UPDATE, DELETE",
+          title: "6.1 Warum keine große Tabelle?",
           blocks: [
             { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
           ]
-        }
+        },
+        {
+          id: "k6.2",
+          title: "6.2 Redundanzen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k6.3",
+          title: "6.3 Anomalien",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k6.4",
+          title: "6.4 Einfügeanomalien",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k6.5",
+          title: "6.5 Änderungsanomalien",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k6.6",
+          title: "6.6 Löschanomalien",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k6.7",
+          title: "6.7 Redundanzen vermeiden",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k6.8",
+          title: "6.8 Kapitelzusammenfassung",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
       ]
     },
     {
@@ -494,7 +767,49 @@ const COURSE = {
       subs: [
         {
           id: "k7.1",
-          title: "7.1 INSERT, UPDATE, DELETE",
+          title: "7.1 Einführung in eine neue Situation",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k7.2",
+          title: "7.2 Datenbank modellieren",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k7.3",
+          title: "7.3 Tabellen und Datensätze verwalten",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k7.4",
+          title: "7.4 Daten abfragen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k7.5",
+          title: "7.5 komplexe Beziehungen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k7.6",
+          title: "7.6 Fehler erkennen",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k7.8",
+          title: "7.8 Kapitelzusammenfassung",
           blocks: [
             { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
           ]
@@ -502,15 +817,57 @@ const COURSE = {
       ]
     },
     {
-      title: "8. Zusammenfassung",
+      title: "8. Abschluss des Kurses",
       subs: [
         {
           id: "k8.1",
-          title: "8.1 INSERT, UPDATE, DELETE",
+          title: "8.1 Überblick über alle Themen",
           blocks: [
             { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
           ]
-        }
+        },
+        {
+          id: "k8.2",
+          title: "8.2 Überblick über alle SQL-Befehle",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k8.3",
+          title: "8.3 Wichtige Zusammenhänge",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k8.4",
+          title: "8.4 Typische Fehler vermeiden",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k8.5",
+          title: "8.5 Abschlussquiz",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k8.6",
+          title: "8.6 Tipps zur Problemlösung",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k8.7",
+          title: "8.7 Abschluss",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
       ]
     },
   ]
