@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL Selbstlernkurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#e6edf3;--muted:#8b949e;--line:#30363d;--paper:#0d1117;
+  --panel:#161b22;--bg2:#0d1117;--green:#58a6ff;--ok:#3fb950;--bad:#f85149;
+  --purple:#d2a8ff;--gold:#e3b341;--run:#238636;
+  --mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;
+}
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 var(--sans);overflow:hidden}
+button{font-family:inherit}
+svg{display:block;flex-shrink:0}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#30363d;border-radius:6px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* Layout */
+.app{display:flex;height:100vh}
+
+/* Sidebar */
+.side{width:290px;flex:0 0 290px;background:var(--panel);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;min-height:0;z-index:40}
+.sidehead{padding:16px 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font:500 14px var(--mono);letter-spacing:-.2px;color:var(--ink)}
+.logo{width:26px;height:26px;border-radius:7px;background:var(--run);display:grid;place-items:center;color:#fff;flex-shrink:0}
+.course-sub{color:var(--muted);font-size:11.5px;margin-top:6px;padding-left:35px;line-height:1.45}
+.nav{flex:1;overflow-y:auto;padding:10px 8px;min-height:0;scrollbar-gutter:stable}
+.chap{margin-bottom:2px}
+.chapbtn{width:100%;display:flex;align-items:center;gap:6px;background:transparent;border:0;color:var(--muted);
+  padding:8px 10px;border-radius:6px;font:600 11px var(--mono);letter-spacing:.4px;
+  cursor:pointer;text-align:left}
+.chapbtn:hover{background:#1c2128;color:var(--ink)}
+.chapbtn.locked{opacity:.45}
+.chapbtn .chev{transition:transform .15s;display:flex;color:#6e7681;flex-shrink:0}
+.chapbtn.open .chev{transform:rotate(90deg)}
+.chapbtn .ctitle{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chapcount{font:10px var(--mono);color:#6e7681;flex-shrink:0}
+.chapbtn.complete .chapcount{color:var(--ok)}
+.sublist{display:none;padding:2px 0 6px}
+.sublist.open{display:block}
+.subbtn{width:100%;display:flex;gap:8px;align-items:flex-start;background:transparent;border:0;
+  padding:7px 10px 7px 24px;color:var(--muted);text-align:left;cursor:pointer;
+  font:13px/1.45 var(--sans);border-radius:6px;transition:background .12s,color .12s}
+.subbtn:hover{background:#1c2128;color:var(--ink)}
+.subbtn.active{background:rgba(88,166,255,.12);color:var(--ink)}
+.subbtn.locked{opacity:.4;cursor:not-allowed}
+.subbtn.locked:hover{background:transparent;color:var(--muted)}
+.subbtn .num{font:10.5px var(--mono);color:#6e7681;flex-shrink:0;padding-top:2px}
+.subbtn.active .num{color:var(--green)}
+.subbtn .stitle{flex:1}
+.subbtn .doneico{color:var(--ok);padding-top:1px;flex-shrink:0;display:flex}
+.subbtn .lockico{color:#6e7681;padding-top:1px;flex-shrink:0;display:flex}
+.sidefoot{border-top:1px solid var(--line);padding:12px 16px;flex-shrink:0}
+.pmeta{display:flex;justify-content:space-between;align-items:center;
+  font:11px var(--mono);color:var(--muted);margin-bottom:8px}
+.linkbtn{background:transparent;border:0;color:#6e7681;font:11px var(--mono);cursor:pointer;padding:0}
+.linkbtn:hover{color:var(--bad)}
+.pbar{height:3px;background:#21262d;border-radius:2px;overflow:hidden}
+.pbar>div{height:100%;width:0;background:var(--ok);transition:width .25s;
+  box-shadow:0 0 8px rgba(63,185,80,.35)}
+
+/* Main */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
+.topbar{height:56px;flex-shrink:0;border-bottom:1px solid var(--line);display:flex;align-items:center;
+  gap:12px;padding:0 22px;background:var(--panel)}
+.navtoggle{display:none;background:transparent;border:1px solid var(--line);color:var(--ink);
+  border-radius:6px;width:30px;height:30px;align-items:center;justify-content:center;
+  cursor:pointer;font-size:14px;flex-shrink:0}
+.tb-left{min-width:0;flex:1}
+.crumbs{font:10.5px var(--mono);color:var(--green);letter-spacing:.4px;margin-bottom:1px;
+  text-transform:uppercase;opacity:.85}
+.topbar h1{font-size:14px;margin:0;font-weight:600;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+
+/* Lektions-Fortschritt */
+.lesson-bar{flex-shrink:0;background:var(--panel);border-bottom:1px solid var(--line);
+  padding:9px 22px;display:none}
+.lesson-bar.on{display:block}
+.lesson-inner{max-width:760px;margin:0 auto;display:flex;gap:5px}
+.seg{flex:1;height:8px;background:#21262d;border-radius:99px;overflow:hidden}
+.seg>i{display:block;height:100%;width:100%;background:var(--ok);border-radius:99px;
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.seg.done>i{transform:scaleX(1);box-shadow:0 0 8px rgba(63,185,80,.45)}
+
+.content{flex:1;overflow-y:auto;min-height:0;scrollbar-gutter:stable}
+.inner{max-width:760px;margin:0 auto;padding:22px 22px 80px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--line);background:#21262d;color:var(--ink);
+  padding:7px 13px;border-radius:6px;font:500 12px var(--sans);cursor:pointer;
+  transition:background .12s,border-color .12s,color .12s;white-space:nowrap}
+.btn:hover{background:#30363d;border-color:#484f58}
+.btn-primary{background:var(--run);border-color:var(--run);color:#fff;font-weight:600}
+.btn-primary:hover{background:#2ea043;border-color:#2ea043;
+  box-shadow:0 0 0 3px rgba(35,134,54,.25)}
+
+/* Farbige Sekundär-Buttons */
+.btn-tip{color:var(--gold);border-color:rgba(227,179,65,.3);background:rgba(227,179,65,.06)}
+.btn-tip:hover{background:rgba(227,179,65,.12);border-color:rgba(227,179,65,.5);color:var(--gold)}
+.btn-solution{color:var(--green);border-color:rgba(88,166,255,.3);background:rgba(88,166,255,.06)}
+.btn-solution:hover{background:rgba(88,166,255,.12);border-color:rgba(88,166,255,.5);color:var(--green)}
+
+/* Blocks */
+.block{border:1px solid var(--line);border-radius:6px;background:var(--panel);
+  padding:14px 16px;margin-bottom:12px;transition:border-color .15s}
+.block-goal{border-color:rgba(227,179,65,.22)}
+.block-theory,.block-summary{border-color:rgba(63,185,80,.18)}
+.block-syntax,.block-task{border-color:rgba(88,166,255,.22)}
+.block-quiz,.block-check,.block-deepen{border-color:rgba(210,168,255,.2)}
+
+/* Block-Label als farbige Pille */
+.block-label{display:inline-flex;align-items:center;gap:6px;
+  font:700 10.5px var(--mono);letter-spacing:.5px;text-transform:uppercase;
+  padding:4px 10px;border-radius:5px;margin-bottom:11px;
+  background:#21262d;color:var(--muted)}
+.block-label .bi{display:flex;flex-shrink:0;color:inherit}
+.block-label .meta{color:inherit;opacity:.6;font-weight:500;margin-left:2px}
+.block-label.goal{background:rgba(227,179,65,.15);color:var(--gold)}
+.block-label.theory,.block-label.summary{background:rgba(63,185,80,.15);color:var(--ok)}
+.block-label.syntax,.block-label.task{background:rgba(88,166,255,.15);color:var(--green)}
+.block-label.quiz,.block-label.check,.block-label.deepen{background:rgba(210,168,255,.15);color:var(--purple)}
+
+.btext{font-size:13.5px;line-height:1.7;color:#c9d1d9}
+.btext p{margin:0 0 9px}
+.btext p:last-child{margin-bottom:0}
+.btext ul,.btext ol{margin:0 0 9px;padding-left:20px}
+.btext li{margin-bottom:4px}
+.btext strong{color:var(--ink)}
+.inline{font:12px var(--mono);background:#21262d;padding:1px 5px;border-radius:3px;color:#79c0ff}
+.slist{margin:0;padding-left:18px;font-size:13.5px;line-height:1.7;color:#c9d1d9}
+.slist li{margin-bottom:5px}
+.slist li::marker{color:var(--ok)}
+
+/* Code */
+.codeblock{position:relative;background:#0b1017;border:1px solid var(--line);
+  border-radius:6px;padding:12px 14px;overflow-x:auto;margin:10px 0}
+.codeblock code{font:12.5px/1.7 var(--mono);color:#c9d1d9;white-space:pre;display:block}
+.codeblock .k{color:#ff7b72}.codeblock .s{color:#a5d6ff}.codeblock .n{color:#79c0ff}.codeblock .c{color:#8b949e}
+.copybtn{position:absolute;top:6px;right:6px;background:transparent;border:1px solid transparent;
+  color:var(--muted);border-radius:4px;padding:4px;cursor:pointer;opacity:0;transition:opacity .12s;display:flex}
+.codeblock:hover .copybtn{opacity:.8}
+.copybtn:hover{opacity:1;border-color:var(--line);background:#21262d}
+.copybtn.ok{color:var(--ok);opacity:1}
+
+/* Callouts mit Icon */
+.callout{display:flex;gap:10px;align-items:flex-start;
+  border:1px solid var(--line);border-radius:6px;padding:11px 13px;margin:10px 0;
+  font-size:13px;line-height:1.65;color:#c9d1d9;background:var(--bg2)}
+.callout .ci{display:flex;flex-shrink:0;padding-top:2px;color:var(--muted)}
+.callout .ci.gold{color:var(--gold)}
+.callout .ci.blue{color:var(--green)}
+.callout .cbody{flex:1;min-width:0}
+.callout .cbody p{margin:0 0 7px}
+.callout .cbody p:last-child{margin-bottom:0}
+.callout .cbody ul,.callout .cbody ol{margin:0 0 7px;padding-left:18px}
+.callout .cbody li{margin-bottom:4px}
+.callout .cbody code.inline{background:#21262d}
+
+/* Quiz */
+.opts{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--bg2);
+  border:1px solid var(--line);border-radius:6px;padding:9px 12px;color:var(--ink);
+  font:13px/1.55 var(--sans);cursor:pointer;width:100%;transition:border-color .12s,background .12s}
+.opt:hover{border-color:#484f58;background:#1c2128}
+.opt .box{width:14px;height:14px;border:1.5px solid #484f58;border-radius:50%;flex-shrink:0;margin-top:3px;transition:.12s}
+.opt.sel{border-color:var(--green);background:rgba(88,166,255,.06)}
+.opt.sel .box{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 3px var(--bg2)}
+.opt.correct{border-color:var(--ok);background:rgba(63,185,80,.1)}
+.opt.correct .box{border-color:var(--ok);background:var(--ok);box-shadow:inset 0 0 0 3px var(--bg2)}
+.opt.wrong{border-color:var(--bad);background:rgba(248,81,73,.08)}
+.opt.wrong .box{border-color:var(--bad);background:var(--bad);box-shadow:inset 0 0 0 3px var(--bg2)}
+.bactions{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.inputrow{margin:12px 0}
+.txtin{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:6px;
+  padding:10px 12px;color:var(--ink);font:13px var(--mono);outline:0}
+.txtin:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(88,166,255,.15)}
+.txtin.ok{border-color:var(--ok)}
+.feedback{margin-top:10px}
+.fb{border-radius:6px;padding:11px 13px;font-size:13px;line-height:1.65;border:1px solid}
+.fb p{margin:5px 0 0}
+.fb strong{display:block;margin-bottom:2px;font-size:13px}
+.fb.ok{border-color:rgba(63,185,80,.5);background:rgba(63,185,80,.1);color:#b7f0c0}
+.fb.ok strong{color:var(--ok)}
+.fb.bad{border-color:rgba(248,81,73,.5);background:rgba(248,81,73,.08);color:#ffc4c0}
+.fb.bad strong{color:var(--bad)}
+.fb.warn{border-color:var(--line);background:var(--bg2);color:var(--muted)}
+
+/* Solution */
+.hidden{display:none}
+.solbox{margin-top:10px;border:1px solid rgba(88,166,255,.25);border-radius:6px;padding:12px;background:var(--bg2)}
+.sollabel{font:700 10px var(--mono);letter-spacing:.7px;text-transform:uppercase;
+  color:var(--green);margin-bottom:8px}
+.solbox .codeblock{margin-top:0}
+
+/* Steps */
+.step.active{animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.step-foot{margin-top:12px;display:flex;justify-content:flex-end}
+.advance-btn{padding:8px 16px;font-size:12.5px;min-width:110px}
+.step.done{margin-bottom:6px}
+.step-head{width:100%;display:flex;align-items:center;gap:10px;background:transparent;
+  border:0;color:var(--muted);padding:8px 2px;cursor:pointer;text-align:left;
+  font:12px var(--mono);border-bottom:1px solid var(--line)}
+.step-head:hover{color:var(--ink)}
+.checkmark{width:18px;height:18px;border-radius:50%;
+  background:rgba(63,185,80,.15);color:var(--ok);
+  display:grid;place-items:center;flex-shrink:0}
+.step-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--sans);font-size:12.5px}
+.step-toggle{display:flex;color:#6e7681;transition:transform .15s;flex-shrink:0}
+.step.done.open .step-toggle{transform:rotate(90deg)}
+.step-body{display:none;padding:12px 0 6px}
+.step.done.open .step-body{display:block}
+
+/* Completion */
+.completion{padding:24px 20px 20px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.65;
+  border:1px solid rgba(63,185,80,.25);border-radius:8px;background:rgba(63,185,80,.04);margin-top:6px}
+.comp-icon{width:48px;height:48px;border-radius:50%;background:rgba(63,185,80,.15);
+  color:var(--ok);display:grid;place-items:center;margin:0 auto 14px;
+  box-shadow:0 0 0 4px rgba(63,185,80,.06)}
+.completion h2{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--ink)}
+.completion p{margin:0 0 16px}
+
+/* Toast */
+.toast{position:fixed;bottom:20px;right:22px;padding:9px 13px;background:#21262d;color:var(--ink);
+  border:1px solid var(--line);border-radius:6px;font-size:12px;opacity:0;transition:opacity .18s;
+  pointer-events:none;z-index:100;max-width:280px}
+.toast.show{opacity:1}
+
+.scrim{display:none;position:fixed;inset:0;background:#010409b3;z-index:30}
+@media (max-width:900px){
+  .side{position:fixed;inset:0 auto 0 0;transform:translateX(-100%);transition:transform .22s}
+  .app.navopen .side{transform:none}
+  .app.navopen .scrim{display:block}
+  .navtoggle{display:inline-flex}
+  .inner{padding:18px 14px 70px}
+  .topbar{padding:0 14px}
+  .lesson-bar{padding:8px 14px}
+  .crumbs{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side">
+    <div class="sidehead">
+      <div class="brand"><div class="logo" id="logoBox"></div><span>SQL Selbstlernkurs</span></div>
+      <div class="course-sub">Vorbereitung auf die Kurzarbeit: </br> SQL & Datenmodellierung</div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidefoot">
+      <div class="pmeta"><span id="ptext"></span><button class="linkbtn" id="resetBtn">Zurücksetzen</button></div>
+      <div class="pbar"><div id="pbar"></div></div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="navtoggle" id="navToggle" aria-label="Navigation">☰</button>
+      <div class="tb-left">
+        <div class="crumbs" id="crumbs"></div>
+        <h1 id="stitle"></h1>
+      </div>
+    </header>
+    <div class="lesson-bar" id="lessonBar"></div>
+    <div class="content" id="content"><div class="inner" id="inner"></div></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==========================================================================
+   ICONS
+   ========================================================================== */
+const ICONS={
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  code:'<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
+  task:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  bulb:'<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  sparkles:'<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.9 2.1L22 20l-2.1.9L19 23l-.9-2.1L16 20l2.1-.9z"/>',
+  copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  chevron:'<path d="m9 18 6-6-6-6"/>',
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
+};
+function icon(n,size=14){
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
+}
+
+/* ==========================================================================
+   ►►►  INHALTE — HIER TRÄGST DU DEINE KAPITEL EIN  ◄◄◄
+
+   chapters: [
+     { title: "1 · Kapitelname",
+       subs: [
+         { id: "eindeutige-id",
+           title: "1.1 Unterkapitelname",
+           blocks: [ ... ] }
+       ] }
+   ]
+
+   Block-Typen: goal, theory, syntax, quiz, task, check, tip, note,
+   deepen, summary, text, code.
+
+   Text: **fett**, `code`, Leerzeile = Absatz, "- " = Liste, "1. " = Nummernliste.
+   ========================================================================== */
+const COURSE = {
+  chapters: [
+    {
+      title: "1 Einführung",
+      subs: [
+        {
+          id: "k1.1",
+          title: "1.1 Wie dieser Selbstlernkurs funktioniert",
+          blocks: [
+            { type:"goal", title:"Ziel",
+              text:"Eine Datenbank ist nur so gut wie ihr Modell. Bevor du irgendetwas speichern kannst, musst du festlegen, **welche Tabellen** es gibt und **welche Spalten** sie haben.\n\nIn der Schulaufgabe bekommst du ein Datenmodell (z. B. als ER-Diagramm oder als Tabelle) und musst es in SQL übersetzen — genau das übst du hier."
+            },
+            { type:"theory", title:"Theorie · Vom Modell zur Tabelle",
+              text:"Eine Tabelle besteht aus **Zeilen** (Datensätzen) und **Spalten** (Attributen). Jede Spalte hat einen **Namen** und einen **Datentyp**.\n\nBeim Entwerfen gehst du immer in derselben Reihenfolge vor:\n\n1. **Entitäten sammeln:** Welche Dinge kommen in der Aufgabe vor? (Schüler, Klasse, Fach …) → je Entität eine Tabelle.\n2. **Attribute sammeln:** Welche Eigenschaften hat eine Entität? → das werden die Spalten.\n3. **Datentypen festlegen:** Zahlen → `INTEGER`, Text → `TEXT`, Kommazahlen → `REAL`.\n4. **Schlüssel bestimmen:** Welche Spalte identifiziert eine Zeile eindeutig? → Primärschlüssel.\n\nGrundsatz: Jede Information wird **nur einmal** gespeichert (Redundanz vermeiden)."
+            },
+            { type:"quiz", title:"Quiz",
+              question:"Welche Aussage über Spalten und Zeilen ist richtig?",
+              options:[
+                { text:"Eine Spalte ist ein einzelner Datensatz.",
+                  feedback:"Nicht ganz — ein einzelner Datensatz ist eine **Zeile**." },
+                { text:"Eine Spalte beschreibt eine Eigenschaft, eine Zeile ist ein Datensatz.",
+                  correct:true,
+                  feedback:"Genau: Spalte = Attribut (Eigenschaft), Zeile = Datensatz (ein Objekt)." },
+                { text:"Jede Tabelle hat genau drei Spalten.",
+                  feedback:"Nein — die Anzahl der Spalten ergibt sich aus dem Datenmodell." }
+              ],
+              explanation:"Merke: **Spalte = Attribut**, **Zeile = Datensatz**."
+            },
+            { type:"syntax", title:"SQL-Syntax · CREATE TABLE",
+              text:"Mit `CREATE TABLE` legst du eine neue Tabelle an. Der allgemeine Aufbau:",
+              code:"CREATE TABLE tabellenname (\n  spalte1 TYP [einschraenkung],\n  spalte2 TYP [einschraenkung],\n  ...\n);",
+              note:"Ein konkretes Beispiel:\n\n```\nCREATE TABLE fach (\n  id INTEGER PRIMARY KEY,\n  bezeichnung TEXT NOT NULL\n);\n```\n\n`PRIMARY KEY` markiert den Primärschlüssel, `NOT NULL` verbietet leere Werte."
+            },
+            { type:"task", title:"Aufgabe 1", level:"Basis",
+              text:"Erstelle eine Tabelle `schueler` mit den Spalten:\n\n- `id` — ganze Zahl, Primärschlüssel\n- `vorname` — Text\n- `nachname` — Text\n- `klasse` — Text",
+              hint:"Beginne mit `CREATE TABLE schueler (` und beende den Befehl mit `);`. Jede Spalte braucht **einen Namen und einen Typ**, getrennt durch ein Komma.",
+              solution:"CREATE TABLE schueler (\n  id INTEGER PRIMARY KEY,\n  vorname TEXT,\n  nachname TEXT,\n  klasse TEXT\n);",
+              explain:"Wichtig: Der Primärschlüssel wird **direkt hinter den Typ** der Spalte `id` geschrieben. Die anderen drei Spalten brauchen keine Einschränkung. Vergiss das Semikolon am Ende nicht."
+            },
+            { type:"check", title:"Überprüfungsfrage",
+              question:"Wie viele Spalten hat die neu erstellte Tabelle `schueler`? (Zahl eingeben)",
+              accept:["4","vier"],
+              explanation:"Es sind **4 Spalten**: `id`, `vorname`, `nachname` und `klasse`."
+            },
+            { type:"check", title:"Überprüfungsfrage",
+              question:"Was passiert, wenn du in der Tabelle `schueler` zwei Zeilen mit derselben `id` einfügst?",
+              options:[
+                { text:"Beide Zeilen werden gespeichert.", feedback:"Nein — der Primärschlüssel muss eindeutig sein." },
+                { text:"Die Datenbank meldet einen Fehler und lehnt die zweite Zeile ab.", correct:true,
+                  feedback:"Richtig: `PRIMARY KEY` erzwingt Eindeutigkeit." },
+                { text:"Die erste Zeile wird automatisch überschrieben.", feedback:"Nein — es gibt eine Fehlermeldung, kein Überschreiben." }
+              ],
+              explanation:"Der Primärschlüssel ist **eindeutig und niemals NULL**."
+            },
+            { type:"deepen", title:"Thema vertiefen · Constraints",
+              text:"Neben `PRIMARY KEY` gibt es weitere Einschränkungen:\n\n- `NOT NULL` — Pflichtfeld\n- `UNIQUE` — jeder Wert nur einmal\n- `DEFAULT wert` — Standardwert\n- `AUTOINCREMENT` — automatisch hochzählen\n\nDu kannst sie kombinieren, z. B. `TEXT NOT NULL UNIQUE`.",
+              code:"CREATE TABLE fach (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  bezeichnung TEXT NOT NULL UNIQUE,\n  stunden INTEGER DEFAULT 2\n);"
+            },
+            { type:"task", title:"Aufgabe 2", level:"Vertiefung",
+              text:"Erstelle eine Tabelle `kurs` mit folgenden Spalten:\n\n- `id` — Primärschlüssel, zählt automatisch hoch\n- `titel` — Text, **Pflichtfeld**\n- `raum` — Text, darf leer sein",
+              hint:"`AUTOINCREMENT` steht **hinter** `PRIMARY KEY`. Ein Pflichtfeld markierst du mit `NOT NULL`.",
+              solution:"CREATE TABLE kurs (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  titel TEXT NOT NULL,\n  raum TEXT\n);",
+              explain:"`AUTOINCREMENT` vergibt automatisch die nächste Zahl. `NOT NULL` bei `titel` erzwingt eine Eingabe; `raum` bleibt optional."
+            },
+            { type:"check", title:"Überprüfungsfrage",
+              question:"Du willst verhindern, dass zwei Schüler dieselbe E-Mail haben, ohne dass die E-Mail der Primärschlüssel wird. Welche Einschränkung verwendest du?",
+              options:[
+                { text:"NOT NULL", feedback:"`NOT NULL` verhindert nur leere Werte." },
+                { text:"UNIQUE", correct:true, feedback:"Richtig: `UNIQUE` erlaubt beliebige Werte, aber jeden nur einmal." },
+                { text:"PRIMARY KEY", feedback:"Es gibt nur einen Primärschlüssel pro Tabelle — die `id` ist es schon." },
+                { text:"DEFAULT", feedback:"`DEFAULT` setzt nur einen Standardwert." }
+              ],
+              explanation:"`UNIQUE` = jeder Wert höchstens einmal."
+            },
+            { type:"summary", title:"Zusammenfassung",
+              points:[
+                "Eine Tabelle besteht aus **Spalten (Attribute)** und **Zeilen (Datensätze)**.",
+                "`CREATE TABLE name (spalte TYP, …);` legt eine Tabelle an.",
+                "Datentypen: `INTEGER`, `TEXT`, `REAL`.",
+                "`PRIMARY KEY` = eindeutig, nie NULL. `NOT NULL` = Pflichtfeld. `UNIQUE` = keine Doppelten. `DEFAULT` = Standardwert. `AUTOINCREMENT` = automatisch hochzählen."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k1.2",
+          title: "1.2 Aufbau des Kurses",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." },
+            { type:"theory", title:"Theorie", text:"Platzhalter — Erklärung des Ansatzes (ohne SQL)." }
+          ]
+        },
+        {
+          id: "k1.3",
+          title: "1.3 Einführung in die SQL IDE",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        }
+      ]
+    },
+    {
+      title: "2 Wdh. der Grundlagen",
+      subs: [
+        {
+          id: "k2.1",
+          title: "2.1 SELECT, WHERE, ORDER BY",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        },
+        {
+          id: "k2.2",
+          title: "2.2 Tabellen verknüpfen (JOIN)",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        }
+      ]
+    },
+    {
+      title: "3. Klassen und Tabellen",
+      subs: [
+        {
+          id: "k3.1",
+          title: "3.1 INSERT, UPDATE, DELETE",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        }
+      ]
+    },
+    {
+      title: "4. Objekte und Datensätze",
+      subs: [
+        {
+          id: "k4.1",
+          title: "4.1 INSERT, UPDATE, DELETE",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        }
+      ]
+    },
+    {
+      title: "5. Beziehungen",
+      subs: [
+        {
+          id: "k5.1",
+          title: "5.1 INSERT, UPDATE, DELETE",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        }
+      ]
+    },
+    {
+      title: "6. Redundanzen und Anomalien",
+      subs: [
+        {
+          id: "k6.1",
+          title: "6.1 INSERT, UPDATE, DELETE",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        }
+      ]
+    },
+    {
+      title: "7. Vertiefung",
+      subs: [
+        {
+          id: "k7.1",
+          title: "7.1 INSERT, UPDATE, DELETE",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        }
+      ]
+    },
+    {
+      title: "8. Zusammenfassung",
+      subs: [
+        {
+          id: "k8.1",
+          title: "8.1 INSERT, UPDATE, DELETE",
+          blocks: [
+            { type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }
+          ]
+        }
+      ]
+    },
+  ]
+};
+
+/* ==========================================================================
+   HILFSFUNKTIONEN
+   ========================================================================== */
+const $ = s => document.querySelector(s);
+function esc(x){
+  return String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function inline(s){
+  return s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+          .replace(/`([^`]+)`/g,'<code class="inline">$1</code>');
+}
+function md(t){
+  if(t===undefined||t===null||t==='') return '';
+  return String(t).split(/\n{2,}/).map(block=>{
+    const lines = block.split('\n');
+    if(lines.every(l=>/^\s*[-•]\s+/.test(l)))
+      return '<ul>'+lines.map(l=>`<li>${inline(esc(l.replace(/^\s*[-•]\s+/,'')))}</li>`).join('')+'</ul>';
+    if(lines.every(l=>/^\s*\d+[.)]\s+/.test(l)))
+      return '<ol>'+lines.map(l=>`<li>${inline(esc(l.replace(/^\s*\d+[.)]\s+/,'')))}</li>`).join('')+'</ol>';
+    return '<p>'+inline(esc(lines.join(' ')))+'</p>';
+  }).join('');
+}
+function mdi(t){ return inline(esc(t===undefined?'':t)); }
+
+const KW = new Set(('SELECT FROM WHERE CREATE TABLE PRIMARY KEY FOREIGN REFERENCES NOT NULL UNIQUE DEFAULT '
++ 'CHECK INTEGER TEXT REAL BLOB VARCHAR CHAR INT DATE INSERT INTO VALUES UPDATE SET DELETE JOIN INNER LEFT '
++ 'RIGHT OUTER FULL ON GROUP BY ORDER HAVING AS AND OR DISTINCT LIMIT OFFSET BETWEEN IN LIKE IS COUNT SUM AVG '
++ 'MIN MAX CASE WHEN THEN ELSE END UNION ALL CASCADE AUTOINCREMENT DROP ALTER ADD COLUMN IF EXISTS ASC DESC '
++ 'TRUE FALSE CONSTRAINT').split(' '));
+function hl(src){
+  const re = /(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:[^']|'')*')|("(?:[^"]|"")*")|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
+  let out='', last=0, m;
+  while((m = re.exec(src))){
+    out += esc(src.slice(last, m.index));
+    last = re.lastIndex;
+    const tk = m[0];
+    if(m[1])      out += `<span class="c">${esc(tk)}</span>`;
+    else if(m[2]||m[3]) out += `<span class="s">${esc(tk)}</span>`;
+    else if(m[4]) out += `<span class="n">${esc(tk)}</span>`;
+    else out += KW.has(tk.toUpperCase()) ? `<span class="k">${esc(tk)}</span>` : esc(tk);
+  }
+  out += esc(src.slice(last));
+  return out;
+}
+function codeBlock(code){
+  return `<div class="codeblock"><button class="copybtn" data-copy title="Kopieren">${icon('copy',12)}</button>`
+       + `<code>${hl(String(code))}</code></div>`;
+}
+function norm(s){ return String(s).toLowerCase().replace(/\s+/g,' ').trim().replace(/[.;]$/,''); }
+
+/* ==========================================================================
+   KURSDATEN
+   ========================================================================== */
+const SUBS = [];
+COURSE.chapters.forEach((ch, ci) => {
+  (ch.subs||[]).forEach((s, si) => {
+    SUBS.push(Object.assign({}, s, { chapter: ch, ci, si, label: `${ci+1}.${si+1}` }));
+  });
+});
+
+const LS_KEY = 'sqlkurs-progress-v2';
+let progress = {};
+try { progress = JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {}; } catch(e){ progress = {}; }
+const saveProgress = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(progress)); } catch(e){} };
+
+const subIndex    = id  => SUBS.findIndex(s => s.id === id);
+const blockCount  = sub => (sub.blocks || []).length;
+const ackCount    = sub => Math.max(0, Math.min(progress[sub.id] || 0, blockCount(sub)));
+const isSubDone   = sub => ackCount(sub) >= blockCount(sub);
+const isSubUnlocked = sub => {
+  const i = subIndex(sub.id);
+  if(i <= 0) return true;
+  return isSubDone(SUBS[i-1]);
+};
+const isChapterUnlocked = ci => {
+  const first = SUBS.find(s => s.ci === ci);
+  return first ? isSubUnlocked(first) : true;
+};
+const isChapterDone = ci => {
+  const subs = SUBS.filter(s => s.ci === ci);
+  return subs.length > 0 && subs.every(isSubDone);
+};
+function firstIncompleteUnlocked(){
+  for(const s of SUBS){ if(isSubUnlocked(s) && !isSubDone(s)) return s.id; }
+  return SUBS.length ? SUBS[SUBS.length-1].id : null;
+}
+
+let current = SUBS[0] ? SUBS[0].id : null;
+const openChaps = new Set();
+let answers = {};
+
+let toastTimer = null;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* ==========================================================================
+   BLOCK-METADATEN
+   ========================================================================== */
+const BLOCK_META = {
+  goal:    { icon:'target',   cls:'goal'    },
+  theory:  { icon:'book',     cls:'theory'  },
+  syntax:  { icon:'code',     cls:'syntax'  },
+  task:    { icon:'task',     cls:'task'    },
+  quiz:    { icon:'help',     cls:'quiz'    },
+  check:   { icon:'help',     cls:'check'   },
+  deepen:  { icon:'sparkles', cls:'deepen'  },
+  summary: { icon:'check',    cls:'summary' }
+};
+function blockLabel(title, meta, type){
+  const m = type ? BLOCK_META[type] : null;
+  const ic = m ? `<span class="bi">${icon(m.icon,12)}</span>` : '';
+  const cls = m ? ' ' + m.cls : '';
+  return `<div class="block-label${cls}">${ic}<span>${esc(title)}</span>${meta?`<span class="meta">· ${esc(meta)}</span>`:''}</div>`;
+}
+function blockClass(type){
+  const m = type ? BLOCK_META[type] : null;
+  return m ? ' block-' + m.cls : '';
+}
+function stepTitle(b){
+  if(b.title) return b.title;
+  switch(b.type){
+    case 'goal': return 'Ziel';
+    case 'theory': return 'Theorie';
+    case 'quiz': return 'Quiz';
+    case 'check': return 'Überprüfungsfrage';
+    case 'task': return 'Aufgabe';
+    case 'syntax': return 'SQL-Syntax';
+    case 'deepen': return 'Thema vertiefen';
+    case 'summary': return 'Zusammenfassung';
+    case 'tip': return 'Tipp';
+    case 'note': return 'Hinweis';
+    case 'code': return 'Codebeispiel';
+    case 'text': return 'Erklärung';
+    default: return 'Schritt';
+  }
+}
+
+/* ==========================================================================
+   BLOCK-RENDERER
+   ========================================================================== */
+function renderBlock(b, i){
+  switch(b.type){
+
+    case 'goal':
+    case 'theory':
+      return `<div class="block${blockClass(b.type)}">${blockLabel(b.title||stepTitle(b), null, b.type)}<div class="btext">${md(b.text)}</div></div>`;
+
+    case 'text':
+      return `<div class="block"><div class="btext">${md(b.text)}</div></div>`;
+
+    case 'tip':
+      return `<div class="callout"><span class="ci gold">${icon('bulb',14)}</span><div class="cbody">${md(b.text)}</div></div>`;
+
+    case 'note':
+      return `<div class="callout"><span class="ci blue">${icon('info',14)}</span><div class="cbody">${md(b.text)}</div></div>`;
+
+    case 'code':
+      return codeBlock(b.code);
+
+    case 'deepen':
+      return `<div class="block${blockClass('deepen')}">${blockLabel(b.title||'Thema vertiefen', null, 'deepen')}
+        <div class="btext">${md(b.text)}</div>${b.code?codeBlock(b.code):''}</div>`;
+
+    case 'syntax':
+      return `<div class="block${blockClass('syntax')}">${blockLabel(b.title||'SQL-Syntax', null, 'syntax')}
+        ${b.text?`<div class="btext">${md(b.text)}</div>`:''}
+        ${b.code?codeBlock(b.code):''}
+        ${b.note?`<div class="callout"><span class="ci blue">${icon('info',14)}</span><div class="cbody">${md(b.note)}</div></div>`:''}</div>`;
+
+    case 'summary':
+      return `<div class="block${blockClass('summary')}">${blockLabel(b.title||'Zusammenfassung', null, 'summary')}
+        <ul class="slist">${(b.points||[]).map(p=>`<li>${inline(esc(p))}</li>`).join('')}</ul></div>`;
+
+    case 'task': {
+      const hId = `hint-${i}`, sId = `sol-${i}`;
+      return `<div class="block${blockClass('task')}" data-idx="${i}">
+        ${blockLabel(b.title||'Aufgabe', b.level, 'task')}
+        <div class="btext">${md(b.text)}</div>
+        ${b.starter?codeBlock(b.starter):''}
+        <div class="bactions">
+          ${b.hint?`<button class="btn btn-tip" data-action="toggle" data-target="${hId}" type="button">${icon('bulb',13)}Tipp</button>`:''}
+          ${b.solution?`<button class="btn btn-solution" data-action="toggle" data-target="${sId}" type="button">${icon('eye',13)}Lösung</button>`:''}
+        </div>
+        ${b.hint?`<div class="hidden" id="${hId}"><div class="callout"><span class="ci gold">${icon('bulb',14)}</span><div class="cbody">${md(b.hint)}</div></div></div>`:''}
+        ${b.solution?`<div class="hidden" id="${sId}"><div class="solbox">
+            <div class="sollabel">Lösung</div>
+            ${codeBlock(b.solution)}
+            ${b.explain?`<div class="btext" style="margin-top:10px">${md(b.explain)}</div>`:''}
+          </div></div>`:''}
+      </div>`;
+    }
+
+    case 'quiz':
+    case 'check': {
+      const isQuiz = b.type === 'quiz';
+      const title = b.title || (isQuiz ? 'Quiz' : 'Überprüfungsfrage');
+      let body = `<div class="btext">${md(b.question||b.text||'')}</div>`;
+      if(b.options){
+        body += `<div class="opts">${b.options.map((o,j)=>
+          `<button class="opt" data-opt="${j}" type="button"><span class="box"></span><span class="otext">${mdi(o.text)}</span></button>`
+        ).join('')}</div>`;
+      } else {
+        body += `<div class="inputrow"><input class="txtin" type="text"
+          placeholder="${esc(b.placeholder||'Deine Antwort …')}" autocomplete="off" spellcheck="false"></div>`;
+      }
+      body += `<div class="bactions"><button class="btn btn-primary" data-action="evaluate" type="button">${icon('check',13)}Prüfen</button></div>
+               <div class="feedback"></div>`;
+      return `<div class="block${blockClass(b.type)}" data-idx="${i}">${blockLabel(title, null, b.type)}${body}</div>`;
+    }
+  }
+  return '';
+}
+
+/* ==========================================================================
+   SCHRITTE
+   ========================================================================== */
+function renderDoneStep(b, i){
+  return `<div class="step done" data-step="${i}">
+    <button class="step-head" type="button">
+      <span class="checkmark">${icon('check',11)}</span>
+      <span class="step-title">${esc(stepTitle(b))}</span>
+      <span class="step-toggle">${icon('chevron',12)}</span>
+    </button>
+    <div class="step-body">${renderBlock(b,i)}</div>
+  </div>`;
+}
+function renderActiveStep(b, i, n){
+  const isCheck = b.type==='quiz' || b.type==='check';
+  return `<div class="step active" data-step="${i}">
+    ${renderBlock(b,i)}
+    <div class="step-foot">
+      <button class="btn btn-primary advance-btn ${isCheck?'hidden':''}" data-action="advance" data-step="${i}" type="button">
+        Weiter${icon('chevron',12)}
+      </button>
+    </div>
+  </div>`;
+}
+function renderCompletion(sub){
+  const idx = subIndex(sub.id);
+  const next = SUBS[idx+1];
+  const allDone = SUBS.every(isSubDone);
+  return `<div class="completion">
+    <div class="comp-icon">${icon('check',24)}</div>
+    <h2>${allDone ? 'Kurs abgeschlossen' : 'Unterkapitel abgeschlossen'}</h2>
+    <p>${allDone ? 'Alle Unterkapitel wurden bearbeitet.' : `Alle Schritte in „${esc(sub.title)}“ wurden bearbeitet.`}</p>
+    ${next ? `<button class="btn btn-primary" data-go="${esc(next.id)}" type="button">Weiter zu ${esc(next.title)}${icon('chevron',12)}</button>` : ''}
+  </div>`;
+}
+
+/* ==========================================================================
+   SIDEBAR
+   ========================================================================== */
+function renderNav(){
+  const nav = $('#nav');
+  nav.innerHTML = COURSE.chapters.map((ch, ci) => {
+    const subs = SUBS.filter(s => s.ci === ci);
+    const isOpen = openChaps.has(ci);
+    const chUnlocked = isChapterUnlocked(ci);
+    const chDone = isChapterDone(ci);
+    return `<div class="chap">
+      <button class="chapbtn ${isOpen?'open':''} ${chUnlocked?'':'locked'} ${chDone?'complete':''}" data-chap="${ci}" type="button">
+        <span class="chev">${icon('chevron',11)}</span>
+        <span class="ctitle">${esc(ch.title)}</span>
+        <span class="chapcount">${subs.filter(isSubDone).length}/${subs.length}</span>
+      </button>
+      <div class="sublist ${isOpen?'open':''}">
+        ${subs.map(s => {
+          const unlocked = isSubUnlocked(s);
+          const completed = isSubDone(s);
+          const isCur = s.id === current;
+          const indicator = completed
+            ? `<span class="doneico">${icon('check',12)}</span>`
+            : !unlocked
+              ? `<span class="lockico">${icon('lock',11)}</span>`
+              : '';
+          return `<button class="subbtn ${isCur?'active':''} ${unlocked?'':'locked'}" data-sub="${esc(s.id)}" type="button">
+            <span class="num">${s.label}</span>
+            <span class="stitle">${esc(s.title.replace(/^\d+(\.\d+)?\s*/,''))}</span>
+            ${indicator}
+          </button>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  const total = SUBS.length || 1;
+  const doneCount = SUBS.filter(isSubDone).length;
+  $('#pbar').style.width = Math.round(doneCount / total * 100) + '%';
+  $('#ptext').textContent = `${doneCount}/${SUBS.length} erledigt`;
+}
+
+/* ==========================================================================
+   LEKTIONS-FORTSCHRITT
+   ========================================================================== */
+function renderLessonBar(sub){
+  const bar = $('#lessonBar');
+  const n = sub ? blockCount(sub) : 0;
+  if(!n){ bar.classList.remove('on'); bar.innerHTML=''; return; }
+  const ack = ackCount(sub);
+  bar.classList.add('on');
+  let html = `<div class="lesson-inner" role="progressbar" aria-label="Lektionsfortschritt"
+    aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${ack}">`;
+  for(let i = 0; i < n; i++){
+    html += `<span class="seg${i < ack ? ' done' : ''}"><i></i></span>`;
+  }
+  html += `</div>`;
+  bar.innerHTML = html;
+}
+
+/* ==========================================================================
+   INHALT
+   ========================================================================== */
+function renderContent(){
+  const sub = SUBS.find(s => s.id === current);
+  if(!sub){ $('#inner').innerHTML = ''; return; }
+
+  $('#crumbs').textContent = sub.chapter.title;
+  $('#stitle').textContent = sub.title;
+
+  renderLessonBar(sub);
+
+  const n   = blockCount(sub);
+  const ack = ackCount(sub);
+
+  let html = '';
+  if(n === 0){
+    html = `<div class="completion"><p>Dieses Unterkapitel enthält noch keine Inhalte.</p></div>`;
+  } else {
+    for(let i = 0; i < n; i++){
+      if(i < ack)        html += renderDoneStep(sub.blocks[i], i);
+      else if(i === ack) html += renderActiveStep(sub.blocks[i], i, n);
+    }
+    if(ack >= n) html += renderCompletion(sub);
+  }
+
+  $('#inner').innerHTML = html;
+}
+
+function scrollToActive(smooth){
+  const c = $('#content');
+  const el = document.querySelector('#inner .step.active') || document.querySelector('#inner .completion');
+  if(!el){ c.scrollTo({top:0, behavior: smooth ? 'smooth' : 'auto'}); return; }
+  const cr = c.getBoundingClientRect(), er = el.getBoundingClientRect();
+  const top = Math.max(0, c.scrollTop + (er.top - cr.top) - 12);
+  c.scrollTo({top, behavior: smooth ? 'smooth' : 'auto'});
+}
+
+function render(){ renderNav(); renderContent(); }
+
+function go(id){
+  const sub = SUBS.find(s => s.id === id);
+  if(!sub) return;
+  if(!isSubUnlocked(sub)) return;
+  current = id;
+  answers = {};
+  openChaps.add(sub.ci);
+  if(location.hash !== '#' + id) location.hash = id;
+  render();
+  requestAnimationFrame(() => scrollToActive(false));
+  $('#app').classList.remove('navopen');
+}
+
+function advance(stepIdx){
+  const sub = SUBS.find(s => s.id === current);
+  if(!sub) return;
+  const n = blockCount(sub);
+  const cur = ackCount(sub);
+  if(stepIdx !== cur || cur >= n) return;
+  progress[sub.id] = cur + 1;
+  saveProgress();
+  render();
+  requestAnimationFrame(() => scrollToActive(true));
+}
+
+function selectOption(optEl){
+  const blk = optEl.closest('.block');
+  const i = +blk.dataset.idx;
+  blk.querySelectorAll('.opt').forEach(o => { o.classList.remove('sel','correct','wrong'); });
+  optEl.classList.add('sel');
+  answers[i] = +optEl.dataset.opt;
+  const fb = blk.querySelector('.feedback');
+  if(fb) fb.innerHTML = '';
+  const inp = blk.querySelector('.txtin');
+  if(inp) inp.classList.remove('ok');
+}
+
+function evaluate(blk){
+  if(!blk) return;
+  const i = +blk.dataset.idx;
+  const sub = SUBS.find(s => s.id === current);
+  const b = (sub.blocks || [])[i];
+  if(!b) return;
+  const fb = blk.querySelector('.feedback');
+  if(!fb) return;
+
+  if(b.options){
+    const sel = answers[i];
+    if(sel === undefined){
+      fb.innerHTML = `<div class="fb warn">Bitte wähle zuerst eine Antwort aus.</div>`;
+      return;
+    }
+    const correct = b.options.findIndex(o => o.correct === true);
+    const ok = sel === correct;
+    blk.querySelectorAll('.opt').forEach((el,j) => {
+      el.classList.remove('correct','wrong');
+      if(j === correct) el.classList.add('correct');
+      if(j === sel && !ok) el.classList.add('wrong');
+    });
+    const optFb = b.options[sel] && b.options[sel].feedback ? `<p>${md(b.options[sel].feedback)}</p>` : '';
+    fb.innerHTML = `<div class="fb ${ok?'ok':'bad'}">
+        <strong>${ok ? 'Richtig.' : 'Nicht richtig.'}</strong>
+        ${optFb}
+        ${b.explanation ? md(b.explanation) : ''}
+      </div>`;
+  } else {
+    const inp = blk.querySelector('.txtin');
+    const val = norm(inp.value);
+    if(!val){
+      fb.innerHTML = `<div class="fb warn">Bitte gib zuerst eine Antwort ein.</div>`;
+      return;
+    }
+    const ok = (b.accept||[]).some(a => norm(a) === val);
+    inp.classList.toggle('ok', ok);
+    fb.innerHTML = `<div class="fb ${ok?'ok':'bad'}">
+        <strong>${ok ? 'Richtig.' : 'Nicht richtig.'}</strong>
+        ${b.explanation ? md(b.explanation) : ''}
+      </div>`;
+  }
+
+  const step = blk.closest('.step');
+  if(step && step.classList.contains('active')){
+    const adv = step.querySelector('.advance-btn');
+    if(adv) adv.classList.remove('hidden');
+  }
+}
+
+function toggleTarget(id){
+  const el = document.getElementById(id);
+  if(el) el.classList.toggle('hidden');
+}
+
+/* ==========================================================================
+   EVENTS
+   ========================================================================== */
+$('#nav').addEventListener('click', e => {
+  const chap = e.target.closest('.chapbtn');
+  if(chap){
+    const ci = +chap.dataset.chap;
+    openChaps.has(ci) ? openChaps.delete(ci) : openChaps.add(ci);
+    renderNav();
+    return;
+  }
+  const sub = e.target.closest('.subbtn');
+  if(sub){
+    const s = SUBS.find(x => x.id === sub.dataset.sub);
+    if(s && isSubUnlocked(s)) go(s.id);
+  }
+});
+
+$('#inner').addEventListener('click', e => {
+  const goBtn = e.target.closest('[data-go]');
+  if(goBtn){ go(goBtn.dataset.go); return; }
+
+  const copyBtn = e.target.closest('[data-copy]');
+  if(copyBtn){
+    const code = copyBtn.parentElement.querySelector('code').textContent;
+    navigator.clipboard.writeText(code).then(() => {
+      copyBtn.classList.add('ok');
+      setTimeout(() => copyBtn.classList.remove('ok'), 1200);
+    }).catch(()=>{});
+    return;
+  }
+
+  const head = e.target.closest('.step-head');
+  if(head && head.closest('.step')?.classList.contains('done')){
+    head.closest('.step').classList.toggle('open');
+    return;
+  }
+
+  const adv = e.target.closest('[data-action="advance"]');
+  if(adv){ advance(+adv.dataset.step); return; }
+
+  const opt = e.target.closest('.opt');
+  if(opt){ selectOption(opt); return; }
+
+  const act = e.target.closest('[data-action]');
+  if(act){
+    if(act.dataset.action === 'evaluate') evaluate(act.closest('.block'));
+    if(act.dataset.action === 'toggle')   toggleTarget(act.dataset.target);
+  }
+});
+
+$('#inner').addEventListener('keydown', e => {
+  if(e.key === 'Enter' && e.target.classList && e.target.classList.contains('txtin')){
+    e.preventDefault();
+    evaluate(e.target.closest('.block'));
+  }
+});
+
+$('#resetBtn').addEventListener('click', () => {
+  const any = Object.keys(progress).some(k => progress[k] > 0);
+  if(!any) return;
+  if(!confirm('Fortschritt zurücksetzen?')) return;
+  progress = {};
+  saveProgress();
+  const first = SUBS[0] ? SUBS[0].id : null;
+  if(first) go(first); else render();
+});
+
+$('#navToggle').addEventListener('click', () => $('#app').classList.toggle('navopen'));
+$('#scrim').addEventListener('click', () => $('#app').classList.remove('navopen'));
+
+window.addEventListener('hashchange', () => {
+  const id = location.hash.replace('#','');
+  if(id === current) return;
+  const sub = SUBS.find(s => s.id === id);
+  if(!sub) return;
+  if(!isSubUnlocked(sub)){
+    history.replaceState(null, '', '#' + current);
+    return;
+  }
+  go(id);
+});
+
+/* ==========================================================================
+   START
+   ========================================================================== */
+(function init(){
+  document.title = 'SQL-Kurs';
+
+  const logoBox = $('#logoBox');
+  if(logoBox) logoBox.innerHTML = icon('book',14);
+
+  const h = location.hash.replace('#','');
+  let start = null;
+  if(SUBS.some(s => s.id === h)){
+    const sub = SUBS.find(s => s.id === h);
+    if(isSubUnlocked(sub)) start = sub.id;
+  }
+  if(!start) start = firstIncompleteUnlocked();
+  current = start;
+
+  const sub = SUBS.find(s => s.id === current);
+  if(sub) openChaps.add(sub.ci);
+
+  render();
+  requestAnimationFrame(() => scrollToActive(false));
+})();
+</script>
+</body>
+</html>
