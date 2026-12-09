@@ -2148,7 +2148,308 @@ const COURSE = {
     {
       title: "3. Klassen und Tabellen",
       subs: [
-        { id: "k3.1", title: "3.1 Klassen planen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
+        {
+          id: "k3.1",
+          title: "3.1 Klassen planen",
+          blocks: [
+            {
+              type: "goal",
+              title: "Was planen wir eigentlich?",
+              text: "Bevor wir unsere Schuldatenbank erstellen können, müssen wir uns überlegen, wie sie aufgebaut sein soll. Welche Informationen möchten wir speichern? Wie teilen wir diese Informationen sinnvoll auf? Und welche Eigenschaften benötigen unsere einzelnen Tabellen? In diesem Unterkapitel entwickeln wir einen Plan für unsere Schuldatenbank, bevor wir anfangen, diese mithilfe von SQL umzusetzen."
+            },
+            {
+              type: "theory",
+              title: "Warum benötigen wir Tabellen?",
+              text: "Stell dir vor, wir möchten alle Informationen einer Schule in einer einzigen großen Tabelle speichern. Darin müssten Schüler, Lehrer, Fächer, Noten, Klassen und viele weitere Informationen Platz finden. Das würde schnell unübersichtlich werden. Außerdem könnten Informationen mehrfach vorkommen und Änderungen unnötig kompliziert werden.\n\nDeshalb teilen wir unsere Daten in mehrere kleinere, thematisch passende Tabellen auf. Jede Tabelle beschäftigt sich mit einem bestimmten Bereich unserer Schule. So können wir Informationen übersichtlich speichern und später gezielt wiederfinden."
+            },
+            {
+              type: "quiz",
+              title: "Warum mehrere Tabellen?",
+              question: "Warum ist es sinnvoll, Informationen einer Schule auf mehrere Tabellen aufzuteilen?",
+              options: [
+                {
+                  text: "Damit jede Tabelle nur einen bestimmten Themenbereich behandelt.",
+                  correct: true,
+                  feedback: "Richtig! So bleiben die Informationen übersichtlich und lassen sich leichter verwalten."
+                },
+                {
+                  text: "Weil eine Datenbank grundsätzlich nur wenige Informationen speichern kann.",
+                  correct: false,
+                  feedback: "Nein. Eine Datenbank kann sehr viele Informationen speichern. Die Aufteilung dient vor allem der Struktur und Übersichtlichkeit."
+                },
+                {
+                  text: "Damit wir für jede Information eine eigene Datenbank benötigen.",
+                  correct: false,
+                  feedback: "Nicht ganz. Wir verwenden mehrere Tabellen innerhalb einer gemeinsamen Datenbank."
+                }
+              ],
+              explanation: "Jede Tabelle erhält einen klaren Aufgabenbereich. Beispielsweise speichern wir Schülerdaten in einer anderen Tabelle als Informationen über Lehrer oder Fächer."
+            },
+            {
+              type: "text",
+              text: "Eine Tabelle ist also wie ein eigener Bereich innerhalb unserer Datenbank. Bevor wir sie erstellen, müssen wir festlegen, welche Informationen dort hineingehören."
+            },
+            {
+              type: "theory",
+              title: "Was soll gespeichert werden?",
+              text: "Der erste Schritt bei der Planung ist die Frage nach den benötigten Informationen. Wir betrachten dazu unser Schul-Szenario und überlegen, welche Daten wir für die Verwaltung einer Schule benötigen.\n\nDabei hilft es, sich konkrete Situationen vorzustellen:\n\n- Wir möchten herausfinden, welche Schüler zu einer bestimmten Klasse gehören.\n- Wir möchten die Noten eines Schülers verwalten.\n- Wir möchten wissen, welche Fächer ein Lehrer unterrichtet.\n- Wir möchten Fehlzeiten dokumentieren.\n- Wir möchten Informationen über Arbeitsgemeinschaften speichern.\n\nAus diesen Anforderungen leiten wir ab, welche Informationen unsere Datenbank enthalten muss."
+            },
+            {
+              type: "quiz",
+              title: "Welche Informationen brauchen wir?",
+              question: "Die Schule möchte die Fehlzeiten ihrer Schüler dokumentieren. Welche Informationen sind dafür sinnvoll?",
+              options: [
+                {
+                  text: "Nur der Vorname des Schülers.",
+                  correct: false,
+                  feedback: "Das reicht nicht aus. Wir müssen auch wissen, wann die Fehlzeit aufgetreten ist."
+                },
+                {
+                  text: "Die Lieblingsfächer und Hobbys des Schülers.",
+                  correct: false,
+                  feedback: "Diese Informationen sind für die Dokumentation von Fehlzeiten nicht notwendig."
+                },
+                {
+                  text: "Schüler, Datum und Grund der Fehlzeit.",
+                  correct: true,
+                  feedback: "Richtig! Damit lässt sich nachvollziehen, welcher Schüler wann und aus welchem Grund gefehlt hat."
+                }
+              ],
+              explanation: "Wir speichern nur Informationen, die für den jeweiligen Zweck benötigt werden. Welche Daten sinnvoll sind, hängt also davon ab, was wir mit unserer Datenbank erreichen möchten."
+            },
+            {
+              type: "tip",
+              text: "Stelle dir bei jeder Information die Frage: Wofür brauchen wir sie später? Wenn du keinen sinnvollen Verwendungszweck findest, gehört sie möglicherweise nicht in unsere Datenbank."
+            },
+            {
+              type: "theory",
+              title: "Von Informationen zu Tabellen",
+              text: "Nachdem wir wissen, welche Informationen gespeichert werden sollen, können wir sie thematisch sortieren. Informationen, die zum gleichen Themenbereich gehören, kommen in dieselbe Tabelle.\n\nBeispiele:\n\n- Name, Vorname und Geburtsdatum gehören zu einem Schüler.\n- Bezeichnung und Beschreibung gehören zu einem Fach.\n- Datum und Grund gehören zu einer Fehlzeit.\n- Name und Jahrgangsstufe gehören zu einer Klasse.\n\nWir orientieren uns also nicht daran, welche Informationen gerade zusammen auf einem Bildschirm angezeigt werden sollen. Entscheidend ist, zu welchem Gegenstand oder Themenbereich die Informationen gehören."
+            },
+            {
+              type: "quiz",
+              title: "Informationen richtig zuordnen",
+              question: "In welche Tabelle gehört die Information „Kürzel“?",
+              options: [
+                {
+                  text: "fehlzeiten",
+                  correct: false,
+                  feedback: "Ein Kürzel beschreibt keine Fehlzeiten."
+                },
+                {
+                  text: "lehrer",
+                  correct: true,
+                  feedback: "Richtig! Das Kürzel ist eine Eigenschaft eines Lehrers."
+                },
+                {
+                  text: "noten",
+                  correct: false,
+                  feedback: "Noten beschreiben Leistungen der Schüler und nicht das Kürzel eines Lehrers."
+                }
+              ],
+              explanation: "Informationen werden dem Themenbereich zugeordnet, den sie beschreiben. Das Geburtsdatum eines Lehrers gehört deshalb in die Lehrertabelle."
+            },
+            {
+              type: "text",
+              text: "Jetzt wenden wir dieses Prinzip auf unser eigenes Schul-Szenario an. Wir legen fest, welche Tabellen unsere Datenbank enthalten soll und welche Aufgaben sie übernehmen."
+            },
+            {
+              type: "theory",
+              title: "Welche Tabellen benötigen wir?",
+              text: "Für unsere Schuldatenbank planen wir insgesamt zehn Tabellen. Jede davon übernimmt einen bestimmten Aufgabenbereich. Die Namen sind zunächst nur Bezeichnungen für unsere geplanten Tabellen."
+            },
+            {
+              type: "text",
+              text: "**Die wichtigsten Bereiche unserer Schule:**\n\n**`schueler`:** \n\nEnthält die grundlegenden Informationen über die Schüler, beispielsweise Name, Vorname und Geburtsdatum.\n\n**`lehrer`:** \n\nSpeichert persönliche und schulbezogene Informationen über die Lehrer.\n\n**`klassen`:** \n\nEnthält Informationen über die einzelnen Schulklassen, beispielsweise die Klassenbezeichnung und die Jahrgangsstufe.\n\n**`faecher`:** \n\nSpeichert die Fächer, die an unserer Schule unterrichtet werden.\n\n**`noten`:** \n\nDient zur Dokumentation der schulischen Leistungen der Schüler.\n\n**`fehlzeiten`** \n\nEnthält Informationen über Fehlzeiten und dessen Gründe.\n\n**`ags`** \n\nSpeichert Informationen über verschiedene Wahlfächer an unserer Schule.\n\n**`schuelerausweis`:** \n\nEnthält Ausweis-Nummer, Ausstellungsdatum und Gültigkeitsdatum der Schülerausweise."
+            },
+            {
+              type: "text",
+              text: "**Weitere Bereiche unserer Schule:**\n\n**`lehrer_fächer`:** \n\nHält fest, welche Lehrer welche Fächer unterrichten.\n\n**`schueler_ag`:** \n\nHält fest, welche Schüler an welchen Wahlfächern teilnehmen."
+            },
+            {
+              type: "note",
+              text: "Die Tabellen `lehrer_fächer` und `schueler_ag` haben eine besondere Aufgabe: Sie dokumentieren jeweils die **Zuordnung und Beziehung** zwischen zwei Bereichen. Warum wir solche Tabellen benötigen und wie sie funktionieren, betrachten wir später genauer. Für unsere Planung reicht zunächst die Erkenntnis, dass auch solche **Beziehungstabellen** Informationen enthalten, die wir speichern möchten."
+            },
+            {
+              type: "quiz",
+              title: "Welche Tabelle ist zuständig?",
+              question: "Die Schule möchte speichern, welche Wahlfächer angeboten werden. Welche Tabelle ist dafür vorgesehen?",
+              options: [
+                {
+                  text: "ags",
+                  correct: true,
+                  feedback: "Genau! In dieser Tabelle werden die angebotenen AGs beschrieben."
+                },
+                {
+                  text: "noten",
+                  correct: false,
+                  feedback: "Die Notentabelle dokumentiert schulische Leistungen."
+                },
+                {
+                  text: "fehlzeiten",
+                  correct: false,
+                  feedback: "Diese Tabelle beschäftigt sich mit Abwesenheiten."
+                }
+              ],
+              explanation: "Jede Tabelle hat einen eigenen Themenbereich. Die Tabelle ags ist für Informationen über Wahlfächer vorgesehen."
+            },
+            {
+              type: "task",
+              title: "Tabellen den Anforderungen zuordnen",
+              level: "Einfach",
+              text: "Ordne jeder Anforderung die passende Tabelle zu. Überlege, welcher Themenbereich jeweils beschrieben wird.",
+              starter: "1. Die Schule möchte die Namen aller Schüler speichern.\n2. Die Schule möchte die angebotenen Unterrichtsfächer verwalten.\n3. Die Schule möchte dokumentieren, wann ein Schüler gefehlt hat.\n4. Die Schule möchte die Noten eines Schülers speichern.\n5. Die Schule möchte die angebotenen Arbeitsgemeinschaften verwalten.",
+              hint: "Achte auf die Bedeutung der Tabellennamen. Welcher Name passt am besten zum jeweiligen Thema?",
+              solution: "1. schueler\n2. faecher\n3. fehlzeiten\n4. noten\n5. ags",
+              explain: "Die Zuordnung zeigt, warum wir unsere Datenbank in verschiedene Themenbereiche aufteilen. So können wir Informationen gezielt und übersichtlich speichern."
+            },
+            {
+              type: "theory",
+              title: "Was sind Attribute?",
+              text: "Nachdem wir festgelegt haben, welche Tabellen wir benötigen, müssen wir genauer überlegen, welche Informationen jede Tabelle enthalten soll.\n\nDafür verwenden wir sogenannte **Attribute**. Ein Attribut beschreibt eine bestimmte Eigenschaft eines Eintrags in einer Tabelle.\n\nBeispielsweise könnte ein Schüler folgende Eigenschaften besitzen:\n\n- Vorname\n- Nachname\n- Geburtsdatum\n- E-Mail-Adresse\n\nDiese Eigenschaften werden als Attribute der Tabelle schueler geplant."
+            },
+            {
+              type: "text",
+              text: "Ein weiteres Beispiel: \n\nIn der Tabelle faecher könnten wir die Bezeichnung und eine Beschreibung des jeweiligen Fachs speichern. In der Tabelle fehlzeiten könnten wir das Datum und den Grund der Abwesenheit festhalten.\n\nDie Attribute bestimmen also, welche konkreten Informationen wir innerhalb einer Tabelle erfassen können."
+            },
+            {
+              type: "quiz",
+              title: "Attribut oder Tabelle?",
+              question: "Was ist „Geburtsdatum“ im Zusammenhang mit unserer Tabelle schueler?",
+              options: [
+                {
+                  text: "Eine eigene Datenbank",
+                  correct: false,
+                  feedback: "Nein. Wir benötigen keine eigene Datenbank für das Geburtsdatum."
+                },
+                {
+                  text: "Eine weitere Tabelle",
+                  correct: false,
+                  feedback: "Nicht in unserem Modell. Das Geburtsdatum wird als Attribut in der Tabelle schueler gespeichert."
+                },
+                {
+                  text: "Ein Attribut",
+                  correct: true,
+                  feedback: "Richtig! Das Geburtsdatum ist eine Eigenschaft eines Schülers."
+                }
+              ],
+              explanation: "Eine Tabelle beschreibt einen Themenbereich. Attribute beschreiben die Eigenschaften der darin gespeicherten Einträge."
+            },
+            {
+              type: "theory",
+              title: "Beispiel: Unsere Tabelle schueler",
+              text: "Schauen wir uns die Planung einer Tabelle genauer an. Für die Tabelle schueler überlegen wir, welche Informationen wir über jeden Schüler speichern möchten.\n\nMögliche Attribute sind:\n\n- **vorname**: Der Vorname des Schülers.\n\n- **nachname**: Der Nachname des Schülers.\n\n- **geburtsdatum**: Das Geburtsdatum des Schülers.\n\n- **email**: Die schulische E-Mail-Adresse des Schülers.\n\n- **wohnort**: Der Wohnort des Schülers.\n\nDiese Attribute beschreiben gemeinsam, welche Informationen wir über einen Schüler erfassen möchten."
+            },
+            {
+              type: "quiz",
+              title: "Welche Attribute sind sinnvoll?",
+              question: "Wir planen die Tabelle faecher. Welche Kombination von Attributen passt am besten?",
+              options: [
+                {
+                  text: "name, kuerzel",
+                  correct: true,
+                  feedback: "Richtig! Diese Attribute beschreiben ein Schulfach."
+                },
+                {
+                  text: "vorname, nachname, geburtsdatum",
+                  correct: false,
+                  feedback: "Diese Eigenschaften beschreiben eine Person, nicht ein Fach."
+                },
+                {
+                  text: "datum, fehlgrund, entschuldigt",
+                  correct: false,
+                  feedback: "Diese Eigenschaften passen eher zu einer Fehlzeit."
+                }
+              ],
+              explanation: "Attribute müssen zum Zweck ihrer Tabelle passen. Der Name und das Kürzel eines Fachs sind dafür geeignete Eigenschaften."
+            },
+            {
+              type: "theory",
+              title: "Wie wählen wir gute Attribute aus?",
+              text: "Bei der Planung sollten wir nicht einfach möglichst viele Attribute sammeln. Wir müssen überlegen, welche Informationen tatsächlich benötigt werden.\n\nDafür helfen uns vier Fragen:\n\n1. **Ist die Information für unseren Zweck relevant?** Wir sollten nur Informationen speichern, die wir wirklich benötigen.\n2. **Ist die Information eindeutig verständlich?** Der Attributname sollte klar erkennen lassen, was gespeichert wird.\n3. **Gehört die Information in diese Tabelle?** Ein Attribut muss zum Themenbereich der Tabelle passen.\n4. **Ist die Information ausreichend genau?** Ein Attribut wie „name“ kann beispielsweise ungenau sein, wenn wir Vor- und Nachnamen getrennt benötigen."
+            },
+            {
+              type: "tip",
+              text: "Verwende aussagekräftige Attributnamen. „datum“ ist oft zu allgemein. „geburtsdatum“, „pruefungsdatum“ oder „fehlzeit_datum“ machen deutlich, welche Information gemeint ist."
+            },
+            {
+              type: "quiz",
+              title: "Gute Attributnamen erkennen",
+              question: "Welcher Attributname ist für das Geburtsdatum eines Schülers am eindeutigsten?",
+              options: [
+                {
+                  text: "datum",
+                  correct: false,
+                  feedback: "Das ist zu allgemein. Es könnte sich um viele verschiedene Datumsangaben handeln."
+                },
+                {
+                  text: "geburtsdatum",
+                  correct: true,
+                  feedback: "Richtig! Der Name beschreibt die gespeicherte Information eindeutig."
+                },
+                {
+                  text: "info",
+                  correct: false,
+                  feedback: "Dieser Name sagt nicht aus, welche Information gespeichert wird."
+                }
+              ],
+              explanation: "Gute Attributnamen sind möglichst eindeutig und verständlich. Dadurch können wir die Struktur unserer Datenbank später leichter nachvollziehen."
+            },
+            {
+              type: "task",
+              title: "Attribute für eine Tabelle planen",
+              level: "Mittel",
+              text: "Die Schule möchte eine Tabelle für ihre Lehrer erstellen. Überlege dir mindestens fünf sinnvolle Attribute, die in dieser Tabelle gespeichert werden könnten.\n\nAchte darauf, dass die Attribute tatsächlich Eigenschaften eines Lehrers beschreiben.",
+              hint: "Denke an persönliche Informationen und Informationen, die für die schulische Verwaltung relevant sein könnten.",
+              solution: "Beispielsweise:\n1. vorname\n2. nachname\n3. geburtsdatum\n4. email\n5. telefonnummer",
+              explain: "Es gibt nicht nur eine richtige Lösung. Entscheidend ist, dass die Attribute sinnvoll sind und tatsächlich Informationen über einen Lehrer beschreiben."
+            },
+            {
+              type: "theory",
+              title: "Ein Blick auf die gesamte Planung",
+              text: "Wir haben jetzt die grundlegenden Entscheidungen für unsere Schuldatenbank getroffen:\n\n- Wir wissen, warum wir Informationen auf mehrere Tabellen aufteilen.\n- Wir haben festgelegt, welche Themenbereiche unsere Datenbank abdecken soll.\n- Wir haben zehn geplante Tabellen identifiziert.\n- Wir wissen, dass jede Tabelle passende Attribute benötigt.\n\nDamit besitzen wir eine erste Vorstellung davon, wie unsere Datenbank aufgebaut sein soll. Die genaue Struktur können wir im nächsten Schritt weiter ausarbeiten."
+            },
+            {
+              type: "quiz",
+              title: "Alles verstanden?",
+              question: "Welche Aussage beschreibt den Unterschied zwischen einer Tabelle und einem Attribut richtig?",
+              options: [
+                {
+                  text: "Ein Attribut enthält mehrere Tabellen.",
+                  correct: false,
+                  feedback: "Nein. Attribute sind Eigenschaften innerhalb einer Tabelle."
+                },
+                {
+                  text: "Eine Tabelle ist eine einzelne Information, ein Attribut ist eine ganze Sammlung von Informationen.",
+                  correct: false,
+                  feedback: "Das ist genau umgekehrt gedacht. Eine Tabelle enthält mehrere Attribute."
+                },
+                {
+                  text: "Eine Tabelle behandelt einen Themenbereich, ein Attribut beschreibt eine Eigenschaft innerhalb dieses Bereichs.",
+                  correct: true,
+                  feedback: "Genau! Das ist der zentrale Unterschied."
+                }
+              ],
+              explanation: "Beispielsweise ist schueler eine Tabelle. vorname, nachname und geburtsdatum sind Attribute dieser Tabelle."
+            },
+            {
+              type: "summary",
+              title: "Das haben wir gelernt",
+              points: [
+                "Wir teilen Informationen auf mehrere Tabellen auf, damit unsere Datenbank übersichtlich und strukturiert bleibt.",
+                "Jede Tabelle behandelt einen bestimmten Themenbereich.",
+                "Für unser Schul-Szenario planen wir zehn Tabellen: ags, faecher, fehlzeiten, klassen, lehrer, lehrer_fächer, noten, schueler, schueler_ag und schuelerausweis.",
+                "Attribute beschreiben die Eigenschaften, die wir innerhalb einer Tabelle speichern möchten.",
+                "Gute Attribute sind sinnvoll, eindeutig und passen zum Themenbereich ihrer Tabelle.",
+                "Bei der Planung überlegen wir zuerst, welche Informationen wir benötigen – erst danach beschäftigen wir uns mit der technischen Umsetzung."
+              ]
+            },
+            {
+              type: "text",
+              text: "Damit ist die grundlegende Planung unserer Tabellen abgeschlossen. Im nächsten Unterkapitel beschäftigen wir uns genauer mit dem Aufbau unserer Tabellen und arbeiten heraus, wie wir unsere geplanten Informationen strukturiert darstellen können."
+            }
+          ]
+        },
         { id: "k3.2", title: "3.2 Attribute und Datentypen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
         { id: "k3.3", title: "3.3 Tabellen erstellen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
         { id: "k3.4", title: "3.4 Tabellen verändern", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
