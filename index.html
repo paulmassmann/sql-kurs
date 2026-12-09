@@ -452,13 +452,1697 @@ const COURSE = {
     {
       title: "2 Wdh. der Grundlagen",
       subs: [
-        { id: "k2.1", title: "2.1 Warum Datenbanksysteme", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k2.2", title: "2.2 Datenbanken und DBMS", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k2.3", title: "2.3 Aufbau relationaler Datenbanken", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k2.4", title: "2.4 Klassen, Objekte, Attribute", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k2.5", title: "2.5 SQL Grundlagen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k2.6", title: "2.6 Einführung in unsere Datenbank", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k2.7", title: "2.7 Kapitelzusammenfassung", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] }
+        {
+          id: "k2.1",
+          title: "2.1 Warum Datenbanksysteme",
+
+          blocks: [
+            // 1. ZIEL
+            {
+              type: "goal",
+              title: "Was bringt ein Datenbanksystem?",
+              text: "Stell dir vor, eine Schule muss Informationen über mehrere hundert Schüler, Lehrkräfte, Klassen und Fächer verwalten. Wie behält man dabei den Überblick? Und wie verhindert man, dass Informationen verloren gehen oder an verschiedenen Stellen unterschiedlich gespeichert sind?\n\nIn diesem Unterkapitel findest du heraus, weshalb Datenbanksysteme eingesetzt werden, welche Probleme sie lösen und in welchen Situationen sie sinnvoll sind."
+            },
+
+            // 2. KURZER EINSTIEG
+            {
+              type: "theory",
+              title: "Warum speichern wir Daten?",
+              text: "Überall entstehen Informationen, die wir später wieder benötigen: Eine Schule verwaltet beispielsweise Schülerdaten und Noten, ein Online-Shop speichert Bestellungen und ein Krankenhaus dokumentiert Behandlungen.\n\nDaten werden gespeichert, damit Informationen **dauerhaft verfügbar**, **wiederauffindbar** und **weiterverwendbar** sind."
+            },
+
+            // 3. VERSTÄNDNISCHECK
+            {
+              type: "check",
+              title: "Verständnischeck: Zweck der Datenspeicherung",
+              question: "Ein Sportverein speichert die Kontaktdaten seiner Mitglieder. Welchen Zweck erfüllt diese Speicherung hauptsächlich?",
+              options: [
+                {
+                  text: "Die Daten werden automatisch auf ihre inhaltliche Richtigkeit überprüft.",
+                  correct: false,
+                  feedback: "Das kann durch geeignete Systeme unterstützt werden, ist aber nicht der eigentliche Grund für die Speicherung."
+                },
+                {
+                  text: "Die Daten werden dadurch unabhängig von ihrer Verwendung miteinander verknüpft.",
+                  correct: false,
+                  feedback: "Das beschreibt eher eine mögliche Funktion der Datenorganisation, nicht den grundlegenden Zweck der Speicherung."
+                },
+                {
+                  text: "Die Daten können bei Bedarf erneut verwendet und aktualisiert werden.",
+                  correct: true,
+                  feedback: "Genau. Die Informationen bleiben verfügbar und müssen nicht jedes Mal neu erhoben werden."
+                },
+                {
+                  text: "Die Daten müssen nach dem Speichern nicht mehr gepflegt werden.",
+                  correct: false,
+                  feedback: "Auch gespeicherte Daten müssen aktuell gehalten werden, wenn sich Informationen ändern."
+                }
+              ],
+              explanation: "Die Speicherung sorgt dafür, dass Informationen langfristig zur Verfügung stehen und später genutzt werden können."
+            },
+
+            // 4. PROBLEME OHNE GUTE DATENVERWALTUNG
+            {
+              type: "theory",
+              title: "Wenn die Datenverwaltung zum Problem wird",
+              text: "Kleine Informationsmengen lassen sich noch relativ einfach verwalten. Bei großen Datenmengen wird das allerdings schnell schwierig.\n\nStell dir vor, eine Schule verwaltet alle Informationen in einzelnen Dateien und Tabellen, die verschiedene Personen unabhängig voneinander bearbeiten."
+            },
+
+            // 5. ANWENDUNG: PROBLEM ERKENNEN
+            {
+              type: "check",
+              title: "Aufgabe: Ein typisches Problem erkennen",
+              question: "Die Adresse eines Schülers ist in drei verschiedenen Dateien gespeichert. Nach einem Umzug wird sie nur in einer Datei geändert. Was ist die wahrscheinlichste Folge?",
+              options: [
+                {
+                  text: "Die Dateien enthalten nun unterschiedliche Angaben zum selben Schüler.",
+                  correct: true,
+                  feedback: "Richtig. Dieselbe Information liegt mehrfach vor und wurde nicht überall aktualisiert."
+                },
+                {
+                  text: "Die Dateien können nicht mehr geöffnet werden, da ihre Inhalte voneinander abweichen.",
+                  correct: false,
+                  feedback: "Unterschiedliche Angaben verhindern normalerweise nicht das Öffnen einer Datei. Das Problem liegt in der inhaltlichen Unstimmigkeit."
+                },
+                {
+                  text: "Die übrigen Dateien übernehmen automatisch die neue Adresse, sobald eine Datei gespeichert wird.",
+                  correct: false,
+                  feedback: "Das wäre nur möglich, wenn die Dateien entsprechend miteinander verbunden und synchronisiert wären."
+                },
+                {
+                  text: "Die Adresse wird automatisch aus den anderen Schülerdaten neu berechnet.",
+                  correct: false,
+                  feedback: "Eine Adresse lässt sich nicht aus anderen Angaben zuverlässig ableiten."
+                }
+              ],
+              explanation: "Wenn Informationen mehrfach unabhängig voneinander gespeichert werden, können unterschiedliche und widersprüchliche Daten entstehen."
+            },
+
+            // 6. WEITERE PROBLEME
+            {
+              type: "theory",
+              title: "Weitere Schwierigkeiten",
+              text: "Neben widersprüchlichen Informationen entstehen bei einer unübersichtlichen Datenverwaltung weitere Probleme:\n\n- **Aufwendige Suche:** Benötigte Informationen sind über viele Dateien verteilt.\n- **Fehleranfälligkeit:** Daten können versehentlich überschrieben oder falsch eingetragen werden.\n- **Schwierige Zusammenarbeit:** Mehrere Personen arbeiten möglicherweise mit unterschiedlichen Datenständen.\n- **Hoher Verwaltungsaufwand:** Änderungen müssen an mehreren Stellen vorgenommen werden.\n\nJe größer die Datenmenge und je mehr Personen damit arbeiten, desto wichtiger wird eine zuverlässige Verwaltung."
+            },
+
+            // 7. QUIZ: PROBLEM AUF EINE SITUATION ÜBERTRAGEN
+            {
+              type: "quiz",
+              title: "Quiz: Welche Schwierigkeit liegt vor?",
+              question: "Eine Lehrkraft sucht die aktuelle Telefonnummer eines Schülers. Sie muss dafür mehrere Dateien öffnen und prüfen, welche davon den neuesten Stand enthält. Welches Problem steht hier im Vordergrund?",
+              options: [
+                {
+                  text: "Die Daten sind nicht ausreichend gegen unbefugten Zugriff geschützt.",
+                  correct: false,
+                  feedback: "Das wäre ein Sicherheitsproblem. In der Situation geht es aber um das Auffinden und die Aktualität der Informationen."
+                },
+                {
+                  text: "Die Daten können aufgrund ihrer Größe nicht gespeichert werden.",
+                  correct: false,
+                  feedback: "Die Telefonnummern sind bereits gespeichert. Das Problem ist ihre Verteilung auf verschiedene Dateien."
+                },
+                {
+                  text: "Die Daten besitzen keine einheitliche Bedeutung.",
+                  correct: false,
+                  feedback: "Die Bedeutung der Telefonnummer ist hier nicht das Problem. Es geht darum, wo und in welcher Version sie gespeichert ist."
+                },
+                {
+                  text: "Die Daten sind nicht zentral und übersichtlich verfügbar.",
+                  correct: true,
+                  feedback: "Richtig. Die Informationen sind verteilt und es ist unklar, welche Quelle aktuell ist."
+                }
+              ],
+              explanation: "Eine gute Datenverwaltung soll Informationen übersichtlich und zuverlässig verfügbar machen."
+            },
+
+            // 8. DEFINITION DATENBANKSYSTEM
+            {
+              type: "theory",
+              title: "Was ist ein Datenbanksystem?",
+              text: "Ein **Datenbanksystem** ist ein digitales System, mit dem große Mengen zusammengehöriger Daten dauerhaft und strukturiert gespeichert, verwaltet und bei Bedarf wieder abgerufen werden können.\n\nEs ermöglicht, Informationen nicht einfach nur abzulegen, sondern sie gezielt zu organisieren und zuverlässig zu nutzen.\n\nWichtig ist dabei: Ein Datenbanksystem ist mehr als eine einzelne Datei, in der Informationen stehen. Es stellt eine systematische Möglichkeit zur Verwaltung der Daten bereit."
+            },
+
+            // 9. ANWENDUNG: DATENBANK ODER NICHT?
+            {
+              type: "check",
+              title: "Verständnischeck: Datenbanksysteme erkennen",
+              question: "Welche Situation beschreibt am ehesten den sinnvollen Einsatz eines Datenbanksystems?",
+              options: [
+                {
+                  text: "Eine Schule verwaltet Schüler, Klassen, Lehrkräfte und Noten und benötigt regelmäßig aktuelle Informationen dazu.",
+                  correct: true,
+                  feedback: "Genau. Es gibt viele zusammengehörige Daten, die dauerhaft verwaltet und regelmäßig genutzt werden."
+                },
+                {
+                  text: "Eine Person schreibt eine kurze Einkaufsliste für den heutigen Nachmittag.",
+                  correct: false,
+                  feedback: "Für eine einzelne, kurzfristige Liste wäre ein einfaches Dokument normalerweise ausreichend."
+                },
+                {
+                  text: "Ein Schüler erstellt eine einmalige Textdatei mit seinen Hausaufgaben für morgen.",
+                  correct: false,
+                  feedback: "Hier ist der Verwaltungsaufwand eines Datenbanksystems normalerweise nicht notwendig."
+                },
+                {
+                  text: "Eine Person speichert ein einzelnes Foto auf ihrem Smartphone.",
+                  correct: false,
+                  feedback: "Für eine einzelne Datei reicht eine gewöhnliche Dateiverwaltung aus."
+                }
+              ],
+              explanation: "Datenbanksysteme sind besonders sinnvoll, wenn viele Daten dauerhaft verwaltet, verändert, gesucht und von verschiedenen Personen genutzt werden."
+            },
+
+            // 10. WOFÜR WERDEN SIE VERWENDET?
+            {
+              type: "theory",
+              title: "Wo werden Datenbanksysteme eingesetzt?",
+              text: "Datenbanksysteme begegnen uns im Alltag häufiger, als man zunächst denkt. Sie werden überall dort verwendet, wo viele Informationen zuverlässig verwaltet werden müssen.\n\nBeispiele:\n\n- **Schulen:** Schüler, Klassen, Lehrkräfte und Noten\n- **Online-Shops:** Produkte, Kunden und Bestellungen\n- **Banken:** Konten, Kunden und Überweisungen\n- **Krankenhäuser:** Patienten, Termine und Behandlungen\n- **Bibliotheken:** Bücher, Ausleihen und Mitglieder\n- **Streamingdienste:** Nutzerkonten, Filme und Wiedergabeverläufe"
+            },
+
+            // 11. QUIZ: ANWENDUNG UND BEGRÜNDUNG
+            {
+              type: "quiz",
+              title: "Quiz: Eine passende Lösung auswählen",
+              question: "Eine Bibliothek möchte künftig verwalten, welche Bücher vorhanden sind, welche Mitglieder Bücher ausgeliehen haben und wann diese zurückgegeben werden müssen. Warum ist ein Datenbanksystem dafür besonders geeignet?",
+              options: [
+                {
+                  text: "Weil Datenbanksysteme dafür sorgen, dass jedes Buch automatisch digitalisiert wird.",
+                  correct: false,
+                  feedback: "Die Digitalisierung von Büchern ist eine andere Aufgabe. Ein Datenbanksystem verwaltet Informationen über die Bücher."
+                },
+                {
+                  text: "Weil viele zusammengehörige Informationen dauerhaft verwaltet und bei Bedarf gezielt abgerufen werden müssen.",
+                  correct: true,
+                  feedback: "Richtig. Genau für solche umfangreichen und regelmäßig genutzten Datenbestände sind Datenbanksysteme gedacht."
+                },
+                {
+                  text: "Weil Datenbanksysteme verhindern, dass sich Informationen jemals ändern.",
+                  correct: false,
+                  feedback: "Im Gegenteil: Daten müssen regelmäßig aktualisiert werden können, beispielsweise bei einer Rückgabe."
+                },
+                {
+                  text: "Weil Datenbanksysteme nur für Informationen verwendet werden, die von mehreren Personen gleichzeitig erstellt werden.",
+                  correct: false,
+                  feedback: "Die gleichzeitige Nutzung kann wichtig sein, ist aber keine Voraussetzung. Auch andere umfangreiche Datenbestände profitieren davon."
+                }
+              ],
+              explanation: "Entscheidend ist nicht die Branche, sondern die Art der Datenverwaltung: Viele zusammengehörige Informationen müssen dauerhaft und zuverlässig nutzbar sein."
+            },
+
+            // 12. TRANSFERAUFGABE
+            {
+              type: "task",
+              title: "Transfer: Braucht man hier ein Datenbanksystem?",
+              level: "Anwendung",
+              text: "Überlege bei den folgenden Situationen, ob ein Datenbanksystem sinnvoll wäre. Begründe jeweils kurz deine Entscheidung.\n\n**A:** Eine Bäckerei möchte täglich ihre Verkäufe, Produkte und Lagerbestände verwalten.\n\n**B:** Du schreibst eine einmalige Notiz mit drei Dingen, die du heute erledigen möchtest.\n\n**C:** Ein Fußballverein verwaltet Mitglieder, Mannschaften, Trainingszeiten und Spielergebnisse.\n\n**D:** Du speicherst ein einzelnes Bild auf deinem Computer.\n\nAchte darauf, nicht nur nach der Datenmenge zu entscheiden. Überlege auch, wie regelmäßig die Informationen genutzt und verändert werden.",
+              hint: "Frage dich: Gibt es viele zusammengehörige Informationen? Müssen sie regelmäßig gesucht, verändert oder von mehreren Personen genutzt werden?",
+              solution: "A: Ja \n\n" +
+                      "B: Nein \n\n" +
+                      "C: Ja \n\n" +
+                      "D: Nein",
+              explain: "Eine Datenbank lohnt sich besonders dann, wenn viele zusammenhängende Informationen dauerhaft gespeichert, regelmäßig gesucht, verändert oder von mehreren Personen genutzt werden müssen. Bei einer einzelnen Notiz oder einem einzelnen Bild wäre der zusätzliche Aufwand dagegen meist unnötig. Entscheidend ist also nicht allein die Art der Information, sondern vor allem deren Umfang und wie man damit arbeiten möchte."
+            },
+
+            // 13. VERTIEFUNG
+            {
+              type: "deepen",
+              title: "Vertiefung: Nicht jede Information braucht eine Datenbank",
+              text: "Ein Datenbanksystem ist nicht automatisch für jede Speicherung die beste Lösung.\n\nFür einzelne Dateien, kurze Notizen oder einmalige Informationen reichen häufig einfache Dateien oder Dokumente aus.\n\nEin Datenbanksystem lohnt sich vor allem dann, wenn die Verwaltung mit einfachen Mitteln zunehmend unübersichtlich, fehleranfällig oder aufwendig wird.\n\n**Merke:** Entscheidend ist nicht allein, wie viele Daten vorhanden sind, sondern auch, wie diese Daten genutzt und verwaltet werden müssen."
+            },
+
+            // 14. ABSCHLUSSCHECK
+            {
+              type: "check",
+              title: "Abschlusscheck: Das Wesentliche verstehen",
+              question: "Ein Unternehmen speichert Kundendaten in vielen voneinander unabhängigen Dateien. Mehrere Mitarbeiter pflegen diese Dateien. Es kommt häufig zu unterschiedlichen Datenständen und die Suche nach Informationen dauert lange. Welche Aussage beschreibt den Nutzen eines Datenbanksystems am treffendsten?",
+              options: [
+                {
+                  text: "Es ermöglicht eine strukturierte und zentrale Verwaltung, sodass Informationen zuverlässiger gespeichert, gesucht und aktualisiert werden können.",
+                  correct: true,
+                  feedback: "Richtig. Du hast den grundlegenden Zweck verstanden."
+                },
+                {
+                  text: "Es ersetzt sämtliche Mitarbeiter, da die Verwaltung der Daten vollständig automatisch abläuft.",
+                  correct: false,
+                  feedback: "Ein Datenbanksystem unterstützt die Datenverwaltung, ersetzt aber nicht automatisch die Menschen, die mit den Informationen arbeiten."
+                },
+                {
+                  text: "Es speichert jede Information mehrfach, damit bei Fehlern immer eine andere Version verwendet werden kann.",
+                  correct: false,
+                  feedback: "Mehrfache, unkontrollierte Speicherung kann gerade zu widersprüchlichen Informationen führen."
+                },
+                {
+                  text: "Es sorgt dafür, dass einmal gespeicherte Informationen nicht mehr verändert werden können.",
+                  correct: false,
+                  feedback: "Daten müssen weiterhin aktualisiert werden können. Eine zuverlässige Verwaltung soll Änderungen kontrolliert ermöglichen."
+                }
+              ],
+              explanation: "Datenbanksysteme helfen dabei, große und zusammengehörige Datenbestände übersichtlich, zuverlässig und effizient zu verwalten."
+            },
+
+            // 15. ZUSAMMENFASSUNG
+            {
+              type: "summary",
+              title: "Das solltest du mitnehmen",
+              points: [
+                "Daten werden gespeichert, damit Informationen dauerhaft verfügbar und wiederverwendbar sind.",
+                "Eine unübersichtliche Datenverwaltung führt zu Suchaufwand, Fehlern und unterschiedlichen Datenständen.",
+                "Ein Datenbanksystem ermöglicht die strukturierte Speicherung und Verwaltung großer Mengen zusammengehöriger Daten.",
+                "Datenbanksysteme werden beispielsweise in Schulen, Banken, Krankenhäusern, Bibliotheken und Online-Shops eingesetzt.",
+                "Sie sind besonders sinnvoll, wenn Daten regelmäßig gesucht, verändert und von mehreren Personen genutzt werden.",
+                "Für einzelne, einfache Informationen reicht häufig eine gewöhnliche Datei oder Notiz."
+              ]
+            }
+          ]
+
+        },
+        {
+          id: "k2.2",
+          title: "2.2 Datenbanken und DBMS",
+
+          blocks: [
+            // 1. ZIEL
+            {
+              type: "goal",
+              title: "Was steckt eigentlich hinter einer Datenbank?",
+              text: "Du weißt jetzt, warum Daten überhaupt gespeichert und verwaltet werden. Aber was genau ist eigentlich eine Datenbank? Und welche Rolle spielt die Software, mit der wir auf sie zugreifen? In diesem Abschnitt klären wir diese beiden Begriffe und lernen, sie voneinander zu unterscheiden."
+            },
+
+            // 2. THEORIE
+            {
+              type: "theory",
+              title: "Was ist eine Datenbank?",
+              text: "Eine **Datenbank** ist eine strukturierte Sammlung von Daten, die dauerhaft gespeichert wird.\n\nSie enthält Informationen zu einem bestimmten Themenbereich und ermöglicht es, diese später wiederzufinden und zu verwenden.\n\nBeispiele für Informationen, die in Datenbanken gespeichert werden können:\n\n- Schülerdaten einer Schule\n- Produkte und Bestellungen eines Onlineshops\n- Bücher und Mitglieder einer Bibliothek\n- Kontobewegungen einer Bank\n\nEine Datenbank ist also zunächst einmal die **Sammlung der gespeicherten Informationen selbst** – nicht das Programm, mit dem man sie verwaltet."
+            },
+
+            // 3. CHECK
+            {
+              type: "check",
+              title: "Verständnischeck: Datenbank",
+              text: "Welche Aussage beschreibt eine Datenbank am besten?",
+              options: [
+                {
+                  text: "Ein Programm, mit dem man Daten eingeben und bearbeiten kann.",
+                  correct: false,
+                  feedback: "Das beschreibt eher ein DBMS. Eine Datenbank ist die Sammlung der gespeicherten Daten."
+                },
+                {
+                  text: "Eine strukturierte Sammlung dauerhaft gespeicherter Informationen.",
+                  correct: true,
+                  feedback: "Richtig! Eine Datenbank enthält die Informationen, die später wieder abgerufen und verwendet werden können."
+                },
+                {
+                  text: "Ein einzelnes Dokument, in dem alle Informationen eines Unternehmens stehen.",
+                  correct: false,
+                  feedback: "Eine Datenbank muss nicht aus einem einzelnen Dokument bestehen. Sie ist eine eigenständige, verwaltete Datensammlung."
+                },
+                {
+                  text: "Ein Gerät, auf dem Informationen gespeichert werden.",
+                  correct: false,
+                  feedback: "Ein Gerät kann Daten speichern, ist aber selbst keine Datenbank."
+                }
+              ],
+              explanation: "Entscheidend ist: Eine Datenbank bezeichnet die gespeicherten und organisierte Informationen – nicht die Software oder das Gerät."
+            },
+
+            // 4. AUFGABE
+            {
+              type: "task",
+              title: "Aufgabe: Datenbank oder nicht?",
+              level: "Verständnis",
+              text: "Überlege, welche der folgenden Beispiele eine Datenbank darstellen:\n\n1. Eine dauerhaft gespeicherte Sammlung von Kundendaten eines Unternehmens.\n2. Ein Programm zum Bearbeiten von Bildern.\n3. Eine gespeicherte Sammlung von Büchern und ihren Informationen in einer Bibliothek.\n4. Ein USB-Stick, auf dem verschiedene Dateien liegen.\n\nBegründe kurz, warum du die Beispiele entsprechend einordnest.",
+              hint: "Achte darauf, ob es sich um eine organisierte Sammlung von Informationen handelt oder um ein Programm beziehungsweise ein Speichermedium.",
+              solution: "1. Ja \n2. Nein \n3. Ja \n4. Nein (sondern Speichermedium)",
+              explain: "Nicht jede gespeicherte Datei und nicht jeder Speicherort ist eine Datenbank. Entscheidend ist, dass Informationen als zusammengehörige Sammlung organisiert und verwaltet werden."
+            },
+
+            // 5. THEORIE
+            {
+              type: "theory",
+              title: "Eine Datenbank allein reicht nicht",
+              text: "Stell dir vor, eine Schule besitzt eine große Datenbank mit Informationen über ihre Schüler. Die Daten sind zwar gespeichert, aber wie kann die Schule neue Informationen hinzufügen, bestehende Daten verändern oder gezielt nach bestimmten Informationen suchen?\n\nDafür benötigt man eine Software, die mit der Datenbank arbeiten kann.\n\nGenau hier kommt das **DBMS** ins Spiel."
+            },
+
+            // 6. THEORIE
+            {
+              type: "theory",
+              title: "Was ist ein DBMS?",
+              text: "DBMS steht für **Datenbankmanagementsystem** (englisch: Database Management System).\n\nEin DBMS ist eine Software, mit der Datenbanken erstellt, verwaltet und genutzt werden können.\n\nEs übernimmt beispielsweise folgende Aufgaben:\n\n- Daten speichern und verwalten\n- Neue Daten hinzufügen\n- Vorhandene Daten verändern oder löschen\n- Bestimmte Informationen suchen und abrufen\n- Den Zugriff auf Daten kontrollieren\n\nDas DBMS stellt also die Funktionen bereit, mit denen Menschen und andere Programme mit einer Datenbank arbeiten können."
+            },
+
+            // 7. CHECK
+            {
+              type: "check",
+              title: "Verständnischeck: DBMS",
+              text: "Ein Unternehmen möchte neue Kundendaten speichern und später gezielt nach einzelnen Kunden suchen. Welche Aufgabe übernimmt dabei das DBMS?",
+              options: [
+                {
+                  text: "Es stellt die Softwarefunktionen bereit, um Daten zu speichern, zu verändern und abzurufen.",
+                  correct: true,
+                  feedback: "Richtig! Genau dafür ist ein DBMS zuständig."
+                },
+                {
+                  text: "Es enthält automatisch alle Kundendaten des Unternehmens.",
+                  correct: false,
+                  feedback: "Die Kundendaten liegen in der Datenbank. Das DBMS verwaltet diese Daten."
+                },
+                {
+                  text: "Es stellt den Speicherplatz auf der Festplatte bereit.",
+                  correct: false,
+                  feedback: "Das Betriebssystem und die Hardware stellen die Speicherumgebung bereit. Ein DBMS nutzt diese, um Datenbanken zu verwalten."
+                },
+                {
+                  text: "Es entscheidet selbstständig, welche Kunden das Unternehmen haben sollte.",
+                  correct: false,
+                  feedback: "Ein DBMS verwaltet Daten, trifft aber keine solchen unternehmerischen Entscheidungen."
+                }
+              ],
+              explanation: "Das DBMS ist die Software zwischen den Nutzern beziehungsweise Anwendungen und den gespeicherten Daten. Es ermöglicht den kontrollierten Zugriff auf die Datenbank."
+            },
+
+            // 8. VERTIEFUNG
+            {
+              type: "deepen",
+              title: "Beispiele für DBMS",
+              text: "Es gibt verschiedene Datenbankmanagementsysteme, die je nach Einsatzgebiet verwendet werden.\n\nBeispiele sind:\n\n- **SQLite**: ein kompaktes DBMS, das häufig direkt in Anwendungen eingesetzt wird.\n- **MySQL**: ein weit verbreitetes DBMS, beispielsweise für Webanwendungen.\n- **PostgreSQL**: ein leistungsfähiges DBMS für unterschiedliche Anwendungen.\n- **Microsoft SQL Server**: ein DBMS, das unter anderem in Unternehmen eingesetzt wird.\n\nDiese Systeme unterscheiden sich in ihren Funktionen und Einsatzmöglichkeiten. Ihre grundlegende Aufgabe ist jedoch dieselbe: Datenbanken zu verwalten."
+            },
+
+            // 9. THEORIE
+            {
+              type: "theory",
+              title: "Datenbank und DBMS: Wo liegt der Unterschied?",
+              text: "Die beiden Begriffe hängen eng zusammen, beschreiben aber unterschiedliche Dinge:\n\n**Datenbank:** Die gespeicherten Informationen selbst.\n\n**DBMS:** Die Software, die diese Informationen verwaltet und den Zugriff darauf ermöglicht.\n\nMan kann sich das so vorstellen:\n\n- Die Datenbank ist der Inhalt eines Aktenschranks.\n- Das DBMS ist das Verwaltungssystem, mit dem man Dokumente ablegen, finden, bearbeiten und organisieren kann.\n\nBeides gehört zusammen, ist aber nicht dasselbe."
+            },
+
+            // 10. QUIZ
+            {
+              type: "quiz",
+              title: "Quiz: Datenbank oder DBMS?",
+              text: "Eine Bibliothek verwendet ein Datenbankmanagementsystem, um ihre Bücher zu verwalten. Welche Zuordnung ist richtig?",
+              options: [
+                {
+                  text: "Die Bibliothekssoftware ist die Datenbank, die gespeicherten Buchinformationen sind das DBMS.",
+                  correct: false,
+                  feedback: "Hier wurden die Begriffe vertauscht. Die Software ist das DBMS, die gespeicherten Informationen sind die Datenbank."
+                },
+                {
+                  text: "Sowohl die Bibliothekssoftware als auch die Buchinformationen sind Teile des DBMS.",
+                  correct: false,
+                  feedback: "Die Buchinformationen werden in der Datenbank gespeichert. Das DBMS verwaltet sie."
+                },
+                {
+                  text: "Die Buchinformationen bilden die Datenbank, die Bibliothekssoftware ist das DBMS.",
+                  correct: true,
+                  feedback: "Richtig! Die Informationen sind die Datenbank, die verwaltende Software ist das DBMS."
+                },
+                {
+                  text: "Die Bibliothekssoftware und die Buchinformationen sind zwei unterschiedliche Datenbanken.",
+                  correct: false,
+                  feedback: "Die Software verwaltet die Datenbank. Sie ist selbst keine Datenbank."
+                }
+              ],
+              explanation: "Die Unterscheidung lässt sich auf viele Bereiche übertragen: Die gespeicherten Informationen bilden die Datenbank, das verwaltende Programm ist das DBMS."
+            },
+
+            // 11. AUFGABE
+            {
+              type: "task",
+              title: "Aufgabe: Ein Unternehmen führt ein DBMS ein",
+              level: "Anwendung",
+              text: "Ein Unternehmen besitzt bereits eine Datenbank mit Informationen über seine Kunden. Bisher wurden die Informationen umständlich mit verschiedenen Programmen verwaltet.\n\nNun entscheidet sich das Unternehmen, ein DBMS einzusetzen.\n\nBeantworte folgende Fragen:\n\n 1. Was besitzt das Unternehmen bereits?\n2. Was kommt durch die Einführung des DBMS hinzu?\n3. Werden durch die Einführung automatisch neue Kundendaten erzeugt?",
+              hint: "Unterscheide zwischen den bereits gespeicherten Informationen und der Software, mit der diese Informationen verwaltet werden.",
+              solution: "1. Das Unternehmen besitzt bereits eine Datenbank.\n2. Eine Software zur Verwaltung der Datenbank.\n3. Nein. Ein DBMS erzeugt nicht automatisch neue Kundendaten.",
+              explain: "Eine Datenbank kann bereits existieren, bevor ein bestimmtes DBMS eingesetzt wird. Das DBMS ist die Software zur Verwaltung. Die darin gespeicherten Informationen sind davon zu unterscheiden."
+            },
+
+            // 12. CHECK
+            {
+              type: "check",
+              title: "Verständnischeck: Zusammenspiel",
+              text: "Ein Mitarbeiter möchte eine Adresse in einer bestehenden Datenbank ändern. Welche Beschreibung des Vorgangs ist am treffendsten?",
+              options: [
+                {
+                  text: "Das DBMS verändert die gespeicherte Information in der Datenbank.",
+                  correct: true,
+                  feedback: "Richtig! Das DBMS ermöglicht die Änderung der gespeicherten Daten."
+                },
+                {
+                  text: "Die Datenbank öffnet das DBMS und weist es an, die Adresse zu ändern.",
+                  correct: false,
+                  feedback: "Die Datenbank ist die gespeicherte Datensammlung und führt selbst keine Verwaltungsaktionen aus."
+                },
+                {
+                  text: "Das DBMS wird durch die Änderung zu einer neuen Datenbank.",
+                  correct: false,
+                  feedback: "Das DBMS bleibt dieselbe Software. Es verändert lediglich die Daten in der Datenbank."
+                },
+                {
+                  text: "Die Adresse wird im DBMS gespeichert, während die Datenbank unverändert bleibt.",
+                  correct: false,
+                  feedback: "Die neue Adresse wird in der Datenbank gespeichert. Das DBMS ermöglicht diese Änderung."
+                }
+              ],
+              explanation: "Das DBMS übernimmt die Verwaltungsaufgabe. Die eigentliche Information befindet sich anschließend weiterhin in der Datenbank – nur mit dem aktualisierten Wert."
+            },
+
+            // 13. TRANSFERAUFGABE
+            {
+              type: "task",
+              title: "Transferaufgabe",
+              level: "Transfer",
+              text: "Ein Freund behauptet:\n\n„MySQL ist eine Datenbank, in der alle Informationen gespeichert werden.“\n\nErkläre ihm, warum diese Aussage nicht ganz richtig ist. Verwende dabei die Begriffe **Datenbank** und **DBMS** und veranschauliche den Unterschied anhand eines eigenen Beispiels.",
+              hint: "Überlege, ob MySQL die gespeicherten Informationen selbst bezeichnet oder die Software, mit der diese Informationen verwaltet werden.",
+              solution: "Die Aussage ist nicht ganz richtig, weil MySQL ein DBMS und keine einzelne Datenbank \nist. Das DBMS verwaltet nur die Datenbank. Diese wiederum speichert die \neigentlichen Informationen.",
+              explain: "Die Aussage verwechselt die Software mit den gespeicherten Daten. MySQL stellt die Funktionen zur Verwaltung bereit. Welche konkreten Informationen gespeichert werden, hängt von der jeweiligen Datenbank ab."
+            },
+
+            // 14. ZUSAMMENFASSUNG
+            {
+              type: "summary",
+              title: "Das solltest du mitnehmen",
+              points: ["In diesem Abschnitt hast du zwei wichtige Begriffe kennengelernt:",
+                      "**Datenbank:** Eine strukturierte Sammlung dauerhaft gespeicherter Informationen.",
+                      "**DBMS:** Eine Software, mit der Datenbanken erstellt, verwaltet und genutzt werden können.",
+                      "**Der wichtigste Unterschied:** Die Datenbank enthält die Informationen. Das DBMS stellt die Funktionen bereit, um mit diesen Informationen zu arbeiten.",
+                      "Beide gehören zusammen, erfüllen aber unterschiedliche Aufgaben.",
+                      "Im nächsten Abschnitt schauen wir uns an, wie relationale Datenbanken grundsätzlich aufgebaut sind."]
+            }
+          ]
+
+        },
+        {
+          id: "k2.3",
+          title: "2.3 Aufbau relationaler Datenbanken",
+
+          blocks: [
+            // 1. ZIEL
+            {
+              type: "goal",
+              title: "Wie sind Datenbanken aufgebaut?",
+              text: "Du weißt jetzt, was eine Datenbank und ein DBMS sind. \n\nAber wie sehen die gespeicherten Daten eigentlich aus? \n\nIn diesem Abschnitt lernst du den grundlegenden Aufbau relationaler Datenbanken kennen. \n\nDu wirst sehen, wie Informationen in Tabellen organisiert werden und wie verschiedene Tabellen zusammenhängen können."
+            },
+
+            // 2. THEORIE
+            {
+              type: "theory",
+              title: "Was sind relationale Datenbanken?",
+              text: "Es gibt verschiedene Arten, Daten in einer Datenbank zu organisieren. Eine besonders verbreitete Form sind **relationale Datenbanken**.\n\nBei einer relationalen Datenbank werden Informationen in **Tabellen** gespeichert. Jede Tabelle beschäftigt sich normalerweise mit einem bestimmten Themenbereich.\n\nBeispiele:\n\n- Eine Tabelle für Schüler\n- Eine Tabelle für Lehrkräfte\n- Eine Tabelle für Fächer\n- Eine Tabelle für Klassen\n\nDie Tabellen können außerdem miteinander in Beziehung stehen. Dadurch lassen sich zusammengehörige Informationen sinnvoll miteinander verbinden.\n\nDas Wort „relational“ bedeutet in diesem Zusammenhang also, dass zwischen den Tabellen Beziehungen bestehen können."
+            },
+
+            // 3. CHECK
+            {
+              type: "check",
+              title: "Verständnischeck: Relationale Datenbanken",
+              text: "Was ist das grundlegende Merkmal einer relationalen Datenbank?",
+              options: [
+                {
+                  text: "Alle Informationen werden in einer einzigen großen Tabelle gespeichert.",
+                  correct: false,
+                  feedback: "Das ist nicht das Grundprinzip. Informationen werden typischerweise auf mehrere thematisch passende Tabellen verteilt."
+                },
+                {
+                  text: "Daten werden ausschließlich als einzelne Textdateien abgelegt.",
+                  correct: false,
+                  feedback: "Das beschreibt keine relationale Datenbank. Hier werden Daten in Tabellen organisiert."
+                },
+                {
+                  text: "Informationen werden in Tabellen organisiert, die miteinander in Beziehung stehen können.",
+                  correct: true,
+                  feedback: "Richtig! Tabellen bilden die Grundlage relationaler Datenbanken. Zwischen ihnen können Beziehungen bestehen."
+                },
+                {
+                  text: "Jede Tabelle muss genau eine Zeile und eine Spalte enthalten.",
+                  correct: false,
+                  feedback: "Tabellen können viele Zeilen und Spalten besitzen. Ihre Größe hängt von den gespeicherten Informationen ab."
+                }
+              ],
+              explanation: "Relationale Datenbanken organisieren Informationen in Tabellen. Die Beziehungen zwischen diesen Tabellen ermöglichen es, zusammengehörige Informationen miteinander zu verknüpfen."
+            },
+
+            // 4. THEORIE
+            {
+              type: "theory",
+              title: "Der Aufbau einer Tabelle",
+              text: "Eine Tabelle besteht aus **Zeilen** und **Spalten**.\n\n- **Spalten** verlaufen von oben nach unten. Sie legen fest, welche Informationen gespeichert werden.\n- **Zeilen** verlaufen von links nach rechts. Jede Zeile enthält die Informationen zu einem bestimmten Eintrag."
+            },
+
+            // 5. CHECK
+            {
+              type: "check",
+              title: "Verständnischeck: Zeilen und Spalten",
+              text: "Du möchtest in der Tabelle eine weitere Information speichern: das Geburtsdatum jedes Schülers. Was musst du dafür grundsätzlich ergänzen?",
+              options: [
+                {
+                  text: "Eine neue Zeile für das Geburtsdatum.",
+                  correct: false,
+                  feedback: "Eine Zeile steht für einen Eintrag, also hier für einen Schüler. Das Geburtsdatum ist eine zusätzliche Information zu jedem Schüler."
+                },
+                {
+                  text: "Eine neue Spalte mit der Überschrift „Geburtsdatum“.",
+                  correct: true,
+                  feedback: "Richtig! Eine zusätzliche Eigenschaft wird als neue Spalte ergänzt."
+                },
+                {
+                  text: "Eine neue Tabelle für jedes einzelne Geburtsdatum.",
+                  correct: false,
+                  feedback: "Das wäre für diese einfache Information unnötig. Das Geburtsdatum kann als weitere Spalte in der Schülertabelle gespeichert werden."
+                },
+                {
+                  text: "Eine zusätzliche Tabellenüberschrift unterhalb der vorhandenen Zeilen.",
+                  correct: false,
+                  feedback: "Die Überschriften beschreiben die Spalten. Eine neue Information benötigt hier eine neue Spalte."
+                }
+              ],
+              explanation: "Spalten legen fest, welche Eigenschaften beziehungsweise Informationen zu jedem Eintrag gespeichert werden. Zeilen enthalten die konkreten Informationen zu einzelnen Einträgen."
+            },
+
+            // 6. THEORIE
+            {
+              type: "theory",
+              title: "Datensätze und Attribute",
+              text: "Für die Bestandteile einer Tabelle gibt es auch eigene Fachbegriffe:\n\n- Ein **Datensatz** ist eine vollständige Zeile einer Tabelle. Er enthält alle gespeicherten Informationen zu einem Eintrag.\n- Ein **Attribut** beschreibt eine bestimmte Eigenschaft beziehungsweise Information. Attribute entsprechen den Spalten einer Tabelle.\n- Ein **Attributwert** ist der konkrete Wert eines Attributs innerhalb eines Datensatzes. Er steht in einer einzelnen Tabellenzelle."
+            },
+
+            // 7. QUIZ
+            {
+              type: "quiz",
+              title: "Quiz: Fachbegriffe zuordnen",
+              text: "In einer Tabelle steht in der Spalte „Wohnort“ beim Schüler Max der Wert „München“. Welche Zuordnung ist richtig?",
+              options: [
+                {
+                  text: "„Wohnort“ ist ein Attributwert und „München“ ein Datensatz.",
+                  correct: false,
+                  feedback: "Hier wurden die Begriffe verwechselt. „Wohnort“ beschreibt die Information, „München“ ist der konkrete Wert."
+                },
+                {
+                  text: "Der gesamte Eintrag von Max ist ein Attribut, „Wohnort“ ist ein Datensatz.",
+                  correct: false,
+                  feedback: "Ein Datensatz umfasst eine ganze Zeile. Ein Attribut beschreibt eine Eigenschaft und entspricht einer Spalte."
+                },
+                {
+                  text: "„München“ ist ein Attribut, „Wohnort“ ist ein Datensatz.",
+                  correct: false,
+                  feedback: "„München“ ist der konkrete Wert. „Wohnort“ ist das Attribut."
+                },
+                {
+                  text: "„Wohnort“ ist ein Attribut und „München“ ein Attributwert.",
+                  correct: true,
+                  feedback: "Richtig! Das Attribut beschreibt, welche Information gespeichert wird. Der Attributwert gibt die konkrete Information an."
+                }
+              ],
+              explanation: "Merke dir: Attribut = welche Information? Attributwert = welche konkrete Ausprägung? Datensatz = alle Informationen zu einem Eintrag."
+            },
+
+            // 8. AUFGABE
+            {
+              type: "task",
+              title: "Aufgabe: Eine Tabelle untersuchen",
+              level: "Anwendung",
+              text: "Betrachte folgende Tabelle:\n\n**| Buchnummer | Titel | Autor | Erscheinungsjahr |**\n\n | 1 | Der Hobbit | J. R. R. Tolkien | 1937 |\n\n| 2 | Krabat | Otfried Preußler | 1971 |\n\n| 3 | Tintenherz | Cornelia Funke | 2003 |\n\nBeantworte die Fragen:\n\n 1. Wie viele Attribute besitzt die Tabelle?\n2. Wie viele Datensätze sind gespeichert?\n3. Nenne einen Attributwert des Attributs „Autor“.\n4. Was stellt der gesamte Eintrag zum Buch „Krabat“ dar?",
+              hint: "Unterscheide zwischen den Spaltenüberschriften, den einzelnen Werten und den vollständigen Zeilen.",
+              solution: "1. Vier Attribute: Buchnummer, Titel, Autor und Erscheinungsjahr.\n2. Drei Datensätze.\n3. Beispielsweise „Otfried Preußler“.\n4. Einen Datensatz.",
+              explain: "Die Spaltenüberschriften sind die Attribute. Jede Datenzeile bildet einen Datensatz. Die einzelnen Zellen enthalten die jeweiligen Attributwerte."
+            },
+
+            // 9. THEORIE
+            {
+              type: "theory",
+              title: "Warum braucht man Primärschlüssel?",
+              text: "Stell dir vor, zwei Schüler heißen beide „Max Müller“ und besuchen sogar dieselbe Klasse. Wie kann man sicher unterscheiden, welcher Datensatz zu welchem Schüler gehört?\n\nNamen eignen sich dafür nicht immer, da sie mehrfach vorkommen können. Auch andere Informationen können bei mehreren Einträgen identisch sein.\n\nDeshalb benötigt man in relationalen Datenbanken eine Möglichkeit, jeden Datensatz eindeutig zu identifizieren. Dafür gibt es den **Primärschlüssel**."
+            },
+
+            // 10. THEORIE
+            {
+              type: "theory",
+              title: "Der Primärschlüssel (Primary Key)",
+              text: "Ein **Primärschlüssel** ist ein Attribut oder eine Kombination mehrerer Attribute, mit denen sich jeder Datensatz einer Tabelle eindeutig identifizieren lässt.\n\nEin Primärschlüssel muss zwei wichtige Bedingungen erfüllen:\n\n1. **Eindeutigkeit:** Jeder Datensatz muss einen eigenen, unverwechselbaren Schlüsselwert besitzen. Derselbe Schlüsselwert darf nicht mehrfach vorkommen.\n2. **Kein NULL-Wert:** Ein Primärschlüssel darf nicht leer sein. Jeder Datensatz benötigt einen Schlüsselwert."
+            },
+
+            // 11. CHECK
+            {
+              type: "check",
+              title: "Verständnischeck: Primärschlüssel",
+              text: "Welche Eigenschaft macht eine Schülernummer besonders geeignet als Primärschlüssel?",
+              options: [
+                {
+                  text: "Sie enthält möglichst viele Informationen über den Schüler.",
+                  correct: false,
+                  feedback: "Ein Primärschlüssel muss nicht viele Informationen enthalten. Entscheidend ist, dass er jeden Datensatz eindeutig identifiziert."
+                },
+                {
+                  text: "Sie ist für jeden Schüler eindeutig und niemals leer.",
+                  correct: true,
+                  feedback: "Richtig! Eindeutigkeit und ein vorhandener Wert sind die entscheidenden Eigenschaften."
+                },
+                {
+                  text: "Sie besteht immer aus dem Vor- und Nachnamen des Schülers.",
+                  correct: false,
+                  feedback: "Namen können mehrfach vorkommen. Deshalb sind sie nicht grundsätzlich als Primärschlüssel geeignet."
+                },
+                {
+                  text: "Sie kann bei mehreren Schülern denselben Wert besitzen, solange die Klasse unterschiedlich ist.",
+                  correct: false,
+                  feedback: "Ein Primärschlüssel muss innerhalb der Tabelle eindeutig sein. Er darf nicht mehrfach vorkommen."
+                }
+              ],
+              explanation: "Ein Primärschlüssel dient dazu, jeden Datensatz eindeutig zu erkennen. Deshalb darf kein Schlüsselwert doppelt vorkommen oder fehlen."
+            },
+
+            // 12. AUFGABE
+            {
+              type: "task",
+              title: "Aufgabe: Einen Primärschlüssel auswählen",
+              level: "Anwendung",
+              text: "Eine Tabelle speichert Informationen über Schüler:\n\n**| Vorname | Nachname | Geburtsdatum | Schülernummer |**\n\n| Mia | Müller | 12.03.2010 | 101 |\n\n| Max | Müller | 12.03.2010 | 102 |\n\n| Ben | Fischer | 21.07.2010 | 103 |\n\nWelches Attribut eignet sich am besten als Primärschlüssel?\n\nBegründe deine Entscheidung. Erkläre außerdem, warum der Vorname oder das Geburtsdatum allein weniger geeignet sind.",
+              hint: "Suche ein Attribut, dessen Werte bei jedem Schüler unterschiedlich sind und immer vorhanden sein müssen.",
+              solution: "Schülernummer eignet sich am besten: Eindeutig und nicht NULLABLE\n\nVorname ungeeignet: mehrere Schüler können denselben Vornamen haben. \n\nGeburtsdatum ungeeignet: mehrere Schüler können am selben Tag geboren sein.",
+              explain: "Ein Primärschlüssel muss nicht unbedingt eine inhaltlich bedeutungsvolle Information sein. Häufig verwendet man eine eigens vergebene Nummer, um jeden Datensatz eindeutig zu kennzeichnen."
+            },
+
+            // 13. THEORIE
+            {
+              type: "theory",
+              title: "Beziehungen zwischen Tabellen",
+              text: "Bisher haben wir einzelne Tabellen betrachtet. In einer echten Datenbank gibt es jedoch meistens mehrere Tabellen, deren Informationen zusammengehören.\n\nBeispiel einer Schule:\n\n- Eine Tabelle enthält Schüler.\n- Eine weitere Tabelle enthält Klassen.\n- Eine andere Tabelle enthält Lehrkräfte.\n\nEin Schüler gehört beispielsweise zu einer bestimmten Klasse. Diese Information verbindet die Schülertabelle mit der Klassentabelle.\n\nSolche Verknüpfungen nennt man **Beziehungen** zwischen Tabellen.\n\nDadurch muss man Informationen nicht unnötig mehrfach speichern. Statt die vollständigen Klasseninformationen bei jedem Schüler zu wiederholen, können die Tabellen aufeinander Bezug nehmen.\n\nWie diese Beziehungen technisch umgesetzt werden, schauen wir uns später genauer an."
+            },
+
+            // 14. QUIZ
+            {
+              type: "quiz",
+              title: "Quiz: Warum Tabellen verknüpfen?",
+              text: "Eine Schule speichert Klasseninformationen in einer eigenen Tabelle. Warum ist es sinnvoll, diese mit der Schülertabelle zu verbinden?",
+              options: [
+                {
+                  text: "Damit jeder Schüler eine vollständige Kopie aller Informationen seiner Klasse erhält.",
+                  correct: false,
+                  feedback: "Das würde Informationen unnötig vervielfachen. Beziehungen sollen gerade helfen, solche Wiederholungen zu vermeiden."
+                },
+                {
+                  text: "Damit beide Tabellen zu einer einzigen Tabelle werden und getrennt nicht mehr existieren.",
+                  correct: false,
+                  feedback: "Die Tabellen bleiben eigenständig. Durch Beziehungen können ihre zusammengehörigen Informationen miteinander verknüpft werden."
+                },
+                {
+                  text: "Damit zusammengehörige Informationen aus verschiedenen Tabellen gemeinsam genutzt werden können.",
+                  correct: true,
+                  feedback: "Richtig! Beziehungen ermöglichen es, Informationen aus mehreren Tabellen miteinander in Zusammenhang zu bringen."
+                },
+                {
+                  text: "Damit die Datenbank weniger Attribute und Datensätze benötigt.",
+                  correct: false,
+                  feedback: "Das ist nicht der eigentliche Zweck. Beziehungen schaffen einen Zusammenhang zwischen getrennt gespeicherten Informationen."
+                }
+              ],
+              explanation: "Beziehungen ermöglichen es, Informationen sinnvoll auf mehrere Tabellen zu verteilen und trotzdem gemeinsam darauf zugreifen zu können."
+            },
+
+            // 15. ZUSAMMENFASSUNG
+            {
+              type: "summary",
+              title: "Das solltest du mitnehmen",
+              points: ["Du kennst jetzt den grundlegenden Aufbau relationaler Datenbanken:",
+                      "**Relationale Datenbank:** Organisiert Informationen in Tabellen, zwischen denen Beziehungen bestehen können.",
+                      "**Tabelle:** Besteht aus Zeilen und Spalten.",
+                      "**Zeile:** Enthält einen vollständigen Datensatz.",
+                      "**Spalte:** Beschreibt ein Attribut.",
+                      "**Attributwert:** Ist der konkrete Wert innerhalb einer Tabellenzelle.",
+                      "**Primärschlüssel:** Identifiziert jeden Datensatz eindeutig und darf weder doppelt noch leer sein.",
+                      "**Beziehungen:** Verbinden zusammengehörige Informationen aus verschiedenen Tabellen.",
+                "Im nächsten Abschnitt lernst du weitere grundlegende Begriffe kennen, die dir helfen, Daten und ihre Eigenschaften noch besser zu verstehen."
+              ]
+            }
+          ]
+
+        },
+        {
+          id: "k2.4",
+          title: "2.4 Klassen, Objekte, Attribute",
+
+          blocks: [
+            // 1. ZIEL
+            {
+              type: "goal",
+              title: "Klassen, Objekte und Attribute",
+              text: "In den letzten Abschnitten hast du gelernt, wie relationale Datenbanken aufgebaut sind. Dabei sind dir bereits Begriffe wie Tabelle, Datensatz und Attribut begegnet.\n\nJetzt lernst du eine weitere Art kennen, Informationen zu beschreiben: \n\nDie **objektorientierte Modellierung**. Dabei spielen Klassen, Objekte und Attribute eine wichtige Rolle.\n\nBesonders wichtig wird sein, die Begriffe richtig voneinander zu unterscheiden."
+            },
+
+            // 2. THEORIE
+            {
+              type: "theory",
+              title: "Zunächst ein Beispiel aus dem Alltag",
+              text: "Stell dir vor, du möchtest eine Software für eine Schule entwickeln. Darin sollen verschiedene Schüler mit ihren Informationen dargestellt werden.\n\nAlle Schüler haben bestimmte Eigenschaften gemeinsam:\n\n- einen Vornamen\n- einen Nachnamen\n- ein Geburtsdatum\n- eine Klasse\n\nTrotzdem unterscheiden sich die einzelnen Schüler voneinander. Jeder hat seinen eigenen Namen, sein eigenes Geburtsdatum und gehört möglicherweise zu einer anderen Klasse.\n\nWie kann man solche Gemeinsamkeiten und Unterschiede sinnvoll beschreiben?\n\nGenau dafür verwendet man in der objektorientierten Modellierung **Klassen und Objekte**."
+            },
+
+            // 3. THEORIE
+            {
+              type: "theory",
+              title: "Was ist eine Klasse?",
+              text: "Eine **Klasse** ist eine Art Bauplan oder Vorlage. Sie beschreibt, welche Eigenschaften und welches grundlegende Verhalten Objekte einer bestimmten Art besitzen können.\n\nBeispiel: Die Klasse „Schüler“ beschreibt allgemein, welche Eigenschaften ein Schüler haben kann.\n\nDazu gehören beispielsweise:\n\n- Vorname\n- Nachname\n- Geburtsdatum\n\nDie Klasse beschreibt dabei noch keinen bestimmten Schüler. Sie legt lediglich fest, wie ein Schüler grundsätzlich beschrieben werden kann.\n\nMan kann sich eine Klasse wie einen Bauplan für ein Haus vorstellen: \n\nDer Bauplan beschreibt, wie ein Haus aufgebaut sein soll, ist aber selbst noch kein fertiges Haus."
+            },
+
+            // 4. CHECK
+            {
+              type: "check",
+              title: "Verständnischeck: Klassen",
+              text: "Eine Software soll verschiedene Bücher verwalten. Was beschreibt die Klasse „Buch“?",
+              options: [
+                {
+                  text: "Ein bestimmtes Buch, beispielsweise „Der Hobbit“.",
+                  correct: false,
+                  feedback: "Das wäre ein konkretes Objekt. Eine Klasse beschreibt nicht ein einzelnes Buch, sondern den allgemeinen Aufbau solcher Bücher."
+                },
+                {
+                  text: "Die Sammlung aller Bücher, die in der Software gespeichert sind.",
+                  correct: false,
+                  feedback: "Das beschreibt eher eine Sammlung von Objekten. Die Klasse ist die Vorlage, nach der einzelne Bücher beschrieben werden."
+                },
+                {
+                  text: "Die allgemeinen Eigenschaften, die ein Buch besitzen kann.",
+                  correct: true,
+                  feedback: "Richtig! Die Klasse beschreibt beispielsweise, dass ein Buch einen Titel, einen Autor und ein Erscheinungsjahr haben kann."
+                },
+                {
+                  text: "Das Programm, mit dem man Bücher lesen kann.",
+                  correct: false,
+                  feedback: "Eine Klasse ist kein vollständiges Programm. Sie beschreibt den Aufbau einer bestimmten Art von Objekten."
+                }
+              ],
+              explanation: "Eine Klasse ist eine allgemeine Beschreibung. Sie legt fest, welche Eigenschaften zu einer bestimmten Objektart gehören."
+            },
+
+            // 5. THEORIE
+            {
+              type: "theory",
+              title: "Was ist ein Objekt?",
+              text: "Ein **Objekt** ist ein konkretes Exemplar einer Klasse.\n\nWenn die Klasse „Schüler“ beschreibt, wie Schüler grundsätzlich aufgebaut sind, dann ist beispielsweise Mia Schneider ein konkretes Objekt dieser Klasse.\n\nEin weiteres Objekt könnte Ben Fischer sein.\n\nBeide Objekte gehören zur selben Klasse und besitzen deshalb grundsätzlich dieselben vorgesehenen Eigenschaften. Die konkreten Werte dieser Eigenschaften können sich jedoch unterscheiden.\n\nDie Klasse ist also die Vorlage, die Objekte sind die konkreten Exemplare."
+            },
+
+            // 6. QUIZ
+            {
+              type: "quiz",
+              title: "Quiz: Klasse oder Objekt?",
+              text: "Eine Anwendung verwaltet Fahrräder. Darin gibt es die Beschreibung „Fahrrad“ und ein bestimmtes rotes Fahrrad mit der Seriennummer F-1042. Welche Aussage stimmt?",
+              options: [
+                {
+                  text: "„Fahrrad“ ist ein Objekt und das rote Fahrrad ist eine Klasse.",
+                  correct: false,
+                  feedback: "Die Begriffe sind vertauscht. „Fahrrad“ ist die allgemeine Vorlage, das konkrete rote Fahrrad ist ein Objekt."
+                },
+                {
+                  text: "Beides sind Objekte, da beide Fahrräder beschreiben.",
+                  correct: false,
+                  feedback: "Die allgemeine Beschreibung ist kein konkretes Exemplar. Sie bildet die Klasse."
+                },
+                {
+                  text: "„Fahrrad“ ist eine Klasse und das rote Fahrrad ist ein Objekt dieser Klasse.",
+                  correct: true,
+                  feedback: "Richtig! Die Klasse beschreibt allgemein Fahrräder. Das konkrete Fahrrad ist ein Objekt."
+                },
+                {
+                  text: "„Fahrrad“ ist eine Datenbank und das rote Fahrrad ein Datensatz.",
+                  correct: false,
+                  feedback: "Das könnte eine andere Beschreibung in einem Datenbankkontext sein. Hier geht es aber um Klassen und Objekte."
+                }
+              ],
+              explanation: "Eine Klasse beschreibt eine allgemeine Art von Dingen. Ein Objekt ist ein bestimmtes Exemplar dieser Klasse."
+            },
+
+            // 7. THEORIE
+            {
+              type: "theory",
+              title: "Was sind Attribute?",
+              text: "Objekte besitzen Eigenschaften, die sie näher beschreiben. Diese Eigenschaften nennt man in der objektorientierten Modellierung **Attribute**.\n\nBeispiel: Ein Objekt der Klasse „Schüler“ kann folgende Attribute besitzen:\n\n- Vorname\n- Nachname\n- Geburtsdatum\n- Klasse\n\nDie Attribute beschreiben also, welche Informationen zu einem Objekt gehören.\n\nWichtig ist die Unterscheidung zwischen einem Attribut und seinem konkreten Wert:\n\n- Attribut: Vorname\n- Attributwert: Mia\n\nDas Attribut beschreibt, welche Information gespeichert wird. Der Attributwert gibt an, wie diese Information bei einem bestimmten Objekt konkret aussieht."
+            },
+
+            // 8. CHECK
+            {
+              type: "check",
+              title: "Verständnischeck: Attribute",
+              text: "Ein Objekt der Klasse „Auto“ besitzt das Attribut „Farbe“. Der konkrete Wert lautet „Blau“. Was ist was?",
+              options: [
+                {
+                  text: "„Farbe“ ist der Attributwert und „Blau“ das Objekt.",
+                  correct: false,
+                  feedback: "„Farbe“ ist die Eigenschaft. „Blau“ ist der konkrete Wert dieser Eigenschaft."
+                },
+                {
+                  text: "„Farbe“ ist das Attribut und „Blau“ der Attributwert.",
+                  correct: true,
+                  feedback: "Genau! Das Attribut beschreibt die Eigenschaft, der Attributwert gibt ihre konkrete Ausprägung an."
+                },
+                {
+                  text: "„Farbe“ ist die Klasse und „Blau“ das Attribut.",
+                  correct: false,
+                  feedback: "Die Klasse wäre beispielsweise „Auto“. „Farbe“ ist eine Eigenschaft dieser Klasse."
+                },
+                {
+                  text: "„Farbe“ ist das Objekt und „Blau“ die Klasse.",
+                  correct: false,
+                  feedback: "Ein Objekt wäre ein konkretes Auto. Die Farbe ist lediglich eine seiner Eigenschaften."
+                }
+              ],
+              explanation: "Attribute beschreiben Eigenschaften. Attributwerte sind die konkreten Werte dieser Eigenschaften bei einem bestimmten Objekt."
+            },
+
+            // 9. QUIZ MIT EINGABE
+            {
+              type: "quiz",
+              title: "Wissenscheck: Begriffe richtig zuordnen",
+              text: "Ein Objekt der Klasse „Buch“ besitzt folgende Informationen:\n\n- Titel: Der Hobbit\n\n- Autor: J. R. R. Tolkien\n\n- Erscheinungsjahr: 1937\n\nGib das Attribut ein, dessen Attributwert „J. R. R. Tolkien“ lautet.",
+              accept: ["Autor", "autor"],
+              explanation: "Richtig ist „Autor“. Das ist die Eigenschaft des Buches. „J. R. R. Tolkien“ ist der konkrete Attributwert.",
+              placeholder: "Deine Antwort ..."
+            },
+
+            // 10. AUFGABE
+            {
+              type: "task",
+              title: "Aufgabe: Eigene Klasse entwickeln",
+              level: "Anwendung",
+              text: "Du entwickelst eine Anwendung zur Verwaltung von Videospielen.\n\nÜberlege dir:\n\n1. Wie könnte eine passende Klasse heißen?\n\n2. Welche vier Attribute könnte diese Klasse besitzen?\n\n3. Nenne für zwei dieser Attribute jeweils einen möglichen Attributwert eines konkreten Objekts.\n\nSchreibe deine Antwort auf, bevor du die Lösung öffnest.",
+              hint: "Überlege, welche Informationen du über jedes einzelne Videospiel wissen möchtest. Titel, Genre und Erscheinungsjahr wären beispielsweise denkbare Eigenschaften.",
+              solution: "Klasse: Videospiel\n\nMögliche Attribute:\n- Titel\n- Genre\n- Erscheinungsjahr\n- Entwickler\n\nBeispiel für ein konkretes Objekt:\n- Titel: Minecraft\n- Genre: Sandbox\n- Erscheinungsjahr: 2011\n- Entwickler: Mojang",
+              explain: "Es gibt viele mögliche Lösungen. Wichtig ist, dass die Klasse eine allgemeine Art von Dingen beschreibt und ihre Attribute passende Eigenschaften dieser Dinge darstellen."
+            },
+
+            // 11. THEORIE
+            {
+              type: "theory",
+              title: "Die drei Begriffe im Zusammenhang",
+              text: "Jetzt können wir die drei wichtigsten Begriffe zusammenführen:\n\n**Klasse:** Beschreibt allgemein, welche Eigenschaften eine bestimmte Art von Objekten besitzt.\n\n**Objekt:** Ist ein konkretes Exemplar einer Klasse.\n\n**Attribut:** Beschreibt eine Eigenschaft eines Objekts.\n\nEin vollständiges Beispiel:\n\n- Klasse: Schüler\n- Objekt: Mia Schneider\n- Attribute: Vorname, Nachname, Geburtsdatum\n- Attributwerte: Mia, Schneider, 12.03.2010\n\nDu kannst dir merken:\n\nDie Klasse legt fest, welche Eigenschaften es gibt. Das Objekt besitzt konkrete Werte für diese Eigenschaften."
+            },
+
+            // 12. QUIZ MIT EINGABE
+            {
+              type: "quiz",
+              title: "Wissenscheck: Klasse bestimmen",
+              text: "In einer Anwendung gibt es die folgenden konkreten Objekte:\n\n- Mia Schneider\n- Ben Fischer\n- Lena Weber\n\nAlle drei sind Schüler.\n\nWie heißt die gemeinsame Klasse?",
+              accept: ["Schüler", "Schueler", "schüler", "schueler"],
+              explanation: "Die gemeinsame Klasse heißt „Schüler“. Die drei genannten Personen sind konkrete Objekte dieser Klasse.",
+              placeholder: "Name der Klasse ..."
+            },
+
+            // 13. QUIZ MIT EINGABE
+            {
+              type: "quiz",
+              title: "Wissenscheck: Attributwert bestimmen",
+              text: "Gegeben ist ein Objekt der Klasse „Auto“:\n\n- Marke: Volkswagen\n- Modell: Golf\n- Farbe: Rot\n- Baujahr: 2020\n\nWelchen Attributwert besitzt das Attribut „Modell“?",
+              accept: ["Golf", "golf"],
+              explanation: "Der Attributwert lautet „Golf“. Das Attribut heißt „Modell“ und der konkrete Wert dieses Attributs ist „Golf“.",
+              placeholder: "Deine Antwort ..."
+            },
+
+            // 14. THEORIE
+            {
+              type: "theory",
+              title: "Zusammenhang mit relationalen Datenbanken",
+              text: "Du kennst nun zwei unterschiedliche Arten, Informationen zu betrachten:\n\n**Objektorientierte Modellierung:**\n\n- Klassen beschreiben allgemeine Vorlagen.\n\n- Objekte sind konkrete Exemplare.\n\n- Attribute beschreiben Eigenschaften der Objekte.\n\n**Relationale Modellierung:**\n\n- Tabellen organisieren Informationen.\n\n- Datensätze enthalten konkrete Einträge.\n\n- Attribute beschreiben die Eigenschaften, die als Spalten gespeichert werden.\n\nDie Begriffe ähneln sich, weil beide Ansätze Informationen und ihre Eigenschaften beschreiben. Sie sind aber nicht gleichbedeutend.\n\nEine Klasse ist beispielsweise nicht einfach eine Tabelle und ein Objekt ist nicht automatisch dasselbe wie ein Datensatz. Die beiden Konzepte betrachten Daten aus unterschiedlichen Blickwinkeln."
+            },
+
+            // 15. QUIZ
+            {
+              type: "quiz",
+              title: "Quiz: Die Unterschiede erkennen",
+              text: "Welche Aussage beschreibt den Unterschied zwischen einer Klasse und einer Tabelle am besten?",
+              options: [
+                {
+                  text: "Eine Klasse und eine Tabelle sind grundsätzlich dasselbe und können immer direkt gleichgesetzt werden.",
+                  correct: false,
+                  feedback: "Die Begriffe haben unterschiedliche Bedeutungen. Eine Klasse gehört zur objektorientierten Modellierung, eine Tabelle zur relationalen Datenbank."
+                },
+                {
+                  text: "Eine Klasse beschreibt eine Art von Objekten, während eine Tabelle Informationen in einer relationalen Datenbank organisiert.",
+                  correct: true,
+                  feedback: "Richtig! Beide beschreiben beziehungsweise organisieren Informationen, aber auf unterschiedliche Weise."
+                },
+                {
+                  text: "Eine Tabelle beschreibt nur einen einzelnen Datensatz, während eine Klasse mehrere Tabellen enthält.",
+                  correct: false,
+                  feedback: "Eine Tabelle kann viele Datensätze enthalten. Eine Klasse ist eine allgemeine Beschreibung von Objekten."
+                },
+                {
+                  text: "Eine Klasse enthält ausschließlich Attributwerte, eine Tabelle ausschließlich Attributnamen.",
+                  correct: false,
+                  feedback: "Eine Klasse beschreibt Eigenschaften und Verhalten. Eine Tabelle enthält sowohl Spaltenüberschriften als auch konkrete Datenzeilen."
+                }
+              ],
+              explanation: "Eine Klasse ist ein Konzept der objektorientierten Modellierung. Eine Tabelle ist ein Bestandteil einer relationalen Datenbank. Die Begriffe können sich in ihrer Funktion ähneln, sind aber nicht identisch."
+            },
+
+            // 16. QUIZ
+            {
+              type: "quiz",
+              title: "Quiz: Was gehört wohin?",
+              text: "Ordne die folgenden Begriffe gedanklich dem passenden Konzept zu:\n\n- Klasse „Buch“\n- Objekt „Der Hobbit“\n- Attribut „Titel“\n- Tabelle „Bücher“\n- Datensatz zu „Der Hobbit“\n\nWelche Aussage ist richtig?",
+              options: [
+                {
+                  text: "„Buch“ ist eine Tabelle und „Bücher“ ist eine Klasse.",
+                  correct: false,
+                  feedback: "Die Begriffe wurden vertauscht. „Buch“ ist hier die objektorientierte Klasse, „Bücher“ die relationale Tabelle."
+                },
+                {
+                  text: "„Der Hobbit“ ist ein Attributwert und gleichzeitig automatisch ein Primärschlüssel.",
+                  correct: false,
+                  feedback: "„Der Hobbit“ kann ein Titel-Attributwert sein. Ob er als Primärschlüssel geeignet ist, ist eine andere Frage."
+                },
+                {
+                  text: "Die Klasse „Buch“ beschreibt Objekte, während die Tabelle „Bücher“ Datensätze enthält.",
+                  correct: true,
+                  feedback: "Genau! Das ist die grundlegende Unterscheidung der beiden Konzepte."
+                },
+                {
+                  text: "Ein Datensatz ist eine Klasse und ein Objekt ist eine Spalte.",
+                  correct: false,
+                  feedback: "Ein Datensatz gehört zur Tabellenstruktur. Ein Objekt gehört zur objektorientierten Sichtweise."
+                }
+              ],
+              explanation: "Achte immer darauf, in welchem Zusammenhang ein Begriff verwendet wird: objektorientierte Modellierung oder relationale Datenbank."
+            },
+
+            // 17. TRANSFERAUFGABE
+            {
+              type: "task",
+              title: "Transferaufgabe: Eine Schulverwaltung",
+              level: "Transfer",
+              text: "Du sollst eine Schulverwaltungssoftware konzipieren.\n\nDarin sollen Schüler verwaltet werden. Jeder Schüler besitzt einen Vor- und Nachnamen, ein Geburtsdatum und eine Klasse.\n\nBearbeite folgende Aufgaben:\n\n1. Wie könnte die passende Klasse heißen?\n2. Nenne vier passende Attribute.\n3. Beschreibe ein konkretes Objekt dieser Klasse mit seinen Attributwerten.\n4. Erkläre in eigenen Worten den Unterschied zwischen der Klasse und dem konkreten Objekt.\n5. In einer relationalen Datenbank gibt es eine Tabelle „Schüler“. Warum ist diese Tabelle nicht einfach dasselbe wie die Klasse „Schüler“?",
+              hint: "Denke zuerst an die allgemeine Vorlage, dann an eine konkrete Person. Bei der letzten Frage musst du zwischen objektorientierter Modellierung und relationaler Speicherung unterscheiden.",
+              solution: "1. Klasse: Schüler\n2. Attribute: Vorname, Nachname, Geburtsdatum, Klasse\n3. Objekt: Mia Schneider mit den Attributwerten Mia, Schneider, 12.03.2010 und 10a.\n4. Klasse: allgemeine Beschreibung der Attribute. Objekt: Konkrete Entität\n5. Klasse: objektorientierten Modellierung. Tabelle: organisiert Informationen.",
+              explain: "Die Aufgabe verbindet alle wichtigen Begriffe. Besonders wichtig ist die letzte Unterscheidung: Ähnliche Begriffe aus zwei unterschiedlichen Konzepten dürfen nicht einfach gleichgesetzt werden."
+            },
+
+            // 18. ZUSAMMENFASSUNG
+            {
+              type: "summary",
+              title: "Das solltest du mitnehmen",
+              points: [
+                      "Du hast die grundlegenden Begriffe der objektorientierten Modellierung kennengelernt:",
+                      "**Klasse:** Allgemeine Vorlage, die beschreibt, welche Eigenschaften Objekte besitzen können.",
+                      "**Objekt:** Ein konkretes Exemplar einer Klasse.",
+                      "**Attribut:** Eine Eigenschaft eines Objekts.",
+                      "**Attributwert:** Der konkrete Wert einer Eigenschaft bei einem bestimmten Objekt.",
+                "**Wichtig:** Klassen und Objekte gehören zur objektorientierten Modellierung. Tabellen und Datensätze gehören zur relationalen Datenbank. Auch wenn sich die Begriffe teilweise ähneln, beschreiben sie unterschiedliche Konzepte.\n\nDamit hast du die wichtigsten Grundlagen kennengelernt, um im nächsten Kapitel mit SQL und relationalen Datenbanken zu arbeiten."]
+            }
+          ]
+        },
+        {
+          id: "k2.5",
+          title: "2.5 SQL Grundlagen",
+
+          blocks: [
+            // 1. ZIEL
+            {
+              type: "goal",
+              title: "Datenbanken selbst abfragen",
+              text: "Bisher hast du gelernt, wie Datenbanken aufgebaut sind und wie Informationen darin gespeichert werden. Jetzt möchtest du diese Informationen gezielt abrufen.\n\nStell dir vor, du betreibst einen Buchladen und möchtest wissen, welche Bücher du auf Lager hast, welche Bücher besonders günstig sind oder welche Bücher nach dem Jahr 2000 erschienen sind.\n\nDafür verwendest du **SQL** (=Structured Query Language). In diesem Abschnitt schreibst du deine ersten **eigenen SQL-Abfragen** und probierst sie direkt in der **SQL IDE** aus."
+            },
+
+            // 2. THEORIE
+            {
+              type: "theory",
+              title: "Was ist SQL?",
+              text: "**SQL** steht für Structured Query Language. Auf Deutsch ungefähr: strukturierte Abfragesprache.\n\nSQL ist eine Sprache, mit der man mit relationalen Datenbanken arbeiten kann. Man schreibt Anweisungen, die dem Datenbanksystem mitteilen, was mit den gespeicherten Daten passieren soll.\n\nMit SQL kann man beispielsweise:\n\n- Daten aus Tabellen abrufen und anzeigen.\n- Datensätze nach bestimmten Bedingungen filtern.\n- Ergebnisse sortieren.\n- Neue Daten hinzufügen oder vorhandene Daten verändern und löschen.\n\nIn diesem Unterkapitel konzentrieren wir uns zunächst auf das **Abrufen, Filtern und Sortieren** von Daten. Das ist die Grundlage für viele weitere SQL-Abfragen."
+            },
+
+            // 3. THEORIE
+            {
+              type: "theory",
+              title: "Unsere Datenbank: buchladen.sqlite",
+              text: "Für die folgenden Aufgaben verwenden wir die Datenbank `**buchladen.sqlite**`.\n\n Du findest sie im Ordner `**Datenbanken**` und kannst sie direkt in die **SQL IDE** importieren: **https://paulmassmann.github.io/sql-playground/** \n\n  Sie enthält Informationen über Bücher und Bestellungen eines fiktiven Buchladens.\n\nEs gibt zwei Tabellen:\n\n**buecher**\n\n- buch_id: eindeutige Buchnummer\n- titel: Titel des Buches\n- autor: Name des Autors\n- genre: Genre des Buches\n- erscheinungsjahr: Jahr der Veröffentlichung\n- preis: Preis des Buches\n- lagerbestand: Anzahl der aktuell verfügbaren Exemplare\n\n**bestellungen**\n\n- bestell_id: eindeutige Bestellnummer\n- buch_id: Buchnummer des bestellten Buches\n- kundenname: Name des Kunden\n- bestelldatum: Datum der Bestellung\n- status: aktueller Bestellstatus\n\nWir beginnen mit der Tabelle `buecher`. Die Tabelle `bestellungen` wird später ebenfalls noch wichtig."
+            },
+
+            // 4. AUFGABE
+            {
+              type: "task",
+              title: "Vorbereitung: Datenbank öffnen",
+              level: "Einstieg",
+              text: "Öffne jetzt die Online-SQL-IDE:\n\n**https://paulmassmann.github.io/sql-playground/**\n\nImportiere dort die Datenbank `buchladen.sqlite`, welche du im Ordner `**Datenbanken**` finden kannst und verschaffe dir in Ruhe einen Überblick über die verfügbaren Tabellen.\n\n1. Navigiere zum Tab `**Tabellendaten**`.\n2. Sieh dir die Spalten und einige gespeicherte Datensätze der Tabelle `buecher an.\n3. Öffne anschließend auch `bestellungen`.\n4. Überlege: Welche Informationen findest du in welcher Tabelle?\n\nDu musst noch keine SQL-Abfrage schreiben.",
+              hint: "Achte besonders auf die Spaltennamen. Du wirst sie in den nächsten Aufgaben für deine SQL-Abfragen benötigen.",
+              solution: "Die Datenbank enthält die Tabellen `buecher` und `bestellungen`.\n\nDie Tabelle buecher enthält Informationen über die Bücher. \n\nDie Tabelle bestellungen enthält Informationen über die Bestellungen.",
+              explain: "Bevor du eine Datenbank abfragen kannst, solltest du wissen, welche Tabellen und Spalten überhaupt vorhanden sind. SQL kann nur auf tatsächlich vorhandene Tabellen und Spalten zugreifen."
+            },
+
+            // 5. THEORIE
+            {
+              type: "theory",
+              title: "Der Aufbau einer SQL-Abfrage",
+              text: "Eine SQL-Abfrage besteht aus verschiedenen Bestandteilen. Jeder Bestandteil übernimmt eine bestimmte Aufgabe.\n\nEine einfache Abfrage sieht beispielsweise so aus:\n\n`SELECT titel\nFROM buecher;`\n\n\nDiese Abfrage sagt dem Datenbanksystem:\n\n- `SELECT`: Welche Informationen sollen angezeigt werden?\n- `FROM`: Aus welcher Tabelle sollen die Informationen stammen?\n\nDie Abfrage bedeutet also: Zeige mir die `titel` aller Bücher aus der Tabelle `buecher`.\n\nDas Semikolon `;` markiert das Ende einer SQL-Anweisung. Es ist eine gute Gewohnheit, jede Abfrage damit abzuschließen."
+            },
+            // 6. THEORIE
+            {
+              type: "syntax",
+              title: "SELECT und FROM",
+              text: "Die beiden wichtigsten Bestandteile deiner ersten Abfragen sind `SELECT` und `FROM`.\n\n**SELECT** bestimmt, welche Spalten du sehen möchtest.\n\n**FROM** bestimmt, aus welcher Tabelle die Daten gelesen werden.",
+              code: "SELECT titel, autor \nFROM buecher;",
+              note: "Hier werden nur die Spalten `titel` und `autor` angezeigt.\n\nDu kannst auch mehrere Spalten auswählen. Trenne sie einfach durch Kommas.\n\nWenn du alle Spalten einer Tabelle anzeigen möchtest, kannst du `*` verwenden:\n\n`SELECT *\nFROM buecher;\n`\n\nDas Sternchen steht für alle Spalten der ausgewählten Tabelle.",
+            },
+
+            // 7. CHECK
+            {
+              type: "check",
+              title: "Verständnischeck: SELECT und FROM",
+              text: "Du möchtest alle Informationen über sämtliche Bücher anzeigen. Welche Abfrage ist dafür richtig?",
+              options: [
+                {
+                  text: "SELECT buecher FROM *;",
+                  correct: false,
+                  feedback: "Die Reihenfolge und Verwendung der Bestandteile ist falsch. Nach SELECT stehen die gewünschten Spalten, nach FROM die Tabelle."
+                },
+                {
+                  text: "SELECT * FROM buecher;",
+                  correct: true,
+                  feedback: "Richtig! Das Sternchen wählt alle Spalten aus und FROM gibt die Tabelle an."
+                },
+                {
+                  text: "FROM buecher SELECT *;",
+                  correct: false,
+                  feedback: "Die Bestandteile stehen in der falschen Reihenfolge. Eine einfache Abfrage beginnt mit SELECT."
+                },
+                {
+                  text: "SELECT alle FROM buecher;",
+                  correct: false,
+                  feedback: "„alle“ ist keine spezielle SQL-Schreibweise für sämtliche Spalten. Dafür verwendet man das Sternchen *."
+                }
+              ],
+              explanation: "Die Grundstruktur lautet: SELECT gewünschte_Spalten FROM Tabellenname;"
+            },
+
+            // 8. AUFGABE
+            {
+              type: "task",
+              title: "Aufgabe 1: SELECT und FROM Abfrage",
+              level: "Einstieg",
+              text: "Wechsle in die SQL IDE und schreibe eine Abfrage.\n\n**Aufgabe:** Zeige alle Spalten und alle Datensätze aus der Tabelle `buecher` an.\n\nFühre deine Abfrage aus und überprüfe, ob die Ergebnistabelle erscheint.\n\nÜberlege anschließend: Wie viele Datensätze werden angezeigt? Notiere dir die Anzahl.",
+              hint: "Du möchtest alle Spalten auswählen. Verwende dafür das Sternchen.",
+              solution: "SELECT *\nFROM buecher;",
+              explain: "SELECT * wählt alle Spalten aus. FROM buecher legt fest, dass die Daten aus der Tabelle buecher stammen. Jeder angezeigte Eintrag entspricht einem Datensatz. \n\n Anzahl an Datensätzen der Ergebnistabelle: 30"
+            },
+
+            // 9. AUFGABE
+            {
+              type: "task",
+              title: "Aufgabe 2: Nur bestimmte Spalten anzeigen",
+              level: "Anwendung",
+              text: "Du möchtest dir einen schnellen Überblick über die Bücher verschaffen. Dafür benötigst du nicht alle Informationen.\n\n**Aufgabe:** Zeige ausschließlich folgende Spalten aus der Tabelle `buecher` an:\n\n- titel\n- autor\n- preis\n\nFühre die Abfrage aus und vergleiche die Spalten deiner Ergebnistabelle mit der Aufgabenstellung.",
+              hint: "Hinter SELECT kannst du mehrere Spaltennamen durch Kommas getrennt angeben.",
+              solution: "SELECT titel, autor, preis\nFROM buecher;",
+              explain: "Es werden nur die drei ausgewählten Spalten angezeigt. Die übrigen Spalten der Tabelle werden bei dieser Abfrage nicht in der Ergebnistabelle ausgegeben. Die ursprüngliche Tabelle wird dadurch nicht verändert."
+            },
+
+            // 10. CHECK
+            {
+              type: "check",
+              title: "Verständnischeck: Spalten auswählen",
+              text: "Du führst folgende Abfrage aus:\n\n`SELECT autor, titel\nFROM buecher;\n`\n\nWas wird angezeigt?",
+              options: [
+                {
+                  text: "Alle Spalten der Tabelle, aber nur die ersten beiden Datensätze.",
+                  correct: false,
+                  feedback: "Die Anzahl der ausgewählten Spalten wird nicht durch die Anzahl der Datensätze begrenzt."
+                },
+                {
+                  text: "Die Spalten autor und titel, jeweils für alle Datensätze der Tabelle.",
+                  correct: true,
+                  feedback: "Richtig! Es werden alle Datensätze berücksichtigt, aber nur die beiden ausgewählten Spalten angezeigt."
+                },
+                {
+                  text: "Nur Bücher, deren Autor und Titel identisch sind.",
+                  correct: false,
+                  feedback: "Die Abfrage enthält keine Bedingung. Sie wählt lediglich zwei Spalten aus."
+                },
+                {
+                  text: "Die Spalten titel und autor in der Reihenfolge, in der sie in der Tabelle gespeichert sind.",
+                  correct: false,
+                  feedback: "Die Reihenfolge der ausgewählten Spalten richtet sich hier nach SELECT. Zuerst wird autor, danach titel angezeigt."
+                }
+              ],
+              explanation: "SELECT bestimmt sowohl, welche Spalten angezeigt werden, als auch deren Reihenfolge in der Ergebnistabelle."
+            },
+
+            // 11. THEORIE
+            {
+              type: "syntax",
+              title: "WHERE zum Filtern von Datensätzen",
+              text: "Bisher hast du immer alle Datensätze einer Tabelle angezeigt. Häufig möchtest du aber nur bestimmte Einträge sehen.\n\nBeispiel: Du möchtest nur Bücher anzeigen, deren Preis unter 15 Euro liegt.\n\nDafür verwendest du `WHERE`.\n\n`WHERE` legt eine Bedingung fest. Nur Datensätze, die diese Bedingung erfüllen, werden in der Ergebnistabelle angezeigt.",
+              code: "SELECT * \nFROM buecher \nWHERE preis < 15;",
+              note: "Die Abfrage zeigt alle Bücher an, deren Preis kleiner als 15 ist.\n" +
+                      "\n" +
+                      "Wichtig: WHERE filtert Datensätze. Es entfernt keine Daten aus der ursprünglichen Tabelle.",
+            },
+
+            // 12. THEORIE
+            {
+              type: "theory",
+              title: "Vergleichsoperatoren in WHERE",
+              text: "Um Bedingungen zu formulieren, verwendest du Vergleichsoperatoren:\n\n- `=` gleich \n\n- `!=` ungleich \n\n- `>` größer als \n\n- `<` kleiner als \n\n- `>=` größer oder gleich \n\n- `<=` kleiner oder gleich `lagerbestand \n\nBei Textwerten verwendest du einfache Anführungszeichen:\n\n`WHERE genre = 'Fantasy'`\n\nBei Zahlen brauchst du keine Anführungszeichen:\n\n`WHERE preis < 15\n`\n\nAchte darauf, dass du den Spaltennamen exakt so schreibst, wie er in der Tabelle vorkommt."
+            },
+            {
+              type: "syntax",
+              title: "Kombinieren von Bedingungen mit AND",
+              text: "Mit `AND` verknüpft man Bedingungen, bei denen **alle** Bedingungen gleichzeitig wahr sein müssen.",
+              code: "SELECT * \nFROM buecher \nWHERE preis < 15 AND erscheinungsjahr > 2010;",
+              note: "Die Abfrage zeigt alle Bücher an, deren Preis kleiner als 15 ist **UND** die nach dem Jahr 2010 veröffentlicht wurden."
+            },
+            {
+              type: "syntax",
+              title: "Kombinieren von Bedingungen mit AND",
+              text: "Mit `OR` verknüpft man Bedingungen, bei denen **mindestens eine** der Bedingungen wahr sein muss.",
+              code: "SELECT * \nFROM buecher \nWHERE autor = 'Cornelia Funke' OR autor = 'George Orwell'",
+              note: "Die Abfrage zeigt alle Bücher an, die von Cornelia Funke **ODER** George Orwell geschrieben wurden."
+            },
+            {
+              type: "syntax",
+              title: "Bedingungen umkehren mit NOT",
+              text: "Mit `NOT` kann man eine Bedingung umkehren.",
+              code: "SELECT * \nFROM buecher \nWHERE NOT genre = 'Fantasy'",
+              note: "Die Abfrage zeigt alle Bücher an, die **NICHT** dem Genre `Fantasy` zugeordnet werden."
+            },
+
+            // 13. CHECK
+            {
+              type: "check",
+              title: "Verständnischeck: Bedingungen",
+              text: "Welche Bedingung findet alle Bücher, deren Erscheinungsjahr 2020 oder später ist?",
+              options: [
+                {
+                  text: "erscheinungsjahr > 2020",
+                  correct: false,
+                  feedback: "Damit würdest du Bücher aus dem Jahr 2020 ausschließen. Gesucht sind auch Bücher aus genau diesem Jahr."
+                },
+                {
+                  text: "erscheinungsjahr <= 2020",
+                  correct: false,
+                  feedback: "Damit würdest du ältere Bücher auswählen, nicht Bücher ab dem Jahr 2020."
+                },
+                {
+                  text: "erscheinungsjahr >= 2020",
+                  correct: true,
+                  feedback: "Richtig! >= bedeutet größer oder gleich. Damit wird 2020 eingeschlossen."
+                },
+                {
+                  text: "erscheinungsjahr = 2020",
+                  correct: false,
+                  feedback: "Damit würdest du nur Bücher aus dem Jahr 2020 finden, nicht aus späteren Jahren."
+                }
+              ],
+              explanation: "Bei Formulierungen wie „ab 2020“ oder „mindestens 2020“ musst du den Gleichheitsanteil berücksichtigen. Dafür verwendest du >=."
+            },
+
+            // 14. AUFGABE
+            {
+              type: "task",
+              title: "Aufgabe 3: Bücher nach Preis filtern",
+              level: "Anwendung",
+              text: "Ein Kunde sucht ein günstiges Buch.\n\n**Aufgabe:** Zeige alle Bücher an, deren Preis unter 10 Euro liegt.\n\nZeige dabei nur folgende Spalten:\n\n- titel\n- autor\n- preis\n\nFühre die Abfrage aus.\n\nKontrolliere anschließend:\n\n- Enthält die Ergebnistabelle nur Bücher unter 10 Euro?\n- Wie viele Datensätze werden angezeigt?\n- Wie viele Spalten besitzt die Ergebnistabelle?",
+              hint: "Du benötigst SELECT für die drei Spalten und WHERE für die Preisbedingung.",
+              solution: "SELECT titel, autor, preis\nFROM buecher\nWHERE preis < 10;",
+              explain: "Die Bedingung preis < 10 wird für jeden Datensatz geprüft. Nur Bücher, deren Preis tatsächlich kleiner als 5 ist, erscheinen im Ergebnis. \n\n Anzahl an Datensätzen der Ergebnistabelle: 6 \n\n Anzahl an Spalten der Ergebnistabelle: 3"
+            },
+
+            // 15. AUFGABE
+            {
+              type: "task",
+              title: "Aufgabe 4: Bücher nach Genre filtern",
+              level: "Anwendung",
+              text: "Ein Kunde interessiert sich ausschließlich für Fantasy-Bücher.\n\n**Aufgabe:** Zeige alle Bücher aus dem Genre „Fantasy“ an.\n\nZeige folgende Spalten:\n\n- titel\n- autor\n- genre\n\nFühre deine Abfrage aus und überprüfe, ob in der Ergebnistabelle ausschließlich Fantasy-Bücher stehen.\n\nNotiere dir außerdem die Anzahl der gefundenen Bücher.",
+              hint: "Bei Textvergleichen musst du den gesuchten Wert in einfache Anführungszeichen setzen.",
+              solution: "SELECT titel, autor, genre\nFROM buecher\nWHERE genre = 'Fantasy';",
+              explain: "Die Bedingung vergleicht den Wert in der Spalte genre mit dem Text Fantasy. Nur Datensätze, bei denen der Wert übereinstimmt, werden angezeigt. \n\nAnzahl an Datensätzen der Ergebnistabelle: 12"
+            },
+
+            // 16. QUIZ
+            {
+              type: "quiz",
+              title: "Quiz: SQL-Abfrage verstehen",
+              text: "Was liefert diese Abfrage?\n\n`SELECT titel, preis\nFROM buecher\nWHERE preis >= 20;\n`",
+              options: [
+                {
+                  text: "Alle Bücher, deren Preis kleiner als 20 Euro ist.",
+                  correct: false,
+                  feedback: "Das wäre die Bedingung preis < 20. Hier wird >= verwendet."
+                },
+                {
+                  text: "Alle Bücher mit einem Preis von genau 20 Euro.",
+                  correct: false,
+                  feedback: "Die Bedingung >= schließt auch höhere Preise ein."
+                },
+                {
+                  text: "Die Titel und Preise aller Bücher, die mindestens 20 Euro kosten.",
+                  correct: true,
+                  feedback: "Richtig! Es werden nur die Spalten titel und preis angezeigt und auf Preise ab 20 Euro gefiltert."
+                },
+                {
+                  text: "Alle Informationen über Bücher, deren Preis mindestens 20 Euro beträgt.",
+                  correct: false,
+                  feedback: "Die Bedingung ist richtig erkannt, aber SELECT wählt nur titel und preis aus, nicht alle Spalten."
+                }
+              ],
+              explanation: "Lies eine SQL-Abfrage am besten Schritt für Schritt: SELECT bestimmt die Spalten, FROM die Tabelle und WHERE die Bedingung."
+            },
+
+            // 17. AUFGABE
+            {
+              type: "task",
+              title: "Aufgabe 5: Bücher nach Erscheinungsjahr filtern",
+              level: "Anwendung",
+              text: "Du möchtest ältere Bücher aus dem Sortiment finden.\n\n**Aufgabe:** Zeige alle Bücher an, die vor dem Jahr 1990 erschienen sind.\n\nZeige folgende Informationen:\n\n- titel\n- autor\n- erscheinungsjahr\n\nFühre die Abfrage aus und kontrolliere, ob kein Buch aus dem Jahr 1990 oder später enthalten ist.\n\nWie viele Bücher findest du?",
+              hint: "„Vor dem Jahr 1990“ bedeutet, dass das Erscheinungsjahr kleiner als 1990 sein muss.",
+              solution: "SELECT titel, autor, erscheinungsjahr\nFROM buecher\nWHERE erscheinungsjahr < 1990;",
+              explain: "Mit < 1990 werden ausschließlich Jahre vor 1990 ausgewählt. Ein Buch aus dem Jahr 1990 würde nicht angezeigt werden. \n\n Anzahl an Datensätzen der Ergebnistabelle: 9"
+            },
+            // 18. THEORIE
+            {
+              type: "syntax",
+              title: "ORDER BY zum Sortieren der Ergebnistabelle",
+              text: "Mit `SELECT`, `FROM` und `WHERE` kannst du bereits gezielt Daten abrufen. Manchmal möchtest du die Ergebnisse zusätzlich in eine bestimmte Reihenfolge bringen. \n\n**Beispiel**: Du möchtest alle Bücher nach ihrem Preis sortieren: Vom günstigsten zum teuersten. \n\nDafür verwendest du `ORDER BY`:",
+              code: "SELECT titel, preis\nFROM buecher\nORDER BY preis;",
+              note: "ORDER BY gibt an, nach welcher Spalte die Ergebnisse sortiert werden sollen.\n\nStandardmäßig sortiert SQL aufsteigend. Das bedeutet bei Zahlen: vom kleinsten zum größten Wert."
+            },
+            // 19. THEORIE
+            {
+              type: "syntax",
+              title: "ASC aufsteigend sortieren",
+              text: "Du kannst die Sortierreihenfolge ausdrücklich festlegen:\n\n- `ASC` bedeutet **ascending**: aufsteigend.\n\n**Beispiel:** Günstigste Bücher zuerst ausgeben:",
+              code: "SELECT titel, preis \nFROM buecher \nORDER BY preis ASC;",
+              note: "Bei Zahlen bedeutet ASC: 1, 2, 3, ...\n\nBei Texten wird mit ASC alphabetisch sortiert: a, b, c, ... \n\n Probiere die Abfrage gerne in der SQL IDE selber aus und analysiere die Ergebnistabelle."
+            },
+            {
+              type: "syntax",
+              title: "DESC absteigend sortieren",
+              text: "`DESC` bedeutet **descending**: absteigend.\n\n**Beispiel:** Teuerste Bücher zuerst ausgeben:",
+              code: "SELECT titel, preis \nFROM buecher \nORDER BY preis DESC;",
+              note: "Bei Zahlen bedeutet DESC: ..., 3, 2, 1\n\nBei Texten wird mit DESC alphabetisch sortiert: z, y, x, ..."
+            },
+
+            // 20. CHECK
+            {
+              type: "check",
+              title: "Verständnischeck: Sortieren",
+              text: "Du möchtest die Bücher vom teuersten zum günstigsten sortieren. Welche Ergänzung ist richtig?",
+              options: [
+                {
+                  text: "ORDER BY preis ASC",
+                  correct: false,
+                  feedback: "ASC sortiert aufsteigend – also vom günstigsten zum teuersten Buch."
+                },
+                {
+                  text: "WHERE preis DESC",
+                  correct: false,
+                  feedback: "WHERE wird zum Filtern verwendet. Für die Sortierung verwendest du ORDER BY."
+                },
+                {
+                  text: "ORDER BY preis DESC",
+                  correct: true,
+                  feedback: "Richtig! DESC sortiert absteigend, also vom höchsten zum niedrigsten Preis."
+                },
+                {
+                  text: "SELECT preis DESC",
+                  correct: false,
+                  feedback: "SELECT wählt Spalten aus. Die Sortierung wird mit ORDER BY festgelegt."
+                }
+              ],
+              explanation: "ASC bedeutet aufsteigend, DESC bedeutet absteigend. Für die Sortierung ist ORDER BY zuständig."
+            },
+
+            // 21. AUFGABE
+            {
+              type: "task",
+              title: "Aufgabe 6: Bücher nach Preis sortieren",
+              level: "Anwendung",
+              text: "Der Buchladen möchte eine Liste seiner Bücher anzeigen, beginnend mit dem günstigsten Buch.\n\n**Aufgabe:** Zeige die Spalten titel, autor und preis an. Sortiere die Ergebnisse nach dem Preis aufsteigend.\n\nFühre die Abfrage aus.\n\nKontrolliere:\n\n- Steht das günstigste Buch ganz oben?\n- Steht das teuerste Buch ganz unten?",
+              hint: "Verwende ORDER BY und ASC. Die Sortierung erfolgt nach der Spalte preis.",
+              solution: "SELECT titel, autor, preis\nFROM buecher\nORDER BY preis ASC;",
+              explain: "ASC sorgt dafür, dass die Preise vom kleinsten zum größten Wert sortiert werden. Da keine WHERE-Bedingung vorhanden ist, werden alle Bücher angezeigt."
+            },
+
+            // 22. AUFGABE
+            {
+              type: "task",
+              title: "Aufgabe 7: Die teuersten Bücher zuerst",
+              level: "Anwendung",
+              text: "Jetzt soll die Liste genau andersherum sortiert werden.\n\n**Aufgabe:** Zeige wieder titel, autor und preis an. Sortiere die Bücher diesmal vom teuersten zum günstigsten.\n\nFühre deine Abfrage aus und überprüfe die Reihenfolge.",
+              hint: "Du musst nur die Sortierrichtung gegenüber der vorherigen Aufgabe ändern.",
+              solution: "SELECT titel, autor, preis\nFROM buecher\nORDER BY preis DESC;",
+              explain: "Mit DESC wird die Sortierung umgedreht. Die höchsten Preise stehen nun am Anfang der Ergebnistabelle."
+            },
+            // 24. QUIZ
+            {
+              type: "quiz",
+              title: "Quiz: Eine Abfrage Schritt für Schritt verstehen",
+              text: "Betrachte folgende Abfrage:\n\n`SELECT titel, erscheinungsjahr\nFROM buecher\nWHERE erscheinungsjahr >= 2010\nORDER BY erscheinungsjahr DESC;\n`\n\nWelche Beschreibung passt?",
+              options: [
+                {
+                  text: "Alle Bücher werden angezeigt, aber nur die neuesten Spalten werden ausgewählt.",
+                  correct: false,
+                  feedback: "Spalten werden nicht nach ihrem Alter ausgewählt. WHERE filtert hier die Datensätze nach dem Erscheinungsjahr."
+                },
+                {
+                  text: "Es werden alle Bücher ab 2010 mit Titel und Erscheinungsjahr angezeigt, beginnend mit dem neuesten Buch.",
+                  correct: true,
+                  feedback: "Richtig! Die Bedingung schließt 2010 ein und DESC sortiert die Jahre vom größten zum kleinsten Wert."
+                },
+                {
+                  text: "Es werden nur Bücher aus dem Jahr 2010 angezeigt, sortiert vom ältesten zum neuesten.",
+                  correct: false,
+                  feedback: ">= 2010 umfasst auch spätere Jahre. DESC sortiert außerdem absteigend."
+                },
+                {
+                  text: "Es werden alle Bücher vor 2010 angezeigt, beginnend mit dem ältesten Buch.",
+                  correct: false,
+                  feedback: "Die Bedingung ist >= 2010 und nicht < 2010. Auch die Sortierrichtung wäre anders."
+                }
+              ],
+              explanation: "Bei längeren Abfragen hilft es, die Bestandteile einzeln zu lesen: Welche Spalten? Welche Tabelle? Welche Bedingung? Welche Sortierung?"
+            },
+
+            // 25. AUFGABE
+            {
+              type: "task",
+              title: "Aufgabe 8: Eine kombinierte Abfrage",
+              level: "Vertiefung",
+              text: "Der Buchladen möchte eine Übersicht über günstige Fantasy-Bücher erstellen.\n\n**Aufgabe:**\n\n- Zeige titel, autor und preis an.\n- Berücksichtige nur Bücher aus dem Genre „Fantasy“.\n- Der Preis muss unter 20 Euro liegen.\n- Sortiere die Ergebnisse vom günstigsten zum teuersten Buch.\n\nFühre die Abfrage in der SQL IDE aus.\n\nKontrolliere anschließend jede Bedingung einzeln anhand der Ergebnistabelle.",
+              hint: "Du benötigst zwei Bedingungen in WHERE. Verbinde sie mit AND. Die Sortierung erfolgt anschließend mit ORDER BY.",
+              solution: "SELECT titel, autor, preis\nFROM buecher\nWHERE genre = 'Fantasy' AND preis < 20\nORDER BY preis ASC;",
+              explain: "AND bedeutet, dass beide Bedingungen erfüllt sein müssen. Ein Buch wird also nur angezeigt, wenn es sowohl zum Genre Fantasy gehört als auch weniger als 20 Euro kostet."
+            },
+
+            // 26. AUFGABE
+            {
+              type: "task",
+              title: "Aufgabe 9: Den Lagerbestand untersuchen",
+              level: "Vertiefung",
+              text: "Der Buchladen möchte herausfinden, welche Bücher nur noch in geringer Stückzahl vorhanden sind.\n\n**Aufgabe:**\n\n- Zeige titel und lagerbestand an.\n- Zeige nur Bücher mit einem Lagerbestand von höchstens 5 Exemplaren.\n- Sortiere die Ergebnisse nach dem Lagerbestand aufsteigend.\n\nFühre die Abfrage aus.\n\nWie viele Bücher erfüllen diese Bedingung?",
+              hint: "„Höchstens 5“ bedeutet kleiner oder gleich 5. Verwende dafür den Operator <=.",
+              solution: "SELECT titel, lagerbestand\nFROM buecher\nWHERE lagerbestand <= 5\nORDER BY lagerbestand ASC;",
+              explain: "Die Bedingung lagerbestand <= 5 schließt sowohl Bücher mit 5 Exemplaren als auch Bücher mit weniger Exemplaren ein. Die aufsteigende Sortierung zeigt die Bücher mit dem geringsten Bestand zuerst. \n\n Anzahl an Datensätzen der Ergebnistabelle: 14"
+            },
+
+            // 27. TRANSFERAUFGABE
+            {
+              type: "task",
+              title: "Transferaufgabe: Du bist für den Buchladen verantwortlich",
+              level: "Transfer",
+              text: "Du arbeitest im Buchladen und sollst verschiedene Informationen für die Geschäftsleitung vorbereiten.\n\nSchreibe für jede Anforderung eine eigene SQL-Abfrage und führe sie in der IDE aus.\n\n**A:** Zeige alle Bücher an, die nach 2015 erschienen sind. Zeige Titel, Autor und Erscheinungsjahr.\n\n**B:** Zeige alle Bücher an, die mindestens 10 Euro kosten. Sortiere sie nach dem Preis absteigend.\n\n**C:** Zeige alle Bücher an, die weniger als 10 Exemplare auf Lager haben. Zeige Titel und Lagerbestand.\n\n**D:** Zeige alle Fantasy-Bücher an, die nach 2010 erschienen sind. Sortiere sie nach dem Erscheinungsjahr aufsteigend.\n\nVergleiche anschließend deine Abfragen mit den Musterlösungen.",
+              hint: "Überlege bei jeder Teilaufgabe zuerst, welche Spalten angezeigt werden sollen. Danach bestimmst du die Tabelle, die Filterbedingungen und gegebenenfalls die Sortierung.",
+              solution: "A:\nSELECT titel, autor, erscheinungsjahr\nFROM buecher\nWHERE erscheinungsjahr > 2015;\n\nB:\nSELECT titel, preis\nFROM buecher\nWHERE preis >= 10\nORDER BY preis DESC;\n\nC:\nSELECT titel, lagerbestand\nFROM buecher\nWHERE lagerbestand < 10;\n\nD:\nSELECT titel, autor, erscheinungsjahr\nFROM buecher\nWHERE genre = 'Fantasy' AND erscheinungsjahr > 2010\nORDER BY erscheinungsjahr ASC;",
+              explain: "Diese Aufgabe kombiniert alle bisher gelernten Bestandteile. Achte besonders auf die Unterschiede zwischen „nach 2015“ und „ab 2015“ sowie zwischen „weniger als 10“ und „höchstens 10“. Solche Formulierungen entscheiden darüber, welchen Vergleichsoperator du benötigst."
+            },
+
+            // 28. THEORIE
+            {
+              type: "theory",
+              title: "Häufige Fehler bei SQL-Abfragen",
+              text: "Gerade am Anfang können kleine Fehler dazu führen, dass eine SQL-Abfrage nicht funktioniert oder ein unerwartetes Ergebnis liefert.\n\nAchte besonders auf diese Punkte:\n\n**1. Falsche Spaltennamen**\nSchreibe Spaltennamen genau so, wie sie in der Tabelle vorkommen. `erscheinungsjahr` ist beispielsweise etwas anderes als `jahr`.\n\n**2. Falsche Tabellennamen**\nAchte darauf, ob du `buecher` oder `bestellungen` verwendest.\n\n**3. Anführungszeichen vergessen**\nTextwerte benötigen einfache Anführungszeichen: `genre = 'Fantasy'`.\n\n**4. Vergleichsoperator verwechselt**\n`< 10` ist nicht dasselbe wie `<= 10`.\n\n**5. SQL-Bestandteile falsch angeordnet**\nDie Reihenfolge lautet: SELECT, FROM, WHERE, ORDER BY.\n\n**6. Komma oder Semikolon vergessen**\nMehrere Spalten werden mit Kommas getrennt. Das Semikolon schließt die Anweisung ab."
+            },
+
+            // 29. QUIZ
+            {
+              type: "quiz",
+              title: "Fehlersuche: Was stimmt nicht?",
+              text: "Ein Schüler möchte alle Bücher aus dem Genre Fantasy anzeigen und schreibt:\n\n`SELECT titel, autor\nFROM buecher\nWHERE genre = Fantasy;\n`\n\nWarum kann diese Abfrage beim Ausführen einen Fehler verursachen?",
+              options: [
+                {
+                  text: "Weil nach SELECT immer ein Sternchen stehen muss.",
+                  correct: false,
+                  feedback: "Nein. Du darfst einzelne Spalten wie titel und autor auswählen."
+                },
+                {
+                  text: "Weil Textwerte in SQL in einfache Anführungszeichen gesetzt werden müssen.",
+                  correct: true,
+                  feedback: "Richtig! Fantasy ist ein Textwert und muss als 'Fantasy' geschrieben werden."
+                },
+                {
+                  text: "Weil WHERE nur Zahlen vergleichen kann.",
+                  correct: false,
+                  feedback: "WHERE kann auch Textwerte vergleichen, beispielsweise ein bestimmtes Genre."
+                },
+                {
+                  text: "Weil FROM hinter WHERE stehen muss.",
+                  correct: false,
+                  feedback: "Die Reihenfolge SELECT, FROM, WHERE ist hier bereits korrekt."
+                }
+              ],
+              explanation: "Textwerte müssen in einfache Anführungszeichen gesetzt werden. Spaltennamen dagegen werden normalerweise ohne Anführungszeichen geschrieben."
+            },
+
+            // 30. ZUSAMMENFASSUNG
+            {
+              type: "summary",
+              title: "Das solltest du mitnehmen",
+              points: [
+                "Du hast die SQL-Grundlagen wiederholt und solltest nun dazu in der Lage sein, SQL Abfragen auszuführen. \n\nDie wichtigsten Bestandteile:",
+                      "**SQL:** Sprache zur Arbeit mit relationalen Datenbanken.",
+                      "**SELECT:** Legt fest, welche Spalten angezeigt werden.",
+                      "**FROM:** Bestimmt die Tabelle.",
+                      "**WHERE:** Filtert Datensätze anhand einer Bedingung.",
+                      "**ORDER BY:** Sortiert die Ergebnisse.",
+                      "**ASC:** Sortiert aufsteigend.",
+                      "**DESC:** Sortiert absteigend.",
+                      "Die grundlegende Struktur lautet:\n\n`SELECT spalte1, spalte2\nFROM tabellenname\nWHERE bedingung\nORDER BY spalte1 ASC;\n`",
+                      "Nicht jede Abfrage benötigt alle Bestandteile. Du kannst sie je nach Aufgabe kombinieren.",
+                      "Du hast jetzt die Grundlagen, um selbstständig Informationen aus einer Datenbank abzurufen. Im nächsten Unterkapitel lernst du das konkrete Szenario und die Datenbank kennen, mit der du im weiteren Kurs arbeiten wirst."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k2.6",
+          title: "2.6 Einführung in unsere Datenbank",
+          blocks: [
+            {
+              "type": "goal",
+              "title": "Lernziel",
+              "text": "In diesem Unterkapitel lernst du unsere Beispieldatenbank `schule.sqlite` kennen. Du verstehst, welche Informationen darin gespeichert werden, welche Tabellen benötigt werden und wie diese miteinander zusammenhängen. Außerdem erhältst du einen Überblick über die praktischen Aufgaben, die dich in den nächsten Unterkapiteln erwarten."
+            },
+            {
+              "type": "theory",
+              "title": "Ausgangssituation: Eine Schule verwaltet viele Daten",
+              "text": "Stell dir eine Schule mit mehreren hundert Schülern, zahlreichen Lehrkräften und unterschiedlichen Unterrichtsfächern vor.\n\nIm Schulalltag entstehen viele verschiedene Informationen:\n\n- Welche Schüler besuchen welche Klasse?\n- Welche Lehrkraft unterrichtet welches Fach?\n- Welche Noten haben die einzelnen Schüler?\n- Welche Schüler nehmen an welchen Arbeitsgemeinschaften (AGs) teil?\n- Welche Fehlzeiten sind bei einem Schüler angefallen?\n- Welcher Schülerausweis gehört zu welchem Schüler?\n\nAll diese Informationen müssen gespeichert, verwaltet und bei Bedarf wieder abgerufen werden können.\n\nWürde man dafür ausschließlich einzelne Textdateien oder Tabellenkalkulationen verwenden, könnte schnell Unübersichtlichkeit entstehen. Informationen müssten möglicherweise mehrfach gespeichert werden und Änderungen wären aufwendig.\n\n**Unsere Aufgabe ist es deshalb, eine zentrale Datenbank für die Verwaltung dieser Informationen aufzubauen.**"
+            },
+            {
+              "type": "text",
+              "text": "Überlege dir zunächst, welche Schwierigkeiten entstehen könnten, wenn eine Schule alle ihre Informationen in einer einzigen großen Tabelle speichern würde.\n\nWas passiert beispielsweise, wenn ein Schüler die Klasse wechselt? Müssten dann möglicherweise mehrere Einträge angepasst werden? Und was wäre, wenn sich die Kontaktdaten einer Lehrkraft ändern?\n\nEine gut strukturierte Datenbank soll genau solche Probleme vermeiden. Dafür werden Informationen sinnvoll auf mehrere Tabellen verteilt und miteinander verknüpft."
+            },
+            {
+              "type": "theory",
+              "title": "Was wollen wir mit unserer Datenbank erreichen?",
+              "text": "Wir entwickeln eine Datenbank für eine fiktive Schule. Sie soll wichtige Informationen aus dem Schulalltag zentral und strukturiert speichern.\n\nDabei verfolgen wir mehrere Ziele:\n\n- **Informationen speichern:** Schüler, Lehrer, Fächer und weitere Daten sollen dauerhaft gespeichert werden.\n- **Daten verwalten:** Neue Informationen sollen hinzugefügt, vorhandene verändert und nicht mehr benötigte Daten gelöscht werden können.\n- **Zusammenhänge darstellen:** Wir wollen beispielsweise nachvollziehen können, welche Schüler zu welcher Klasse gehören oder welche Lehrer welche Fächer unterrichten.\n- **Daten kombinieren:** Informationen aus mehreren Tabellen sollen gemeinsam abgefragt werden können.\n- **Daten auswerten:** Wir wollen gezielt nach bestimmten Informationen suchen und Ergebnisse sortieren können.\n\nAm Ende dieses Themenbereichs sollst du selbstständig mit der Datenbank arbeiten und die grundlegenden Aufgaben der Datenverwaltung mit SQL durchführen können."
+            },
+            {
+              "type": "theory",
+              "title": "Unsere Datenbank: schule.sqlite",
+              "text": "Für unser Praxisprojekt werden wir die SQLite-Datenbank `schule.sqlite` in den kommenden Kapiteln `**3. Klassen und Tabellen**`, `**4. Objekte und Datensätze**` und `**5. Beziehungen**` erstellen. \n\nUnsere Datenbank wird folgende Struktur haben und aus insgesamt zehn Tabellen bestehen. Jede Tabelle speichert Informationen zu einem bestimmten Bereich des Schulalltags.\n\nDie Tabellen lassen sich in drei Gruppen einteilen:\n\n**Personen und Organisation:**\n\n- `schueler`: Informationen über die Schüler\n- `lehrer`: Informationen über die Lehrkräfte\n- `klassen`: Informationen über die Schulklassen\n- `faecher`: Informationen über die Unterrichtsfächer\n\n**Schulalltag und Verwaltung:**\n\n- `noten`: Informationen über die Noten der Schüler\n- `fehlzeiten`: Informationen über Fehlzeiten\n- `ags`: Informationen über die Arbeitsgemeinschaften\n- `schuelerausweis`: Informationen über die Schülerausweise\n\n**Beziehungstabellen:**\n\n- `lehrer_fächer`: Verknüpft Lehrkräfte mit den Fächern, die sie unterrichten.\n- `schueler_ag`: Verknüpft Schüler mit den Arbeitsgemeinschaften, an denen sie teilnehmen.\n\nZusammen werden diese zehn Tabellen unsere Schuldatenbank bilden."
+            },
+            {
+              "type": "theory",
+              "title": "Unser Arbeitsplan",
+              "text": "Nachdem wir nun wissen, welche Datenbank wir entwickeln möchten und welche Tabellen wir dafür benötigen, geht es an die praktische Umsetzung.\n\nWir werden unsere Datenbank Schritt für Schritt mit SQL aufbauen und bearbeiten.\n\nDabei erwarten uns folgende Aufgabenbereiche:\n\n**1. Tabellen erstellen**\n\nWir legen die zehn geplanten Tabellen an und bestimmen, welche Informationen jeweils gespeichert werden sollen.\n\n**2. Tabellen verändern und löschen**\n\nWir lernen, wie wir den Aufbau bereits erstellter Tabellen anpassen und nicht mehr benötigte Tabellen entfernen können.\n\n**3. Datensätze einfügen**\n\nWir füllen unsere Tabellen mit Beispieldaten, beispielsweise mit Schülern, Lehrkräften und Unterrichtsfächern.\n\n**4. Datensätze verändern und löschen**\n\nWir bearbeiten vorhandene Informationen und entfernen einzelne Datensätze.\n\n**5. Beziehungen erstellen**\n\nWir lernen, wie wir Tabellen miteinander verbinden können, damit zusammengehörige Informationen korrekt zugeordnet werden.\n\n**6. Tabellen verknüpfen**\n\nAbschließend lernen wir, Informationen aus mehreren Tabellen gemeinsam abzufragen."
+            },
+            {
+              "type": "theory",
+              "title": "Welche SQL-Befehle werden wir verwenden?",
+              "text": "Für die verschiedenen Aufgabenbereiche benötigen wir unterschiedliche SQL-Befehle: \n\n- `CREATE TABLE`: Erstellt eine neue Tabelle \n\n- `ALTER TABLE`: Verändert eine vorhandene Tabelle \n\n- `DROP TABLE`: Löscht eine vorhandene Tabelle \n\n- `INSERT INTO`: Fügt einen bzw. mehrere neue Datensätze in eine Tabelle ein \n\n- `UPDATE`: Verändert vorhandene Datensätze \n\n- `DELETE`: Löscht vorhandene Datensätze \n\n- `JOIN`: Verknüpft Tabellen \n\nZusätzlich werden wir lernen, wie wir Beziehungen zwischen Tabellen mit Primär- und Fremdschlüsseln umsetzen.\n\nDu musst diese Befehle noch nicht kennen. Wir werden sie in den folgenden Kapiteln einzeln kennenlernen und direkt an unserem Datenbankprojekt ausprobieren."
+            },
+
+            {
+              "type": "summary",
+              "title": "Das Wichtigste auf einen Blick",
+              "points": [
+                "Unser Projekt ist der Aufbau einer relationalen Schuldatenbank namens `schule.sqlite`.",
+                "Die Datenbank soll Informationen über Schüler, Lehrer, Klassen, Fächer und weitere Bereiche des Schulalltags verwalten.",
+                "Dafür planen wir insgesamt zehn Tabellen.",
+                "Einige Tabellen speichern eigenständige Informationen, andere dienen der Zuordnung verschiedener Einträge.",
+                "Wir werden die Tabellen selbst erstellen, mit Beispieldaten füllen, verändern und löschen.",
+                "Anschließend lernen wir, Tabellen miteinander zu verbinden und gemeinsame Abfragen durchzuführen."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k2.7",
+          title: "2.7 Kapitelzusammenfassung",
+
+          blocks: [
+            {
+              type: "goal",
+              title: "Lernziel",
+              text: "In diesem Unterkapitel wiederholst du die wichtigsten Grundlagen relationaler Datenbanken und SQL.\n\nDu kannst erklären, warum Datenbanken verwendet werden, was ein DBMS ist und wie relationale Datenbanken aufgebaut sind. Außerdem kannst du die Begriffe Klasse, Objekt und Attribut unterscheiden sowie grundlegende SQL-Abfragen verstehen und selbst formulieren.\n\nAbschließend kannst du dein Wissen auf unser Datenbankprojekt `schule.sqlite` übertragen und bist auf die praktische Arbeit mit SQL vorbereitet."
+            },
+            {
+              type: "theory",
+              title: "2.1 – Warum Datenbanksysteme?",
+              text: "Datenbanken werden verwendet, um große Mengen an Informationen strukturiert, dauerhaft und zuverlässig zu speichern und zu verwalten.\n\nOhne ein geeignetes Datenbanksystem können schnell Probleme entstehen:\n\n- **Datenredundanz:** Informationen werden mehrfach gespeichert.\n- **Dateninkonsistenz:** Mehrfach gespeicherte Informationen können unterschiedliche Werte enthalten.\n- **Unübersichtlichkeit:** Große Datenmengen lassen sich nur schwer organisieren.\n- **Aufwendige Verwaltung:** Änderungen und das Suchen von Informationen werden komplizierter.\n\nDatenbanksysteme helfen dabei, diese Probleme zu reduzieren. Sie ermöglichen eine zentrale Verwaltung und einen gezielten Zugriff auf gespeicherte Informationen.\n\nEin Beispiel ist unsere Schuldatenbank: Statt Schüler, Lehrkräfte, Noten und Fehlzeiten in verschiedenen Dateien zu verwalten, sollen diese Informationen strukturiert an einem zentralen Ort gespeichert werden."
+            },
+            {
+              type: "theory",
+              title: "2.2 – Datenbanken und DBMS",
+              text: "Eine **Datenbank** ist eine strukturierte Sammlung von Daten, die dauerhaft gespeichert und verwaltet werden können.\n\nEin **Datenbankmanagementsystem (DBMS)** ist eine Software, mit der Datenbanken erstellt, bearbeitet und abgefragt werden können.\n\nDie beiden Begriffe beschreiben also unterschiedliche Dinge:\n\n- Die Datenbank enthält die eigentlichen Informationen.\n- Das DBMS stellt die Funktionen zur Verfügung, mit denen wir diese Informationen verwalten.\n\nEin bekanntes Beispiel ist SQLite. SQLite ist ein Datenbankmanagementsystem, mit dem wir unter anderem unsere Datenbank `schule.sqlite` erstellen und bearbeiten können.\n\n**Merke:** Datenbank = gespeicherte Daten. DBMS = Software zur Verwaltung dieser Daten."
+            },
+            {
+              type: "theory",
+              title: "2.3 – Aufbau relationaler Datenbanken",
+              text: "Relationale Datenbanken organisieren Informationen in Tabellen.\n\nJede Tabelle beschäftigt sich mit einem bestimmten Themenbereich und besteht aus:\n\n- **Spalten:** Sie beschreiben, welche Eigenschaften gespeichert werden. Man nennt sie auch Attribute.\n- **Zeilen:** Sie enthalten die konkreten Informationen zu einem Eintrag. Man nennt sie auch Datensätze.\n\nDamit einzelne Datensätze eindeutig identifiziert werden können, verwendet man einen **Primärschlüssel (Primary Key)**.\n\nEin **Fremdschlüssel (Foreign Key)** ermöglicht es, auf einen Datensatz in einer anderen Tabelle zu verweisen.\n\nDurch solche Verbindungen können Informationen auf mehrere Tabellen verteilt und bei Bedarf gemeinsam verwendet werden.\n\nDas ist auch die Grundlage unserer geplanten Schuldatenbank."
+            },
+            {
+              type: "theory",
+              title: "2.4 – Klassen, Objekte und Attribute",
+              text: "Bei der Planung einer Datenbank helfen uns die Konzepte der objektorientierten Modellierung.\n\nDabei unterscheiden wir drei grundlegende Begriffe:\n\n- **Klasse:** Beschreibt eine Gruppe gleichartiger Objekte und legt fest, welche Eigenschaften diese besitzen.\n- **Objekt:** Ist ein konkretes Exemplar einer Klasse.\n- **Attribut:** Beschreibt eine einzelne Eigenschaft eines Objekts.\n\nBeispiel:\n\nDie Klasse `Schueler` beschreibt alle Schüler unserer Schule. Ein konkreter Schüler, beispielsweise Max Mustermann, ist ein Objekt dieser Klasse.\n\nMögliche Attribute sind `Vorname`, `Nachname`, `Geburtsdatum` und `SchuelerID`.\n\nBei der Umsetzung in einer relationalen Datenbank entspricht eine Klasse häufig einer Tabelle. Die Attribute werden zu Spalten und die einzelnen Objekte zu Datensätzen.\n\nSo können wir die zuvor geplante Struktur unserer Datenbank systematisch aufbauen."
+            },
+            {
+              type: "theory",
+              title: "2.5 – SQL Grundlagen",
+              text: "SQL steht für **Structured Query Language** und ist eine Sprache zur Arbeit mit relationalen Datenbanken.\n\nMit SQL können wir Datenbanken und ihre Inhalte verwalten sowie gezielt Informationen abfragen.\n\nIn den bisherigen Grundlagen haben wir uns insbesondere mit einfachen Abfragen beschäftigt.\n\nDabei sind folgende Bestandteile wichtig:\n\n- `SELECT`: Legt fest, welche Spalten ausgegeben werden sollen.\n- `FROM`: Gibt an, aus welcher Tabelle die Daten stammen.\n- `WHERE`: Schränkt die Ergebnisse durch Bedingungen ein.\n- `ORDER BY`: Sortiert die Ergebnisse.\n- `ASC`: Sortiert aufsteigend.\n- `DESC`: Sortiert absteigend.\n\nMehrere Bedingungen können mit `AND`, `OR` und `NOT` kombiniert werden.\n\nEine SQL-Abfrage besteht also aus verschiedenen Bausteinen, mit denen wir gezielt Informationen aus einer Datenbank abrufen können."
+            },
+            {
+              type: "theory",
+              title: "2.6 – Einführung in unser Szenario",
+              text: "Für die praktische Arbeit entwickeln wir eine relationale Datenbank für eine fiktive Schule. Sie trägt den Namen `schule.sqlite`.\n\nUnser Ziel ist es, wichtige Informationen des Schulalltags strukturiert zu speichern und zu verwalten.\n\nDafür planen wir folgende zehn Tabellen:\n\n**Personen und Organisation:**\n- `schueler`\n- `lehrer`\n- `klassen`\n- `faecher`\n\n**Schulalltag und Verwaltung:**\n- `noten`\n- `fehlzeiten`\n- `ags`\n- `schuelerausweis`\n\n**Zuordnungen:**\n- `lehrer_fächer`\n- `schueler_ag`\n\nIn den folgenden Kapiteln werden wir diese Tabellen selbst erstellen, mit Daten füllen und miteinander verbinden.\n\nDie bisher behandelten Grundlagen helfen uns dabei, die Struktur unserer Datenbank zu verstehen und die notwendigen SQL-Befehle richtig anzuwenden."
+            },
+            {
+              type: "note",
+              title: "Begriffe, die du kennen solltest",
+              text: "In den bisherigen Unterkapiteln sind einige wichtige Fachbegriffe vorgekommen. Du solltest sie voneinander unterscheiden können:\n\n- **Datenbank:** Strukturierte Sammlung gespeicherter Daten.\n- **DBMS:** Software zur Verwaltung einer Datenbank.\n- **Tabelle:** Speichert Informationen zu einem bestimmten Themenbereich.\n- **Attribut:** Eigenschaft, die in einer Spalte gespeichert wird.\n- **Datensatz:** Zusammengehörige Informationen eines Eintrags in einer Tabellenzeile.\n- **Primärschlüssel:** Identifiziert einen Datensatz eindeutig.\n- **Fremdschlüssel:** Verweist auf einen Datensatz einer anderen Tabelle.\n- **SQL:** Sprache zur Verwaltung und Abfrage relationaler Datenbanken.\n\nDiese Begriffe bilden die Grundlage für die kommenden praktischen Aufgaben."
+            },
+            {
+              type: "syntax",
+              title: "Grundstruktur einer SELECT-Abfrage",
+              text: "Mit einer SELECT-Abfrage können wir gezielt Informationen aus einer Tabelle abrufen.\n\nDie grundlegende Struktur sieht folgendermaßen aus:",
+              code: "SELECT Spalte1, Spalte2\nFROM Tabellenname\nWHERE Bedingung\nORDER BY Spalte ASC;",
+              note: "SELECT und FROM bilden die Grundlage einer einfachen Abfrage. WHERE und ORDER BY sind optional und können bei Bedarf ergänzt werden. ASC steht für aufsteigende Sortierung. Ohne eine angegebene Sortierrichtung wird standardmäßig aufsteigend sortiert."
+            },
+            {
+              type: "code",
+              code: "SELECT Vorname, Nachname\nFROM Schueler\nWHERE Klasse = '10a'\nORDER BY Nachname ASC;"
+            },
+            {
+              type: "text",
+              text: "Schauen wir uns die Abfrage genauer an:\n\n1. `SELECT Vorname, Nachname` bestimmt, welche Spalten ausgegeben werden.\n2. `FROM Schueler` gibt die Tabelle an, aus der die Daten stammen.\n3. `WHERE Klasse = '10a'` filtert die Ergebnisse auf Schüler der Klasse 10a.\n4. `ORDER BY Nachname ASC` sortiert die Ergebnisse alphabetisch nach dem Nachnamen.\n\nDie Abfrage gibt also die Vor- und Nachnamen aller Schüler der Klasse 10a aus und sortiert sie alphabetisch."
+            },
+            {
+              type: "quiz",
+              title: "Die Bestandteile einer SQL-Abfrage",
+              question: "Welcher SQL-Befehl wird verwendet, um festzulegen, aus welcher Tabelle die Daten abgerufen werden?",
+              options: [
+                {
+                  text: "SELECT",
+                  correct: false,
+                  feedback: "SELECT legt fest, welche Spalten ausgegeben werden sollen."
+                },
+                {
+                  text: "FROM",
+                  correct: true,
+                  feedback: "Richtig! FROM gibt die Tabelle an, aus der die Daten abgerufen werden."
+                },
+                {
+                  text: "ORDER BY",
+                  correct: false,
+                  feedback: "ORDER BY bestimmt die Sortierung der Ergebnisse."
+                },
+                {
+                  text: "WHERE",
+                  correct: false,
+                  feedback: "WHERE schränkt die Ergebnisse mithilfe von Bedingungen ein."
+                }
+              ],
+              explanation: "Mit FROM wird die Tabelle angegeben, aus der die gewünschten Informationen stammen."
+            },
+            {
+              type: "theory",
+              title: "AND, OR und NOT",
+              text: "Mit WHERE können wir nicht nur eine einzelne Bedingung formulieren. Wir können auch mehrere Bedingungen miteinander kombinieren.\n\nDafür verwenden wir logische Operatoren:\n\n- `AND`: Alle Bedingungen müssen gleichzeitig erfüllt sein.\n- `OR`: Mindestens eine Bedingung muss erfüllt sein.\n- `NOT`: Kehrt eine Bedingung um.\n\nBeispiel:\n\n`WHERE Klasse = '10a' AND Alter >= 16`\n\nDiese Bedingung trifft nur auf Schüler zu, die mindestens 16 Jahre alt sind und gleichzeitig die Klasse 10a besuchen.\n\nDurch die Kombination solcher Operatoren können wir unsere Abfragen genauer gestalten."
+            },
+            {
+              type: "tip",
+              text: "**Tipp:** Wenn du eine SQL-Abfrage schreiben möchtest, gehe am besten Schritt für Schritt vor:\n\n1. Welche Informationen möchte ich erhalten? → `SELECT`\n2. Wo befinden sich diese Informationen? → `FROM`\n3. Welche Einträge sollen berücksichtigt werden? → `WHERE`\n4. In welcher Reihenfolge sollen die Ergebnisse erscheinen? → `ORDER BY`\n\nWenn du diese vier Fragen beantworten kannst, hast du bereits einen guten Ausgangspunkt für deine Abfrage."
+            },
+            {
+              type: "check",
+              title: "SQL-Grundlagen",
+              question: "Welcher Operator muss verwendet werden, wenn bei zwei kombinierten Bedingungen beide erfüllt sein müssen?",
+              placeholder: "Deine Antwort ...",
+              accept: ["AND"],
+              explanation: "AND verlangt, dass beide Bedingungen gleichzeitig erfüllt sind. Bei OR reicht es dagegen aus, wenn mindestens eine Bedingung zutrifft."
+            },
+            {
+              type: "deepen",
+              title: "Eine Abfrage Schritt für Schritt entwickeln",
+              text: "Eine gute SQL-Abfrage beginnt nicht mit dem Schreiben von Code, sondern mit einer klaren Fragestellung.\n\nBeispiel:\n\nWir möchten alle Schüler der Klasse 10a anzeigen, deren Nachnamen alphabetisch sortiert sind.\n\nDafür überlegen wir uns:\n\n1. **Welche Informationen benötigen wir?** Vorname und Nachname.\n2. **Wo befinden sich diese Informationen?** In der Tabelle `schueler`.\n3. **Welche Schüler interessieren uns?** Nur Schüler der Klasse 10a.\n4. **Wie sollen die Ergebnisse sortiert sein?** Alphabetisch nach dem Nachnamen.\n\nDaraus entsteht folgende Abfrage:",
+              code: "SELECT Vorname, Nachname\nFROM schueler\nWHERE Klasse = '10a'\nORDER BY Nachname ASC;",
+              note: "Diese Vorgehensweise kannst du auch bei deutlich komplexeren Abfragen verwenden. Formuliere zuerst die Fragestellung und leite daraus die benötigten Bestandteile der SQL-Abfrage ab."
+            },
+            {
+              type: "quiz",
+              title: "Was hast du behalten?",
+              question: "Welche der folgenden Aussagen über relationale Datenbanken ist richtig?",
+              options: [
+                {
+                  text: "Ein DBMS ist die Sammlung der gespeicherten Daten.",
+                  correct: false,
+                  feedback: "Das beschreibt eine Datenbank. Ein DBMS ist die Software zur Verwaltung dieser Daten."
+                },
+                {
+                  text: "Eine Tabelle besteht aus Spalten und Zeilen.",
+                  correct: true,
+                  feedback: "Richtig! Spalten beschreiben Attribute, während Zeilen die einzelnen Datensätze enthalten."
+                },
+                {
+                  text: "Mit WHERE werden die Ergebnisse einer Abfrage sortiert.",
+                  correct: false,
+                  feedback: "WHERE filtert die Ergebnisse. Für die Sortierung verwenden wir ORDER BY."
+                },
+                {
+                  text: "ASC sortiert Textwerte alphabetisch absteigend.",
+                  correct: false,
+                  feedback: "ASC sortiert aufsteigend (A bis Z). DESC sortiert absteigend (Z bis A)."
+                }
+              ],
+              explanation: "Eine relationale Datenbank organisiert Informationen in Tabellen. Diese bestehen aus Spalten und Zeilen."
+            },
+            {
+              type: "quiz",
+              title: "Bist du bereit für die praktische Arbeit?",
+              question: "Welche Aussage beschreibt unser Datenbankprojekt am besten?",
+              options: [
+                {
+                  text: "Wir erstellen eine Datenbank, in der alle Informationen einer Schule in einer einzigen Tabelle gespeichert werden.",
+                  correct: false,
+                  feedback: "Wir verwenden mehrere Tabellen, um unterschiedliche Themenbereiche sinnvoll voneinander zu trennen."
+                },
+                {
+                  text: "Wir entwickeln eine relationale Datenbank mit mehreren Tabellen, die wir mit SQL erstellen, bearbeiten und miteinander verbinden.",
+                  correct: true,
+                  feedback: "Genau! Das ist das Ziel unseres gesamten Datenbankprojekts."
+                },
+                {
+                  text: "Wir verwenden SQL ausschließlich, um Informationen aus einer Datenbank anzuzeigen.",
+                  correct: false,
+                  feedback: "SQL kann deutlich mehr: Wir können damit auch Tabellen und Datensätze erstellen, verändern und löschen."
+                }
+              ],
+              explanation: "Unser Projekt umfasst den vollständigen grundlegenden Umgang mit einer relationalen Datenbank – von der Erstellung der Tabellen bis zur Abfrage und Verknüpfung ihrer Inhalte."
+            },
+            {
+              type: "summary",
+              title: "Das Wichtigste aus Kapitel 2",
+              points: [
+                "**Datenbanksysteme:** Sie ermöglichen die strukturierte Speicherung und Verwaltung großer Datenmengen und helfen, Probleme wie Datenredundanz und Dateninkonsistenz zu vermeiden.",
+                "**Datenbank und DBMS:** Eine Datenbank enthält die gespeicherten Informationen. Ein DBMS ist die Software, mit der diese Informationen verwaltet werden.",
+                "**Relationale Datenbanken:** Informationen werden in Tabellen mit Spalten (Attributen) und Zeilen (Datensätzen) organisiert.",
+                "**Schlüssel:** Primärschlüssel identifizieren Datensätze eindeutig. Fremdschlüssel ermöglichen Verweise zwischen Tabellen.",
+                "**Klassen, Objekte und Attribute:** Eine Klasse beschreibt gleichartige Objekte. Objekte sind konkrete Exemplare einer Klasse und besitzen verschiedene Attribute.",
+                "**SQL:** SQL ist die Sprache zur Arbeit mit relationalen Datenbanken.",
+                "**SELECT und FROM:** Legen fest, welche Informationen aus welcher Tabelle abgerufen werden.",
+                "**WHERE:** Schränkt die Ergebnisse mithilfe von Bedingungen ein.",
+                "**ORDER BY:** Sortiert Ergebnisse mit ASC aufsteigend oder DESC absteigend.",
+                "**Logische Operatoren:** AND, OR und NOT ermöglichen die Kombination von Bedingungen.",
+                "**Unser Projekt:** Wir entwickeln die Schuldatenbank `schule.sqlite` mit insgesamt zehn geplanten Tabellen."
+              ]
+            },
+            {
+              type: "text",
+              text: "Du hast die grundlegenden Konzepte relationaler Datenbanken kennengelernt und weißt jetzt, warum Datenbanken verwendet werden, wie sie aufgebaut sind und wie man mit SQL einfache Abfragen formuliert.\n\nAußerdem kennst du unser Datenbankprojekt und weißt, welche Ziele wir mit der Schuldatenbank `schule.sqlite` verfolgen.\n\nDamit hast du die theoretischen Grundlagen für die praktische Arbeit geschaffen.\n\n**Im nächsten Kapitel wird es konkret:** Wir beginnen damit, unsere eigene Datenbank aufzubauen. Du wirst Tabellen mit SQL erstellen, ihre Struktur festlegen und die ersten Schritte bei der praktischen Datenbankverwaltung durchführen."
+            }
+          ]
+        }
       ]
     },
     {
