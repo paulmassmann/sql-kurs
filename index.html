@@ -2450,11 +2450,1191 @@ const COURSE = {
             }
           ]
         },
-        { id: "k3.2", title: "3.2 Attribute und Datentypen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k3.3", title: "3.3 Tabellen erstellen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k3.4", title: "3.4 Tabellen verändern", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k3.5", title: "3.5 Tabellen löschen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k3.6", title: "3.6 Kapitelzusammenfassung", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] }
+        {
+          id: "k3.2",
+          title: "3.2 Attribute und Datentypen",
+          blocks: [
+            {
+              type: "goal",
+              title: "Lernziel",
+              text: "In diesem Unterkapitel lernst du, was **Attribute und Datentypen** sind und welche Rolle sie beim Aufbau einer relationalen Datenbank spielen. \n\nDu kannst passenden Attributen sinnvolle Datentypen zuordnen und verstehst die Bedeutung von **Primärschlüsseln** und dem Wert **NULL**."
+            },
+            {
+              type: "theory",
+              title: "Was sind Attribute?",
+              text: "Ein **Attribut** beschreibt eine bestimmte Eigenschaft eines Objekts, über das Informationen gespeichert werden sollen.\n\nIn einer relationalen Datenbank entspricht jedes Attribut einer **Spalte** innerhalb einer Tabelle.\n\nBeispiel: In einer Tabelle `Schueler` könnten folgende Informationen gespeichert werden:\n\n- **SchuelerID:** Eindeutige Identifikation\n- **Vorname:** Vorname des Schülers\n- **Nachname:** Nachname des Schülers\n- **Geburtsdatum:** Geburtsdatum des Schülers\n- **Klasse:** Zugehörige Schulklasse\n\nJede Zeile enthält die konkreten Werte dieser Attribute für einen einzelnen Schüler."
+            },
+            {
+              type: "quiz",
+              title: "Attribute erkennen",
+              question: "Welcher der folgenden Begriffe ist ein sinnvolles Attribut einer Tabelle `Schueler`?",
+              options: [
+                {
+                  text: "noten_id",
+                  correct: false,
+                  feedback: "Die Noten ID ist ein Attribut der Klasse Noten. Es beschreibt eine Eigenschaft eines Objekts Note."
+                },
+                {
+                  text: "wohnort",
+                  correct: true,
+                  feedback: "Richtig! Der Wohnort ist eine Eigenschaft, die für jeden Schüler gespeichert werden kann."
+                },
+                {
+                  text: "lehrer",
+                  correct: false,
+                  feedback: "Lehrer entspricht zunächst einer eigenen Klasse. Es beschreibt keine Eigenschaft eines Schülers."
+                }
+              ],
+              explanation: "Attribute beschreiben Eigenschaften der Objekte, die in einer Tabelle gespeichert werden. Überlege deshalb immer, welche Informationen du über einen bestimmten Objekttyp benötigst."
+            },
+            {
+              type: "theory",
+              title: "Was sind Datentypen?",
+              text: "Ein **Datentyp** legt fest, welche Art von Informationen in einem Attribut gespeichert werden kann.\n\nDadurch weiß die Datenbank beispielsweise, ob eine Spalte Zahlen, Text oder Datumsangaben enthalten soll.\n\nIn **SQL** begegnen uns insbesondere folgende Datentypen:"
+            },
+            {
+              type: "theory",
+              title: "Die wichtigsten Datentypen",
+              text: "**INTEGER: Ganze Zahlen**\n\nFür Zahlen ohne Nachkommastellen, beispielsweise Alter, Anzahl oder IDs.\n\n**DOUBLE: Kommazahlen**\n\nFür Zahlen mit Nachkommastellen, beispielsweise Körpergröße oder Durchschnittswerte.\n\n**TEXT: Text**\n\nFür Zeichenketten wie Namen, Adressen oder E-Mail-Adressen.\n\n**BOOLEAN: Wahrheitswerte**\n\nFür Daten, die wahr (true) oder falsch (false) sein können.\n\n**NULL: Kein vorhandener Wert**\n\nKennzeichnet, dass für ein Attribut aktuell kein Wert vorhanden ist. NULL ist dabei **kein gewöhnlicher Datentyp**, sondern ein **besonderer Wert**."
+            },
+            {
+              type: "task",
+              title: "Passende Datentypen zuordnen",
+              level: "Leicht",
+              text: "Du möchtest Informationen über Schüler speichern. Ordne **folgenden Attributen** den **sinnvollsten Datentyp** zu: \n\n- schuelerID \n- vorname \n- nachname \n- schueleralter \n- körpergrösse \n- geburtsdatum \n\nÜberlege, welche **Art von Information** jeweils gespeichert werden soll.",
+              hint: "Namen bestehen aus Zeichen, Alter aus ganzen Zahlen und Körpergrößen können Nachkommastellen enthalten.",
+              solution: "schuelerID → INTEGER\nvorname → TEXT\nnachname → TEXT\nschueleralter → INTEGER\nkoerpergroesse → DOUBLE\ngeburtsdatum → TEXT",
+              explain: "Der Datentyp richtet sich nach der Art der gespeicherten Information: \n\n Namen benötigen `TEXT`, ganze Zahlen `INTEGER` und Zahlen mit Nachkommastellen `DOUBLE`. Das Geburtsdatum kann in SQL beispielsweise als `TEXT` gespeichert werden."
+            },
+            {
+              type: "theory",
+              title: "Die besondere Rolle des Primärschlüssels",
+              text: "Jeder Datensatz einer Tabelle sollte eindeutig identifizierbar sein. \n\nDafür verwendet man einen **Primärschlüssel (Primary Key)**.\n\nDer Primärschlüssel ist ein Attribut oder eine Kombination mehrerer Attribute, deren Wert jeden Datensatz **eindeutig** kennzeichnet.\n\n**Beispiel:**\n\nDas Attribut `schueler_id` identifieziert jeden einzelnen Schüler **eindeutig**. So können Schüler desselben Namens unterschieden werden."
+            },
+            {
+              type: "tip",
+              text: "**Merke:** Ein Primärschlüssel muss eindeutig sein und darf niemals NULL enthalten. \n\nJeder Datensatz benötigt einen gültigen Primärschlüssel."
+            },
+            {
+              type: "quiz",
+              title: "Primärschlüssel verstehen",
+              question: "Welche Eigenschaften muss ein Primärschlüssel besitzen?",
+              options: [
+                {
+                  text: "Er muss für jeden Datensatz eindeutig sein und darf nicht NULL sein.",
+                  correct: true,
+                  feedback: "Richtig! Nur so kann jeder Datensatz zuverlässig identifiziert werden."
+                },
+                {
+                  text: "Er muss immer aus Text bestehen.",
+                  correct: false,
+                  feedback: "Nicht richtig. Primärschlüssel bestehen häufig aus ganzen Zahlen (INTEGER)."
+                },
+                {
+                  text: "Er darf bei mehreren Datensätzen denselben Wert besitzen.",
+                  correct: false,
+                  feedback: "Nein! Das würde eine eindeutige Identifikation unmöglich machen."
+                }
+              ],
+              explanation: "Ein Primärschlüssel darf weder doppelt vorkommen noch NULL sein. Häufig verwendet man dafür eine eindeutige ID."
+            },
+            {
+              type: "task",
+              title: "Fehlerhafte Primärschlüssel erkennen",
+              level: "Mittel",
+              text: "In einer Tabelle `Schueler` wurden folgende Datensätze gespeichert:\n\n**SchuelerID | Vorname **\n\n1 | Paul \n\n2 | Anna \n\n2 | Max \n\nNULL | Lisa \n\nDie Spalte `SchuelerID` soll als Primärschlüssel dienen.\n\n**Aufgabe:** Erkläre, welche Probleme in dieser Tabelle vorliegen und warum sie gegen die Regeln eines Primärschlüssels verstoßen.",
+              hint: "Untersuche, ob alle IDs eindeutig sind und ob jeder Datensatz eine ID besitzt.",
+              solution: "Es liegen zwei Probleme vor:\n\n1. Die ID `2` kommt zweimal vor. Ein Primärschlüssel muss eindeutig sein.\n2. Der Datensatz von Lisa besitzt den Wert NULL. Primärschlüssel sind nicht nullable.",
+              explain: "Ein Primärschlüssel muss jeden Datensatz eindeutig identifizieren. Doppelte IDs und fehlende Werte verhindern das."
+            },
+            {
+              type: "theory",
+              title: "Was bedeutet NULL?",
+              text: "Der Wert **NULL** bedeutet, dass für ein Attribut kein konkreter Wert vorhanden ist.\n\nDas kann beispielsweise folgende Gründe haben:\n\n- Eine Information ist noch nicht bekannt.\n- Eine Information wurde noch nicht eingetragen.\n- Eine Information ist für den Datensatz nicht relevant."
+            },
+            {
+              type: "note",
+              title: "NULL ist nicht gleich 0 oder leerer Text",
+              text: "Diese drei Werte müssen unterschieden werden:\n\n- `NULL`: Es ist kein Wert vorhanden.\n- `0`: Es ist ein konkreter Zahlenwert vorhanden.\n- `''`: Es ist ein Textwert vorhanden, der keine Zeichen enthält.\n\nNULL bedeutet also nicht automatisch, dass etwas den Wert 0 hat oder einfach leer ist."
+            },
+            {
+              type: "quiz",
+              title: "NULL richtig verstehen",
+              question: "Ein Schüler hat noch keine Telefonnummer angegeben. Welcher Wert wäre dafür passend?",
+              options: [
+                {
+                  text: "0",
+                  correct: false,
+                  feedback: "0 wäre ein konkreter Zahlenwert und würde nicht bedeuten, dass die Information fehlt."
+                },
+                {
+                  text: "NULL",
+                  correct: true,
+                  feedback: "Richtig! NULL kennzeichnet, dass aktuell kein konkreter Wert vorhanden ist."
+                },
+                {
+                  text: "INTEGER",
+                  correct: false,
+                  feedback: "INTEGER ist ein Datentyp und kein Wert, der das Fehlen einer Telefonnummer beschreibt."
+                }
+              ],
+              explanation: "NULL wird verwendet, wenn für ein Attribut kein konkreter Wert vorhanden ist."
+            },
+            {
+              type: "theory",
+              title: "Pflichtangaben und optionale Angaben",
+              text: "Nicht jedes Attribut muss zwingend einen Wert enthalten.\n\nMan unterscheidet deshalb zwischen:\n\n- **Pflichtangaben:** Müssen für jeden Datensatz vorhanden sein.\n- **Optionale Angaben:** Dürfen NULL enthalten.\n\n**Beispiel für die Tabelle `Schueler`:**\n\n- Werte für die Attribute `schuelerID`, `vorname` und `nachname` müssen für jeden Schüler vorhanden sein: **Pflichtangaben** \n\n- Die Attribute `telefonnummer` und `email` dürfen leer bleiben, also keinen Wert enthalten / nullable: **Optionale Angabe**"
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen",
+              question: "Welche Aussage über NULL ist richtig?",
+              options: [
+                {
+                  text: "NULL bedeutet, dass ein Attribut den Zahlenwert 0 besitzt.",
+                  correct: false,
+                  feedback: "0 ist ein konkreter Zahlenwert. NULL bedeutet, dass kein konkreter Wert vorhanden ist."
+                },
+                {
+                  text: "Jedes Attribut muss NULL enthalten dürfen.",
+                  correct: false,
+                  feedback: "Nein! Bei Pflichtangaben darf kein NULL-Wert vorkommen."
+                },
+                {
+                  text: "NULL kennzeichnet einen fehlenden oder nicht vorhandenen Wert.",
+                  correct: true,
+                  feedback: "Richtig! NULL steht für das Fehlen eines konkreten Wertes."
+                }
+              ],
+              explanation: "NULL kennzeichnet fehlende Werte. Ob ein Attribut NULL enthalten darf, hängt davon ab, ob es sich um eine Pflichtangabe oder eine optionale Angabe handelt."
+            },
+            {
+              type: "summary",
+              title: "Das Wichtigste auf einen Blick",
+              points: [
+                "**Attribute** beschreiben die Eigenschaften eines Objekts und entsprechen den Spalten einer Tabelle.",
+                "Jedes Attribut besitzt einen **Datentyp**, der die Art der gespeicherten Informationen festlegt:",
+                "**INTEGER:** Ganze Zahlen",
+                "**DOUBLE:** Kommazahlen",
+                "**TEXT:** Zeichenketten und Text",
+                "**BOOLEAN:** Wahrheitswerte",
+                "**Primärschlüssel (Primary Key):** Identifiziert jeden Datensatz eindeutig und darf nicht NULL sein.",
+                "**NULL:** Kennzeichnet, dass kein konkreter Wert vorhanden ist. NULL ist nicht dasselbe wie 0 oder leerer Text.",
+                "Pflichtangaben müssen einen Wert enthalten, optionale Angaben dürfen NULL sein."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k3.3",
+          title: "3.3 Tabellen erstellen",
+          blocks: [
+            {
+              type:"goal",
+              title:"Ziel",
+              text:"In diesem Unterkapitel lernst du, wie du **Tabellen mit SQL erstellst** und ihre Struktur definierst. \n\nDu kannst den Befehl `CREATE TABLE` anwenden, **Attribute mit passenden Datentypen** festlegen und Primärschlüssel sowie weitere **Einschränkungen** definieren."
+            },
+            {
+              type: "theory",
+              title: "Wie funktionniert CREATE TABLE?",
+              text: "Mit dem SQL-Befehl `CREATE TABLE` kannst du eine neue Tabelle in einer Datenbank erstellen.\n" +
+                      "\n" +
+                      "`CREATE TABLE` teilt der Datenbank mit, dass du einen neuen Speicherort für eine bestimmte Art von Daten anlegen möchtest.\n" +
+                      "\n" +
+                      "Dabei wird nicht nur eine leere Tabelle erstellt, sondern auch festgelegt, welche Informationen (Attribute) später darin gespeichert werden sollen.\n" +
+                      "\n"
+            },
+            {
+              type: "note",
+              text: "**Wichtig:** \n\nDas Erstellen einer Tabelle speichert noch **keine eigentlichen Datensätze**. Es wird zunächst nur **die Struktur der Tabelle** angelegt."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 1",
+              question: "Was passiert, wenn du den SQL-Befehl `CREATE TABLE` ausführst?",
+              options: [
+                {
+                  text: "Neue Datensätze werden in eine bestehende Tabelle eingefügt.",
+                  correct: false,
+                  feedback: "Dafür verwendet man INSERT INTO."
+                },
+                {
+                  text: "Eine bestehende Tabelle wird vollständig gelöscht.",
+                  correct: false,
+                  feedback: "Dafür gibt es den Befehl DROP TABLE."
+                },
+                {
+                  text: "Eine neue Tabelle mit einer festgelegten Struktur wird erstellt.",
+                  correct: true,
+                  feedback: "Richtig! CREATE TABLE legt eine neue Tabelle und ihre Struktur an."
+                },
+                {
+                  text: "Alle Datensätze einer Tabelle werden angezeigt.",
+                  correct: false,
+                  feedback: "Dafür verwendet man SELECT."
+                }
+              ],
+              explanation: "CREATE TABLE erstellt eine neue Tabelle und legt fest, welche Informationen darin gespeichert werden können. Die eigentlichen Datensätze werden erst später eingefügt."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 2",
+              question: "Bewerte folgende Aussage: \n\n`CREATE TABLE` legt bereits die Attribute der Tabelle fest",
+              options: [
+                {
+                  text: "Richtig",
+                  correct: true,
+                  feedback: "Richtig! CREATE TABLE legt eine neue Tabelle und ihre Struktur, also dessen Attribute / Spalten an."
+                },
+                {
+                  text: "Falsch",
+                  correct: false,
+                  feedback: "Mit `CREATE TABLE` wird die Struktur, also die Spalten / Attribute der Tabelle bereits erstellt."
+                }
+              ],
+              explanation: "CREATE TABLE erstellt eine neue Tabelle und legt dessen Spalten fest."
+            },
+            {
+              type: "syntax",
+              title: "CREATE TABLE Syntax",
+              text: "Mit `CREATE TABLE` legst du eine neue Tabelle und ihre Struktur fest. Innerhalb der Klammern definierst du die einzelnen Attribute und ihre Datentypen.",
+              code: "CREATE TABLE Tabellenname (\n  attribut1 DATENTYP,\n  attribut2 DATENTYP,\n  attribut3 DATENTYP\n);",
+              note: "**Aufbau:**\n\n- `CREATE TABLE`: Erstellt eine neue Tabelle.\n- `Tabellenname`: Name der neuen Tabelle.\n- `attribut`: Name einer Spalte.\n- `DATENTYP`: Legt fest, welche Art von Werten gespeichert werden kann, beispielsweise `TEXT`oder `INTEGER`. Der Datentyp wird in **Großbuchstaben** angegeben \n\nDie einzelnen Attributdefinitionen werden durch Kommas getrennt."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 3",
+              question: "Welche SQL-Anweisung erstellt eine Tabelle mit dem Namen `Schueler` und den Attributen `Vorname` (TEXT) und `Alter` (INTEGER)?",
+              options: [
+                {
+                  text: "CREATE Schueler TABLE (Vorname TEXT, Alter INTEGER);",
+                  correct: false,
+                  feedback: "Die Reihenfolge ist falsch. Zuerst kommt CREATE TABLE, danach der Tabellenname."
+                },
+                {
+                  text: "CREATE TABLE Schueler (Vorname TEXT, Alter INTEGER);",
+                  correct: true,
+                  feedback: "Richtig! Nach CREATE TABLE folgt der Tabellenname. Innerhalb der Klammern werden die Attribute mit ihren Datentypen definiert."
+                },
+                {
+                  text: "CREATE TABLE (Schueler, Vorname TEXT, Alter INTEGER);",
+                  correct: false,
+                  feedback: "Der Tabellenname steht nicht innerhalb der Klammern, sondern direkt hinter CREATE TABLE."
+                },
+                {
+                  text: "CREATE TABLE Schueler (TEXT Vorname, INTEGER Alter);",
+                  correct: false,
+                  feedback: "Die Reihenfolge innerhalb einer Attributdefinition lautet Attributname und anschließend Datentyp."
+                }
+              ],
+              explanation: "Die Grundstruktur lautet CREATE TABLE Tabellenname (Attribut Datentyp, ...)."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 4",
+              question: "Wie lautet das Schlüsselwort, mit dem eine neue Tabelle in SQL erstellt wird?",
+              placeholder: "Deine Antwort ...",
+              accept: [
+                "CREATE TABLE",
+                "create table",
+                "CREATE TABLE;"
+              ],
+              explanation: "CREATE TABLE leitet die Erstellung einer neuen Tabelle ein. Anschließend folgen der Tabellenname und die Definition der Attribute."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 5",
+              question: "Bei einer CREATE TABLE-Anweisung werden die einzelnen Attributdefinitionen innerhalb der runden Klammern durch Kommas voneinander getrennt.",
+              options: [
+                {
+                  text: "Richtig",
+                  correct: true,
+                  feedback: "Richtig! Zwischen den einzelnen Attributdefinitionen steht jeweils ein Komma."
+                },
+                {
+                  text: "Falsch",
+                  correct: false,
+                  feedback: "Die Aussage stimmt. Kommas trennen die einzelnen Attributdefinitionen innerhalb der Klammern."
+                }
+              ],
+              explanation: "Die Attribute werden innerhalb der runden Klammern definiert und durch Kommas getrennt. Nach der letzten Definition steht kein zusätzliches Komma."
+            },
+            {
+              type: "task",
+              title: "Erstellen einer Fächer-Tabelle",
+              level: "Leicht",
+              text: "Erstelle eine Tabelle mit dem Namen `faecher` in der online SQL IDE: `https://paulmassmann.github.io/sql-playground/`\n\n Du musst dafür keine neue Datenbank importieren, sondern kannst direkt im Editor anfangen. \n\nDie Tabelle soll folgende Attribute besitzen:\n\n- `name` mit dem Datentyp `TEXT`\n- `kuerzel` mit dem Datentyp `TEXT`\n\nVerwende dafür den gelernten Befehl.",
+              hint: "Nutze für das Erstellen einer Tabelle immer die Struktur \n\n`CREATE TABLE tabellenname(attribut datentyp, [...]);`",
+              solution: "CREATE TABLE faecher (\n  name TEXT,\n  kuerzel TEXT\n);",
+              explain: "Mit `CREATE TABLE faecher` wird die neue Tabelle erstellt. \n\nInnerhalb der Klammern werden anschließend die beiden Attribute `name` und `kuerzel` definiert. \n\nBeide erhalten den Datentyp `TEXT`, da sie Textinformationen speichern."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 6",
+              question: "Wie viele Spalten hat unsere neu erstellte Tabelle jetzt?",
+              placeholder: "Deine Antwort ...",
+              accept: [
+                "2",
+                "zwei",
+                "Zwei",
+                "ZWEI"
+              ],
+              explanation: "Wir haben beim Erstellen der Tabelle zwei Spalten definiert: `name` und `kuerzel`"
+            },
+            {
+              type: "deepen",
+              title: "PRIMARY KEY: Der Primärschlüssel",
+              text: "Ein **Primärschlüssel (PRIMARY KEY)** kennzeichnet ein Attribut, das jeden Datensatz einer Tabelle eindeutig identifiziert.\n\nDabei gelten zwei wichtige Regeln:\n\n- Jeder Wert muss **eindeutig** sein. Zwei Datensätze dürfen also nicht denselben Primärschlüssel besitzen.\n- Ein Primärschlüssel darf niemals **NULL** sein.\n\nHäufig verwendet man dafür eine ID, beispielsweise `SchuelerID` oder `FachID`.\n\n**Beispiel:**",
+              code: "CREATE TABLE faecher (\n  FachID INTEGER PRIMARY KEY,\n  name TEXT,\n  kuerzel TEXT\n);",
+              note: "In SQLite wird ein Attribut mit `INTEGER PRIMARY KEY` automatisch als Primärschlüssel definiert. Die Datenbank sorgt dafür, dass jeder Datensatz eine eindeutige ID erhält."
+            },
+            {
+              type: "deepen",
+              title: "UNIQUE: Einzigartige Werte",
+              text: "Mit der Einschränkung **UNIQUE** legst du fest, dass ein Attribut keine doppelten Werte enthalten darf.\n\nDas ist besonders sinnvoll, wenn bestimmte Informationen innerhalb einer Tabelle nur einmal vorkommen sollen.\n\n**Beispiel:** Das Kürzel eines Schulfachs soll eindeutig sein. Es darf also nicht zwei Fächer mit dem Kürzel `M` geben.",
+              code: "CREATE TABLE faecher (\n  FachID INTEGER PRIMARY KEY,\n  name TEXT,\n  kuerzel TEXT UNIQUE\n);",
+              note: "`UNIQUE` und `PRIMARY KEY` haben eine Gemeinsamkeit: Beide verhindern doppelte Werte. Ein Primärschlüssel darf zusätzlich niemals NULL sein. Eine UNIQUE-Spalte kann in SQLite dagegen grundsätzlich NULL enthalten."
+            },
+            {
+              type: "deepen",
+              title: "NOT NULL: Pflichtangaben festlegen",
+              text: "Mit **NOT NULL** legst du fest, dass ein Attribut zwingend einen Wert enthalten muss.\n\nEin Datensatz darf bei diesem Attribut also nicht einfach NULL enthalten.\n\n**Beispiel:** Jedes Fach benötigt einen Namen. Deshalb soll das Attribut `name` verpflichtend sein.",
+              code: "CREATE TABLE faecher (\n  FachID INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  kuerzel TEXT UNIQUE\n);",
+              note: "`NOT NULL` verhindert fehlende Werte, aber keine doppelten Werte."
+            },
+            {
+              type: "quiz",
+              title: "Einschränkungen unterscheiden",
+              question: "Welche Einschränkung verwendest du, wenn ein Attribut keine doppelten Werte enthalten darf?",
+              options: [
+                {
+                  text: "NOT NULL",
+                  correct: false,
+                  feedback: "NOT NULL verhindert lediglich, dass ein Wert fehlt. Doppelte Werte sind weiterhin möglich."
+                },
+                {
+                  text: "PRIMARY KEY",
+                  correct: false,
+                  feedback: "Ein Primärschlüssel verhindert zwar doppelte Werte, ist aber zusätzlich für die eindeutige Identifikation eines Datensatzes vorgesehen und darf nicht NULL sein."
+                },
+                {
+                  text: "UNIQUE",
+                  correct: true,
+                  feedback: "Richtig! UNIQUE stellt sicher, dass ein Wert innerhalb des Attributs nicht mehrfach vorkommt."
+                }
+              ],
+              explanation: "UNIQUE verhindert doppelte Werte. NOT NULL verhindert fehlende Werte und PRIMARY KEY kombiniert Eindeutigkeit mit der Pflicht, einen Wert zu besitzen."
+            },
+            {
+              type: "summary",
+              title: "Die drei Einschränkungen im Vergleich",
+              points: [
+                "**PRIMARY KEY:** Identifiziert jeden Datensatz eindeutig. Keine doppelten Werte und kein NULL.",
+                "**UNIQUE:** Verhindert doppelte Werte innerhalb eines Attributs.",
+                "**NOT NULL:** Verhindert, dass ein Attribut den Wert NULL enthält.",
+                "Mehrere Einschränkungen können miteinander kombiniert werden, beispielsweise `TEXT NOT NULL UNIQUE`."
+              ]
+            },
+            {
+              type: "task",
+              title: "Erstellen einer Schüler-Tabelle",
+              level: "Mittel",
+              text: "Erstelle eine Tabelle mit dem Namen `schueler` in der online SQL IDE: `https://paulmassmann.github.io/sql-playground/`\n\n Du musst dafür keine neue Datenbank importieren, sondern kannst direkt im Editor weiterarbeiten. \n\nDie Tabelle soll folgende Attribute besitzen:\n\n- `schueler_id` stellt den Primärschlüssel mit dem Datentyp `INTEGER` dar\n- `vorname` mit dem Datentyp `TEXT`. Dieses Attribut soll keine leeren Werte enthalten\n- `nachname` mit dem Datentyp `TEXT`. Dieses Attribut soll keine leeren Werte enthalten\n- `geburtsdatum` mit dem Datentyp `INTEGER`\n- `wohnort` mit dem Datentyp `TEXT`\n- `email` als einzigartiges Atttribut mit dem Datentyp `TEXT`\n\nVerwende dafür den gelernten Befehl und die gelernten Einschränkungen.",
+              hint: "Nutze für das Erstellen einer Tabelle immer die Struktur \n\n`CREATE TABLE tabellenname(attribut datentyp, [...]);` \n\n Nutze die Einschränkungen `PRIMARY KEY`, `NOT NULL` und `UNIQUE`",
+              solution: "CREATE TABLE schueler(\n" +
+                      "  schueler_id INTEGER PRIMARY KEY,\n" +
+                      "  vorname TEXT NOT NULL,\n" +
+                      "  nachname TEXT NOT NULL,\n" +
+                      "  geburtsdatum INTEGER,\n" +
+                      "  wohnort TEXT,\n" +
+                      "  email TEXT UNIQUE\n" +
+                      ");",
+              explain: "Mit `CREATE TABLE schueler` wird die neue Tabelle erstellt. \n\nInnerhalb der Klammern werden anschließend die Attribute definiert. \n\nMit `PRIMARY KEY`legen wir fest das `schueler_id` der Primärschlüssel der Tabelle ist. \n\n`NOT NULL` legt fest, dass jeder Datensatz einen nicht leeren Wert für `vorname` und `nachname` enthalten muss. \n\n`UNIQUE` legt fest, dass jeder Schüler eine einzigartige Email besitzen kann, welche sich niemals doppelt."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "`CREATE TABLE` erstellt eine neue Tabelle.",
+                "Die Syntax des Befehls lautet: `CREATE TABLE tabellenname(attribut1 DATENTYP1, attribut2 DATENTYP2);`",
+                "Man unterscheidet zwischen folgenden Einschränkungen (immer hinter den Datentyp schreiben):",
+                "**`PRIMARY KEY`:** **Primärschlüssel**: Identifiziert Datensätze **eindeutig**",
+                "**`UNIQUE`:** **Einzigartiger Wert**: Kennzeichnet, dass Attributwerte nicht doppelt vorkommen dürfen",
+                "**`NOT NULL`:** **Pflichtangabe**: Kennzeichnet, dass Attribute einen Wert haben **müssen**",
+                "Kombinieren von Einschränkungen ist möglich: `TEXT UNIQUE NOT NULL`"
+              ]
+            }
+          ]
+        },
+        {
+          id: "k3.4",
+          title: "3.4 Tabellen verändern",
+
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "In diesem Unterkapitel lernst du, wie du **bestehende Tabellen mit SQL verändern** kannst.\n\nDu kannst den Befehl `ALTER TABLE` anwenden, um beispielsweise neue Attribute zu einer Tabelle hinzuzufügen oder bestehende Tabellenstrukturen anzupassen."
+            },
+            {
+              type: "theory",
+              title: "Warum müssen wir Tabellen verändern?",
+              text: "Nachdem eine Tabelle erstellt wurde, kann es vorkommen, dass sich unsere Anforderungen ändern.\n\nVielleicht stellen wir fest, dass wir eine zusätzliche Information speichern möchten, die bei der ursprünglichen Planung noch nicht berücksichtigt wurde.\n\nEin Beispiel: Unsere Tabelle `schueler` enthält bisher Vorname, Nachname, Geburtsdatum, Wohnort und E-Mail. Nun möchten wir zusätzlich die Telefonnummer jedes Schülers speichern.\n\nDafür müssen wir die bestehende Tabelle verändern."
+            },
+            {
+              type: "note",
+              text: "**Wichtig:**\n\nMit `ALTER TABLE` verändern wir die **Struktur einer bereits vorhandenen Tabelle**. Die Tabelle wird dabei nicht vollständig neu erstellt und ihre vorhandenen Datensätze bleiben grundsätzlich erhalten."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 1",
+              question: "Wann benötigst du den SQL-Befehl `ALTER TABLE`?",
+              options: [
+                {
+                  text: "Wenn du eine neue Tabelle erstellen möchtest.",
+                  correct: false,
+                  feedback: "Dafür verwendest du CREATE TABLE."
+                },
+                {
+                  text: "Wenn du die Struktur einer bestehenden Tabelle verändern möchtest.",
+                  correct: true,
+                  feedback: "Richtig! ALTER TABLE verändert die Struktur einer bereits vorhandenen Tabelle."
+                },
+                {
+                  text: "Wenn du neue Datensätze einfügen möchtest.",
+                  correct: false,
+                  feedback: "Dafür verwendest du INSERT INTO."
+                },
+                {
+                  text: "Wenn du eine Tabelle vollständig löschen möchtest.",
+                  correct: false,
+                  feedback: "Dafür gibt es DROP TABLE."
+                }
+              ],
+              explanation: "ALTER TABLE wird verwendet, um die Struktur einer bestehenden Tabelle anzupassen."
+            },
+            {
+              type: "theory",
+              title: "Neue Attribute hinzufügen",
+              text: "Eine häufige Veränderung besteht darin, einer Tabelle eine zusätzliche Spalte hinzuzufügen.\n\nIn unserem Beispiel möchten wir die Telefonnummer der Schüler speichern. Dafür ergänzen wir die Tabelle `schueler` um das Attribut `telefonnummer`.\n\nSQL bietet dafür den Befehl `ADD COLUMN`."
+            },
+            {
+              type: "syntax",
+              title: "ALTER TABLE – ADD COLUMN",
+              text: "Mit dieser Anweisung kannst du einer bestehenden Tabelle eine neue Spalte hinzufügen.",
+              code: "ALTER TABLE tabellenname\nADD COLUMN attribut DATENTYP;",
+              note: "**Aufbau:**\n\n- `ALTER TABLE`: Leitet die Veränderung einer bestehenden Tabelle ein.\n- `tabellenname`: Name der Tabelle, die verändert werden soll.\n- `ADD COLUMN`: Fügt eine neue Spalte hinzu.\n- `attribut`: Name der neuen Spalte.\n- `DATENTYP`: Legt fest, welche Art von Werten gespeichert werden kann.\n\nAnders als bei CREATE TABLE werden hier keine runden Klammern um die neue Attributdefinition benötigt."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Telefonnummer hinzufügen",
+              text: "Wir möchten unserer bestehenden Tabelle `schueler` eine neue Spalte hinzufügen.\n\nDas neue Attribut soll `telefonnummer` heißen und Text speichern.",
+              code: "ALTER TABLE schueler\nADD COLUMN telefonnummer TEXT;",
+              note: "Nach erfolgreicher Ausführung besitzt die Tabelle `schueler` eine zusätzliche Spalte. Bereits vorhandene Datensätze bleiben erhalten. Für die neu hinzugefügte Spalte ist bei bestehenden Datensätzen zunächst kein Wert eingetragen."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 2",
+              question: "Welche SQL-Anweisung fügt der Tabelle `schueler` eine Spalte `geburtsort` mit dem Datentyp `TEXT` hinzu?",
+              options: [
+                {
+                  text: "ALTER TABLE schueler ADD COLUMN geburtsort TEXT;",
+                  correct: true,
+                  feedback: "Richtig! Mit ALTER TABLE und ADD COLUMN wird die neue Spalte hinzugefügt."
+                },
+                {
+                  text: "CREATE TABLE schueler ADD geburtsort TEXT;",
+                  correct: false,
+                  feedback: "CREATE TABLE erstellt eine neue Tabelle und verändert keine bestehende."
+                },
+                {
+                  text: "ALTER schueler TABLE ADD geburtsort TEXT;",
+                  correct: false,
+                  feedback: "Die Reihenfolge lautet ALTER TABLE, gefolgt vom Tabellennamen."
+                },
+                {
+                  text: "ALTER TABLE schueler (geburtsort TEXT);",
+                  correct: false,
+                  feedback: "Hier fehlt das Schlüsselwort ADD COLUMN."
+                }
+              ],
+              explanation: "Die richtige Reihenfolge lautet: ALTER TABLE Tabellenname ADD COLUMN Attribut Datentyp."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 3",
+              question: "Was passiert mit den bereits gespeicherten Datensätzen, wenn du eine neue Spalte hinzufügst?",
+              options: [
+                {
+                  text: "Alle Datensätze werden gelöscht.",
+                  correct: false,
+                  feedback: "Das Hinzufügen einer Spalte löscht keine vorhandenen Datensätze."
+                },
+                {
+                  text: "Die Tabelle wird vollständig neu erstellt.",
+                  correct: false,
+                  feedback: "Die bestehende Tabelle wird lediglich strukturell erweitert."
+                },
+                {
+                  text: "Die Datensätze bleiben erhalten. Die neue Spalte enthält zunächst keinen eingetragenen Wert.",
+                  correct: true,
+                  feedback: "Richtig! Die vorhandenen Datensätze bleiben erhalten."
+                }
+              ],
+              explanation: "ALTER TABLE verändert die Tabellenstruktur, ohne die vorhandenen Datensätze grundsätzlich zu entfernen."
+            },
+            {
+              type: "theory",
+              title: "Attribute umbenennen",
+              text: "Manchmal stellen wir fest, dass ein Attribut einen unpassenden oder unverständlichen Namen besitzt.\n\nAnstatt eine neue Spalte anzulegen und die alte zu entfernen, können wir eine bestehende Spalte direkt umbenennen.\n\nDafür verwenden wir `RENAME COLUMN`."
+            },
+            {
+              type: "syntax",
+              title: "ALTER TABLE – RENAME COLUMN",
+              text: "Mit dieser Anweisung kannst du den Namen einer bestehenden Spalte verändern.",
+              code: "ALTER TABLE tabellenname\nRENAME COLUMN alter_name TO neuer_name;",
+              note: "**Aufbau:**\n\n- `ALTER TABLE`: Verändert eine bestehende Tabelle.\n- `RENAME COLUMN`: Gibt an, dass eine Spalte umbenannt werden soll.\n- `alter_name`: Bisheriger Name der Spalte.\n- `TO neuer_name`: Der neue Name der Spalte."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Attribut umbenennen",
+              text: "In unserer Tabelle `schueler` heißt eine Spalte aktuell `wohnort`.\n\nWir möchten den Namen genauer formulieren und stattdessen `wohnort_stadt` verwenden.",
+              code: "ALTER TABLE schueler\nRENAME COLUMN wohnort TO wohnort_stadt;",
+              note: "Die Spalte heißt anschließend `wohnort_stadt`. Die darin gespeicherten Werte bleiben erhalten. Es wird also nur der Name verändert."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 4",
+              question: "Welches Schlüsselwort wird verwendet, um eine bestehende Spalte umzubenennen?",
+              options: [
+                {
+                  text: "ADD COLUMN",
+                  correct: false,
+                  feedback: "Damit wird eine neue Spalte hinzugefügt."
+                },
+                {
+                  text: "RENAME COLUMN",
+                  correct: true,
+                  feedback: "Richtig! RENAME COLUMN benennt eine bestehende Spalte um."
+                },
+                {
+                  text: "CHANGE TABLE",
+                  correct: false,
+                  feedback: "Dieses Schlüsselwort gehört nicht zur hier verwendeten SQL-Syntax."
+                },
+                {
+                  text: "DROP COLUMN",
+                  correct: false,
+                  feedback: "Damit wird eine Spalte entfernt."
+                }
+              ],
+              explanation: "RENAME COLUMN verändert den Namen einer vorhandenen Spalte."
+            },
+            {
+              type: "deepen",
+              title: "Attribute löschen",
+              text: "Nicht jede Spalte wird dauerhaft benötigt. Manchmal enthält eine Tabelle Informationen, die nicht mehr gespeichert werden sollen.\n\nIn SQLite können wir eine bestehende Spalte mit `DROP COLUMN` entfernen.\n\nDabei wird nicht nur der Name der Spalte entfernt, sondern auch alle darin gespeicherten Werte.",
+              code: "ALTER TABLE tabellenname\nDROP COLUMN attribut;",
+              note: "**Achtung:** Das Entfernen einer Spalte kann nicht einfach rückgängig gemacht werden. Die darin gespeicherten Informationen gehen verloren."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Attribut entfernen",
+              text: "Wir möchten die Spalte `telefonnummer` aus unserer Tabelle `schueler` entfernen, weil wir diese Information nicht mehr benötigen.",
+              code: "ALTER TABLE schueler\nDROP COLUMN telefonnummer;",
+              note: "Die Spalte `telefonnummer` und ihre gespeicherten Werte werden entfernt. Die übrigen Spalten und Datensätze bleiben bestehen.\n\nVoraussetzung ist, dass die Spalte in SQLite entfernt werden kann, also beispielsweise nicht durch bestimmte Einschränkungen oder Abhängigkeiten blockiert wird."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 5",
+              question: "Was passiert, wenn du eine Spalte mit `DROP COLUMN` entfernst?",
+              options: [
+                {
+                  text: "Nur der Name der Spalte wird verändert.",
+                  correct: false,
+                  feedback: "Dafür verwendest du RENAME COLUMN."
+                },
+                {
+                  text: "Die gesamte Tabelle wird gelöscht.",
+                  correct: false,
+                  feedback: "Dafür gibt es DROP TABLE."
+                },
+                {
+                  text: "Die Spalte und alle darin gespeicherten Werte werden entfernt.",
+                  correct: true,
+                  feedback: "Richtig! DROP COLUMN entfernt die gesamte Spalte inklusive ihrer Inhalte."
+                }
+              ],
+              explanation: "DROP COLUMN entfernt eine einzelne Spalte aus einer bestehenden Tabelle. Andere Spalten bleiben erhalten."
+            },
+            {
+              type: "task",
+              title: "Die Schüler-Tabelle erweitern",
+              level: "Leicht",
+              text: "Öffne die online SQL IDE: `https://paulmassmann.github.io/sql-playground/`\n\nVerwende deine bereits erstellte Tabelle `schueler`.\n\nFüge der Tabelle eine neue Spalte mit folgenden Eigenschaften hinzu:\n\n- Name: `telefonnummer`\n- Datentyp: `TEXT`\n\nVerwende dafür `ALTER TABLE`.",
+              hint: "Verwende die Struktur:\n\n`ALTER TABLE tabellenname ADD COLUMN attribut DATENTYP;`",
+              solution: "ALTER TABLE schueler\nADD COLUMN telefonnummer TEXT;",
+              explain: "Mit `ALTER TABLE schueler` wählen wir die bestehende Tabelle aus.\n\n`ADD COLUMN telefonnummer TEXT` fügt anschließend die neue Spalte hinzu."
+            },
+            {
+              type: "task",
+              title: "Attribute umbenennen",
+              level: "Mittel",
+              text: "Wir möchten die Tabellenstruktur etwas übersichtlicher gestalten.\n\nBenenne in der Tabelle `schueler` das Attribut `wohnort` in `stadt` um.\n\nVerwende dafür den Befehl `ALTER TABLE`.",
+              hint: "Nutze die Struktur:\n\n`ALTER TABLE tabellenname RENAME COLUMN alter_name TO neuer_name;`",
+              solution: "ALTER TABLE schueler\nRENAME COLUMN wohnort TO stadt;",
+              explain: "Mit `RENAME COLUMN wohnort TO stadt` wird der bisherige Spaltenname `wohnort` durch `stadt` ersetzt. Die bereits gespeicherten Werte bleiben erhalten."
+            },
+            {
+              type: "task",
+              title: "Tabellenstruktur anpassen",
+              level: "Schwer",
+              text: "Unsere Tabelle `schueler` soll weiter angepasst werden.\n\nFühre folgende Veränderungen nacheinander durch:\n\n1. Füge eine Spalte `klasse` mit dem Datentyp `TEXT` hinzu.\n2. Benenne die Spalte `email` in `email_adresse` um.\n3. Entferne die Spalte `telefonnummer`.\n\nVerwende für jede Veränderung eine eigene SQL-Anweisung.",
+              hint: "Du benötigst drei verschiedene Anweisungen:\n\n- `ADD COLUMN`\n- `RENAME COLUMN`\n- `DROP COLUMN`",
+              solution: "ALTER TABLE schueler\nADD COLUMN klasse TEXT;\n\nALTER TABLE schueler\nRENAME COLUMN email TO email_adresse;\n\nALTER TABLE schueler\nDROP COLUMN telefonnummer;",
+              explain: "Zuerst wird die neue Spalte `klasse` hinzugefügt. Anschließend wird `email` umbenannt. Zum Schluss wird `telefonnummer` entfernt.\n\nJede Anweisung verändert einen bestimmten Teil der Tabellenstruktur."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "`ALTER TABLE` verändert die Struktur einer bestehenden Tabelle.",
+                "**`ADD COLUMN`:** Fügt eine neue Spalte hinzu.",
+                "**`RENAME COLUMN`:** Benennt eine bestehende Spalte um.",
+                "**`DROP COLUMN`:** Entfernt eine bestehende Spalte inklusive ihrer gespeicherten Werte.",
+                "Beim Hinzufügen und Umbenennen bleiben vorhandene Datensätze und ihre übrigen Werte erhalten.",
+                "Beim Entfernen einer Spalte gehen die darin gespeicherten Informationen verloren."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k3.5",
+          title: "3.5 Tabellen löschen",
+
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "In diesem Unterkapitel lernst du, wie du **vollständige Tabellen mit SQL löschen** kannst.\n\nDu kannst den Befehl `DROP TABLE` anwenden und verstehst, welche Auswirkungen das Löschen einer Tabelle auf ihre Struktur und die darin gespeicherten Datensätze hat."
+            },
+            {
+              type: "theory",
+              title: "Wann müssen wir Tabellen löschen?",
+              text: "Im Laufe der Arbeit mit einer Datenbank kann es vorkommen, dass bestimmte Tabellen nicht mehr benötigt werden.\n\nVielleicht haben wir eine Tabelle versehentlich erstellt, benötigen sie für unser Projekt nicht mehr oder möchten eine Datenbankstruktur vollständig neu aufbauen.\n\nIn solchen Fällen können wir eine Tabelle mit SQL löschen.\n\nDafür verwenden wir den Befehl `DROP TABLE`."
+            },
+            {
+              type: "note",
+              text: "**Wichtig:**\n\nDas Löschen einer Tabelle entfernt nicht nur ihre Struktur, sondern auch **alle darin gespeicherten Datensätze**. Die Tabelle ist anschließend nicht mehr vorhanden."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 1",
+              question: "Was passiert, wenn du den SQL-Befehl `DROP TABLE` ausführst?",
+              options: [
+                {
+                  text: "Eine neue leere Tabelle wird erstellt.",
+                  correct: false,
+                  feedback: "Dafür verwendest du CREATE TABLE."
+                },
+                {
+                  text: "Eine einzelne Spalte wird entfernt.",
+                  correct: false,
+                  feedback: "Dafür gibt es ALTER TABLE mit DROP COLUMN."
+                },
+                {
+                  text: "Eine vollständige Tabelle inklusive ihrer Datensätze wird gelöscht.",
+                  correct: true,
+                  feedback: "Richtig! DROP TABLE entfernt die gesamte Tabelle aus der Datenbank."
+                },
+                {
+                  text: "Alle Datensätze bleiben erhalten, aber die Spalten werden entfernt.",
+                  correct: false,
+                  feedback: "Beim Löschen einer Tabelle werden auch alle darin gespeicherten Datensätze entfernt."
+                }
+              ],
+              explanation: "DROP TABLE entfernt eine vollständige Tabelle inklusive ihrer Struktur und sämtlicher darin gespeicherter Datensätze."
+            },
+            {
+              type: "syntax",
+              title: "DROP TABLE Syntax",
+              text: "Mit `DROP TABLE` kannst du eine bestehende Tabelle vollständig aus einer Datenbank entfernen.",
+              code: "DROP TABLE tabellenname;",
+              note: "**Aufbau:**\n\n- `DROP TABLE`: Leitet das Löschen einer Tabelle ein.\n- `tabellenname`: Name der Tabelle, die gelöscht werden soll.\n\nIm Gegensatz zu CREATE TABLE werden hier keine runden Klammern benötigt."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Eine Tabelle löschen",
+              text: "Wir haben für unser Schulprojekt eine Tabelle mit dem Namen `faecher_test` erstellt.\n\nDiese Tabelle benötigen wir nicht mehr und möchten sie vollständig entfernen.",
+              code: "DROP TABLE faecher_test;",
+              note: "Nach erfolgreicher Ausführung existiert die Tabelle `faecher_test` nicht mehr. Sowohl ihre Attribute als auch alle gespeicherten Datensätze wurden gelöscht."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 2",
+              question: "Welche SQL-Anweisung löscht die Tabelle `faecher` vollständig?",
+              options: [
+                {
+                  text: "DELETE TABLE faecher;",
+                  correct: false,
+                  feedback: "DELETE TABLE ist kein gültiger SQL-Befehl."
+                },
+                {
+                  text: "DROP TABLE faecher;",
+                  correct: true,
+                  feedback: "Richtig! DROP TABLE gefolgt vom Tabellennamen löscht die Tabelle vollständig."
+                },
+                {
+                  text: "ALTER TABLE faecher DROP;",
+                  correct: false,
+                  feedback: "ALTER TABLE verändert eine Tabellenstruktur, löscht aber nicht die gesamte Tabelle."
+                },
+                {
+                  text: "REMOVE TABLE faecher;",
+                  correct: false,
+                  feedback: "REMOVE TABLE ist kein gültiger SQL-Befehl."
+                }
+              ],
+              explanation: "Die Syntax lautet DROP TABLE Tabellenname;."
+            },
+            {
+              type: "theory",
+              title: "Was passiert, wenn eine Tabelle nicht existiert?",
+              text: "Wenn du versuchst, eine Tabelle zu löschen, die gar nicht vorhanden ist, kann SQL die Anweisung nicht erfolgreich ausführen.\n\nDie Datenbank meldet einen Fehler, weil sie die angegebene Tabelle nicht finden kann.\n\nDas kann beispielsweise passieren, wenn du dich beim Tabellennamen vertippt hast oder die Tabelle bereits gelöscht wurde."
+            },
+            {
+              type: "deepen",
+              title: "DROP TABLE IF EXISTS",
+              text: "Um unnötige Fehlermeldungen zu vermeiden, bietet SQL eine zusätzliche Möglichkeit.\n\nMit `IF EXISTS` kannst du vorgeben, dass eine Tabelle nur dann gelöscht werden soll, wenn sie tatsächlich existiert.\n\nExistiert die Tabelle nicht, wird der Befehl ohne entsprechenden Fehler ausgeführt.",
+              code: "DROP TABLE IF EXISTS tabellenname;",
+              note: "**Merke:**\n\n- `DROP TABLE`: Löscht eine vorhandene Tabelle. Existiert sie nicht, entsteht ein Fehler.\n- `DROP TABLE IF EXISTS`: Löscht die Tabelle nur, wenn sie existiert."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 3",
+              question: "Was ist der Unterschied zwischen `DROP TABLE` und `DROP TABLE IF EXISTS`?",
+              options: [
+                {
+                  text: "IF EXISTS verhindert das Löschen der Datensätze.",
+                  correct: false,
+                  feedback: "Beide Befehle löschen die Tabelle inklusive ihrer Datensätze."
+                },
+                {
+                  text: "IF EXISTS verhindert einen Fehler, wenn die angegebene Tabelle nicht existiert.",
+                  correct: true,
+                  feedback: "Richtig! Die Tabelle wird nur gelöscht, wenn sie vorhanden ist."
+                },
+                {
+                  text: "IF EXISTS löscht nur einzelne Spalten.",
+                  correct: false,
+                  feedback: "Dafür gibt es ALTER TABLE mit DROP COLUMN."
+                },
+                {
+                  text: "Es gibt keinen Unterschied.",
+                  correct: false,
+                  feedback: "IF EXISTS sorgt dafür, dass das Fehlen der Tabelle keinen entsprechenden Fehler verursacht."
+                }
+              ],
+              explanation: "IF EXISTS prüft, ob die Tabelle vorhanden ist. Dadurch kann der Befehl auch ausgeführt werden, wenn die Tabelle bereits gelöscht wurde."
+            },
+            {
+              type: "note",
+              text: "**Achtung! Nicht mit DELETE verwechseln!**\n\n`DROP TABLE` löscht eine vollständige Tabelle inklusive ihrer Struktur.\n\n`DELETE FROM` entfernt dagegen Datensätze aus einer Tabelle. Die Tabelle selbst und ihre Spalten bleiben dabei bestehen. Diesen Befehl kennst du aktuell noch nicht."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 4",
+              question: "Du möchtest alle Datensätze aus der Tabelle `schueler` entfernen, die Tabelle selbst aber behalten. Welchen Befehl verwendest du?",
+              options: [
+                {
+                  text: "DROP TABLE schueler;",
+                  correct: false,
+                  feedback: "Damit würdest du die vollständige Tabelle inklusive ihrer Struktur löschen."
+                },
+                {
+                  text: "DELETE FROM schueler;",
+                  correct: true,
+                  feedback: "Richtig! DELETE FROM entfernt die Datensätze, während die Tabellenstruktur bestehen bleibt."
+                },
+                {
+                  text: "ALTER TABLE schueler;",
+                  correct: false,
+                  feedback: "ALTER TABLE verändert die Struktur einer Tabelle."
+                },
+                {
+                  text: "CREATE TABLE schueler;",
+                  correct: false,
+                  feedback: "CREATE TABLE erstellt eine neue Tabelle."
+                }
+              ],
+              explanation: "DROP TABLE löscht die gesamte Tabelle. DELETE FROM entfernt Datensätze, lässt die Tabelle und ihre Attribute aber bestehen."
+            },
+            {
+              type: "task",
+              title: "Eine Test-Tabelle löschen",
+              level: "Leicht",
+              text: "Öffne die online SQL IDE: `https://paulmassmann.github.io/sql-playground/`\n\nErstelle zunächst eine kleine Test-Tabelle:\n\n`CREATE TABLE test (name TEXT);`\n\nLösche diese Tabelle anschließend mit dem gelernten Befehl.",
+              hint: "Die Grundstruktur lautet:\n\n`DROP TABLE tabellenname;`",
+              solution: "DROP TABLE test;",
+              explain: "Mit `DROP TABLE test` wird die vollständige Tabelle `test` gelöscht. \n\nIhre Struktur und alle möglicherweise gespeicherten Datensätze werden entfernt."
+            },
+            {
+              type: "task",
+              title: "Tabellen sicher löschen",
+              level: "Mittel",
+              text: "Du möchtest die Tabelle `faecher_test` löschen.\n\nAllerdings weißt du nicht sicher, ob diese Tabelle noch existiert.\n\nFormuliere eine SQL-Anweisung, die die Tabelle nur dann löscht, wenn sie tatsächlich vorhanden ist.",
+              hint: "Ergänze `IF EXISTS` zwischen DROP TABLE und dem Tabellennamen.",
+              solution: "DROP TABLE IF EXISTS faecher_test;",
+              explain: "`IF EXISTS` sorgt dafür, dass die Anweisung auch dann ohne entsprechenden Fehler ausgeführt werden kann, wenn `faecher_test` nicht existiert."
+            },
+            {
+              type: "task",
+              title: "Tabellen richtig unterscheiden",
+              level: "Mittel",
+              text: "Entscheide, welcher SQL-Befehl für die folgenden Situationen benötigt wird:\n\n1. Die vollständige Tabelle `schueler_test` soll gelöscht werden.\n2. Alle Datensätze aus `schueler` sollen entfernt werden, die Tabelle soll aber bestehen bleiben.\n3. Die Tabelle `faecher_test` soll nur gelöscht werden, wenn sie existiert.\n\nSchreibe für jede Situation eine eigene SQL-Anweisung.",
+              hint: "Unterscheide zwischen DROP TABLE, DELETE FROM und DROP TABLE IF EXISTS.",
+              solution: "DROP TABLE schueler_test;\n\nDELETE FROM schueler;\n\nDROP TABLE IF EXISTS faecher_test;",
+              explain: "`DROP TABLE` entfernt eine vollständige Tabelle. `DELETE FROM` löscht nur die Datensätze einer Tabelle. Mit `IF EXISTS` wird eine Fehlermeldung vermieden, falls die Tabelle nicht existiert."
+            },
+            {
+              type: "note",
+              text: "**Letzter Hinweis:**\n\nSei beim Löschen von Tabellen besonders vorsichtig. Anders als bei einer einfachen Abfrage können die entfernten Informationen nicht einfach wiederhergestellt werden. Prüfe deshalb immer zuerst, ob du wirklich die richtige Tabelle ausgewählt hast."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "`DROP TABLE` löscht eine vollständige Tabelle inklusive ihrer Struktur und aller Datensätze.",
+                "Die Syntax lautet: `DROP TABLE tabellenname;`",
+                "`DROP TABLE IF EXISTS` verhindert einen Fehler, wenn die Tabelle nicht existiert.",
+                "`DROP TABLE` darf nicht mit `DELETE FROM` verwechselt werden.",
+                "**DROP TABLE:** Löscht die vollständige Tabelle.",
+                "**DELETE FROM:** Löscht Datensätze, behält aber die Tabellenstruktur bei."
+              ]
+            }
+          ]
+
+        },
+        {
+          id: "k3.6",
+          title: "3.6 Kapitelzusammenfassung",
+
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "In diesem Kapitel hast du gelernt, wie Tabellen in einer Datenbank geplant, erstellt, verändert und gelöscht werden.\n\nIn dieser Zusammenfassung wiederholst du die wichtigsten Grundlagen und überprüfst, ob du die Zusammenhänge verstanden hast.\n\nAm Ende solltest du selbstständig entscheiden können, welche Tabellen und Attribute benötigt werden und wie du ihre Struktur mit SQL verwaltest."
+            },
+            {
+              type: "summary",
+              title: "Überblick: Tabellen und ihre Struktur",
+              points: [
+                "**Tabellen:** Speichern zusammengehörige Informationen zu einem bestimmten Themenbereich, beispielsweise Schüler, Lehrer oder Fächer.",
+                "**Attribute:** Beschreiben die Eigenschaften einer Tabelle. Sie entsprechen den Spalten einer Tabelle.",
+                "**Datentypen:** Legen fest, welche Art von Werten ein Attribut speichern kann.",
+                "**Primärschlüssel (PRIMARY KEY):** Identifiziert jeden Datensatz eindeutig.",
+                "**NULL:** Kennzeichnet einen fehlenden bzw. nicht vorhandenen Wert.",
+                "**NOT NULL:** Legt fest, dass ein Attribut einen Wert enthalten muss."
+              ]
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 1",
+              question: "Was beschreibt ein Attribut innerhalb einer Tabelle?",
+              options: [
+                {
+                  text: "Einen vollständigen Datensatz.",
+                  correct: false,
+                  feedback: "Ein Datensatz enthält mehrere Attributwerte und beschreibt beispielsweise einen einzelnen Schüler."
+                },
+                {
+                  text: "Eine Eigenschaft bzw. Information, die gespeichert werden soll.",
+                  correct: true,
+                  feedback: "Richtig! Attribute beschreiben, welche Informationen in einer Tabelle gespeichert werden."
+                },
+                {
+                  text: "Die gesamte Datenbank.",
+                  correct: false,
+                  feedback: "Eine Datenbank kann mehrere Tabellen enthalten."
+                },
+                {
+                  text: "Eine SQL-Abfrage.",
+                  correct: false,
+                  feedback: "Eine SQL-Abfrage dient beispielsweise dazu, Daten auszulesen."
+                }
+              ],
+              explanation: "Attribute beschreiben die Eigenschaften einer Tabelle und entsprechen ihren einzelnen Spalten."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 2",
+              question: "Welcher Datentyp eignet sich am besten für die Speicherung eines Vornamens?",
+              options: [
+                {
+                  text: "INTEGER",
+                  correct: false,
+                  feedback: "INTEGER wird für ganze Zahlen verwendet."
+                },
+                {
+                  text: "DOUBLE",
+                  correct: false,
+                  feedback: "DOUBLE eignet sich für Zahlen mit Nachkommastellen."
+                },
+                {
+                  text: "TEXT",
+                  correct: true,
+                  feedback: "Richtig! Ein Vorname besteht aus Text und wird deshalb mit TEXT gespeichert."
+                },
+                {
+                  text: "BOOLEAN",
+                  correct: false,
+                  feedback: "BOOLEAN wird für Wahrheitswerte verwendet."
+                }
+              ],
+              explanation: "Der Datentyp muss immer zur Art der Information passen, die gespeichert werden soll."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 3",
+              question: "Welche Eigenschaften muss ein Primärschlüssel besitzen?",
+              options: [
+                {
+                  text: "Er muss eindeutig sein und darf nicht NULL sein.",
+                  correct: true,
+                  feedback: "Richtig! Jeder Datensatz benötigt einen eindeutigen Primärschlüssel."
+                },
+                {
+                  text: "Er muss immer vom Datentyp TEXT sein.",
+                  correct: false,
+                  feedback: "Ein Primärschlüssel kann beispielsweise auch INTEGER sein."
+                },
+                {
+                  text: "Er darf mehrfach vorkommen.",
+                  correct: false,
+                  feedback: "Ein Primärschlüssel muss jeden Datensatz eindeutig identifizieren."
+                },
+                {
+                  text: "Er muss immer mehrere Informationen enthalten.",
+                  correct: false,
+                  feedback: "Ein Primärschlüssel ist häufig eine einzelne ID."
+                }
+              ],
+              explanation: "PRIMARY KEY kennzeichnet einen eindeutigen Identifikator. Doppelte Werte und NULL sind nicht erlaubt."
+            },
+            {
+              type: "summary",
+              title: "Überblick: Tabellen erstellen",
+              points: [
+                "`CREATE TABLE` erstellt eine neue Tabelle.",
+                "Innerhalb der runden Klammern werden die Attribute und ihre Datentypen definiert.",
+                "`PRIMARY KEY` kennzeichnet den Primärschlüssel.",
+                "`UNIQUE` verhindert doppelte Werte.",
+                "`NOT NULL` verhindert fehlende Werte.",
+                "Mehrere Einschränkungen können miteinander kombiniert werden."
+              ]
+            },
+            {
+              type: "syntax",
+              title: "CREATE TABLE – Syntax wiederholen",
+              text: "Mit dieser Grundstruktur kannst du eine neue Tabelle erstellen und ihre Attribute definieren.",
+              code: "CREATE TABLE tabellenname (\n  attribut1 DATENTYP1,\n  attribut2 DATENTYP2,\n  attribut3 DATENTYP3\n);",
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 4",
+              question: "Welche Aussage über CREATE TABLE ist richtig?",
+              options: [
+                {
+                  text: "CREATE TABLE erstellt eine Tabelle und fügt automatisch Datensätze ein.",
+                  correct: false,
+                  feedback: "CREATE TABLE erstellt zunächst nur die Tabellenstruktur."
+                },
+                {
+                  text: "CREATE TABLE erstellt eine neue Tabelle und legt ihre Attribute fest.",
+                  correct: true,
+                  feedback: "Richtig! Die Tabelle und ihre Struktur werden angelegt. Datensätze können anschließend eingefügt werden."
+                },
+                {
+                  text: "CREATE TABLE verändert eine bereits bestehende Tabelle.",
+                  correct: false,
+                  feedback: "Dafür verwendest du ALTER TABLE."
+                },
+                {
+                  text: "CREATE TABLE löscht eine Tabelle.",
+                  correct: false,
+                  feedback: "Dafür verwendest du DROP TABLE."
+                }
+              ],
+              explanation: "CREATE TABLE legt eine neue Tabelle mit einer vorher definierten Struktur an."
+            },
+            {
+              type: "task",
+              title: "Eine Tabelle erstellen",
+              level: "Leicht",
+              text: "Erstelle in der SQL IDE (`https://paulmassmann.github.io/sql-playground/`) eine Tabelle mit dem Namen `lehrer`.\n\nSie soll folgende Attribute besitzen:\n\n- `lehrer_id`: INTEGER, Primärschlüssel\n- `vorname`: TEXT, darf nicht NULL sein\n- `nachname`: TEXT, darf nicht NULL sein\n- `email`: TEXT, muss eindeutig sein\n\nVerwende `CREATE TABLE` und die passenden Einschränkungen.",
+              hint: "Beginne mit `CREATE TABLE lehrer (` und definiere anschließend die vier Attribute mit ihren Datentypen und Einschränkungen.",
+              solution: "CREATE TABLE lehrer (\n  lehrer_id INTEGER PRIMARY KEY,\n  vorname TEXT NOT NULL,\n  nachname TEXT NOT NULL,\n  email TEXT UNIQUE\n);",
+              explain: "Mit `CREATE TABLE` wird die Tabelle `lehrer` angelegt. \n\nDie `lehrer_id` identifiziert jeden Datensatz eindeutig. \n\n`NOT NULL` macht Vorname und Nachname zu Pflichtangaben. \n\n`UNIQUE` verhindert doppelte E-Mail-Adressen."
+            },
+            {
+              type: "summary",
+              title: "Überblick: Tabellen verändern",
+              points: [
+                "`ALTER TABLE` verändert die Struktur einer bestehenden Tabelle.",
+                "`ADD COLUMN` fügt eine neue Spalte hinzu.",
+                "`RENAME COLUMN` benennt eine bestehende Spalte um.",
+                "`DROP COLUMN` entfernt eine bestehende Spalte inklusive ihrer Werte.",
+                "Beim Hinzufügen und Umbenennen bleiben die vorhandenen Datensätze grundsätzlich erhalten."
+              ]
+            },
+            {
+              type: "syntax",
+              title: "ALTER TABLE – Die drei wichtigsten Möglichkeiten",
+              text: "Je nachdem, welche Veränderung du durchführen möchtest, verwendest du unterschiedliche Schlüsselwörter:",
+              code: "-- Neue Spalte hinzufügen\nALTER TABLE tabellenname\nADD COLUMN attribut DATENTYP;\n\n-- Spalte umbenennen\nALTER TABLE tabellenname\nRENAME COLUMN alter_name TO neuer_name;\n\n-- Spalte entfernen\nALTER TABLE tabellenname\nDROP COLUMN attribut;",
+              note: "Alle drei Anweisungen verändern die Struktur einer bereits vorhandenen Tabelle. Sie erstellen keine neue Tabelle."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 5",
+              question: "Du möchtest der Tabelle `schueler` eine neue Spalte `klasse` mit dem Datentyp TEXT hinzufügen. Welchen Befehl verwendest du?",
+              options: [
+                {
+                  text: "CREATE TABLE schueler ADD COLUMN klasse TEXT;",
+                  correct: false,
+                  feedback: "CREATE TABLE erstellt eine neue Tabelle und ist hier nicht geeignet."
+                },
+                {
+                  text: "ALTER TABLE schueler ADD COLUMN klasse TEXT;",
+                  correct: true,
+                  feedback: "Richtig! ADD COLUMN ergänzt eine bestehende Tabelle um eine neue Spalte."
+                },
+                {
+                  text: "ALTER TABLE schueler RENAME COLUMN klasse TO TEXT;",
+                  correct: false,
+                  feedback: "RENAME COLUMN benennt eine vorhandene Spalte um."
+                },
+                {
+                  text: "DROP TABLE schueler ADD COLUMN klasse TEXT;",
+                  correct: false,
+                  feedback: "DROP TABLE würde die gesamte Tabelle löschen."
+                }
+              ],
+              explanation: "Mit ALTER TABLE und ADD COLUMN kannst du einer bestehenden Tabelle eine neue Spalte hinzufügen."
+            },
+            {
+              type: "task",
+              title: "Eine Tabelle verändern",
+              level: "Mittel",
+              text: "Passe die bereits erstellte Tabelle `lehrer` an.\n\nFühre folgende Veränderungen durch:\n\n1. Füge eine neue Spalte `telefonnummer` mit dem Datentyp TEXT hinzu.\n2. Benenne die Spalte `email` in `email_adresse` um.\n\nVerwende für jede Veränderung eine eigene SQL-Anweisung.",
+              hint: "Du benötigst einmal ADD COLUMN und einmal RENAME COLUMN.",
+              solution: "ALTER TABLE lehrer\nADD COLUMN telefonnummer TEXT;\n\nALTER TABLE lehrer\nRENAME COLUMN email TO email_adresse;",
+              explain: "Zunächst wird die neue Spalte `telefonnummer` ergänzt. \n\nAnschließend wird die bisherige Spalte `email` umbenannt. \n\nDie vorhandenen Datensätze und ihre übrigen Werte bleiben erhalten."
+            },
+            {
+              type: "summary",
+              title: "Überblick: Tabellen löschen",
+              points: [
+                "`DROP TABLE` löscht eine vollständige Tabelle.",
+                "Dabei werden sowohl die Tabellenstruktur als auch alle gespeicherten Datensätze entfernt.",
+                "`DROP TABLE IF EXISTS` löscht eine Tabelle nur dann, wenn sie tatsächlich existiert.",
+                "`DROP TABLE` darf nicht mit `DELETE FROM` verwechselt werden.",
+                "`DELETE FROM` entfernt Datensätze, während die Tabellenstruktur bestehen bleibt."
+              ]
+            },
+            {
+              type: "syntax",
+              title: "DROP TABLE – Syntax wiederholen",
+              text: "Mit DROP TABLE kannst du eine vollständige Tabelle aus einer Datenbank entfernen.",
+              code: "-- Tabelle löschen\nDROP TABLE tabellenname;\n\n-- Tabelle nur löschen, wenn sie existiert\nDROP TABLE IF EXISTS tabellenname;",
+              note: "**Achtung:** Beim Löschen einer Tabelle gehen alle darin gespeicherten Informationen verloren. \n\nPrüfe deshalb immer, ob du wirklich die richtige Tabelle löschen möchtest."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 6",
+              question: "Was ist der Unterschied zwischen DROP TABLE und DELETE FROM?",
+              options: [
+                {
+                  text: "Beide Befehle löschen eine vollständige Tabelle.",
+                  correct: false,
+                  feedback: "DELETE FROM entfernt nur Datensätze."
+                },
+                {
+                  text: "DROP TABLE entfernt einzelne Spalten, DELETE FROM benennt sie um.",
+                  correct: false,
+                  feedback: "DROP COLUMN entfernt einzelne Spalten und RENAME COLUMN benennt sie um."
+                },
+                {
+                  text: "DELETE FROM erstellt eine neue Tabelle.",
+                  correct: false,
+                  feedback: "Dafür verwendest du CREATE TABLE."
+                },
+                {
+                  text: "DROP TABLE löscht die Tabelle vollständig, DELETE FROM entfernt nur Datensätze.",
+                  correct: true,
+                  feedback: "Richtig! DROP TABLE entfernt auch die Tabellenstruktur. DELETE FROM lässt diese bestehen."
+                }
+              ],
+              explanation: "DROP TABLE entfernt die gesamte Tabelle. DELETE FROM entfernt dagegen Datensätze, ohne die Tabellenstruktur zu löschen."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 7",
+              question: "Du möchtest die Tabelle `lehrer` vollständig löschen, aber nur dann, wenn sie existiert. Welche Anweisung ist richtig?",
+              options: [
+                {
+                  text: "DELETE FROM lehrer;",
+                  correct: false,
+                  feedback: "Damit werden die Datensätze gelöscht, nicht die Tabelle."
+                },
+                {
+                  text: "DROP TABLE lehrer;",
+                  correct: false,
+                  feedback: "Dieser Befehl löscht die Tabelle, kann aber einen Fehler verursachen, wenn sie nicht existiert."
+                },
+                {
+                  text: "DROP TABLE IF EXISTS lehrer;",
+                  correct: true,
+                  feedback: "Richtig! IF EXISTS verhindert einen entsprechenden Fehler, wenn die Tabelle nicht vorhanden ist."
+                },
+                {
+                  text: "ALTER TABLE lehrer DROP;",
+                  correct: false,
+                  feedback: "ALTER TABLE verändert die Struktur einer Tabelle."
+                }
+              ],
+              explanation: "DROP TABLE IF EXISTS löscht die angegebene Tabelle nur dann, wenn sie vorhanden ist."
+            },
+            {
+              type: "task",
+              title: "Abschlussaufgabe: Eine Tabelle verwalten",
+              level: "Schwer",
+              text: "Du sollst eine neue Tabelle für die Wahlfächer deiner Schule erstellen und anschließend ihre Struktur verändern. Nutze für die folgenden Aufgaben die online SQL IDE: \n\n`**https://paulmassmann.github.io/sql-playground/**`\n\n**Aufgabe 1:**\n\nErstelle eine Tabelle `ags` mit folgenden Attributen:\n\n- `ag_id`: INTEGER, Primärschlüssel\n- `name`: TEXT, Pflichtangabe\n- `beschreibung`: TEXT\n\n \n\n**Aufgabe 2:**\n\n- Füge eine Spalte `treffpunkt` mit dem Datentyp TEXT hinzu.\n- Benenne `beschreibung` in `details` um.\n- Entferne die Spalte `treffpunkt` wieder.\n\n \n\n**Aufgabe 3:**\n\n- Lösche die Tabelle `ags` vollständig, jedoch nur, falls diese existiert.\n\n \n\nFormuliere alle benötigten SQL-Anweisungen in der richtigen Reihenfolge.",
+              hint: "Du benötigst insgesamt fünf SQL-Anweisungen:\n\n1. CREATE TABLE\n2. ALTER TABLE mit ADD COLUMN\n3. ALTER TABLE mit RENAME COLUMN\n4. ALTER TABLE mit DROP COLUMN\n5. DROP TABLE IF EXISTS",
+              solution: "CREATE TABLE ags (\n  ag_id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  beschreibung TEXT\n);\n\nALTER TABLE ags\nADD COLUMN treffpunkt TEXT;\n\nALTER TABLE ags\nRENAME COLUMN beschreibung TO details;\n\nALTER TABLE ags\nDROP COLUMN treffpunkt;\n\nDROP TABLE IF EXISTS ags;",
+              explain: "Zunächst wird die Tabelle `ags` mit ihren drei Attributen erstellt. \n\nAnschließend wird sie um die Spalte `treffpunkt` erweitert. \n\nDanach wird `beschreibung` in `details` umbenannt und `treffpunkt` wieder entfernt. \n\nZum Schluss wird die gesamte Tabelle mit DROP TABLE IF EXISTS gelöscht.\n\nDamit hast du alle drei zentralen Bereiche der Tabellenverwaltung angewendet: Erstellen, Verändern und Löschen."
+            },
+            {
+              type: "summary",
+              title: "Alle wichtigen SQL-Befehle im Überblick",
+              points: [
+                "**CREATE TABLE:** Erstellt eine neue Tabelle.",
+                "**ALTER TABLE:** Verändert die Struktur einer bestehenden Tabelle.",
+                "**ADD COLUMN:** Fügt eine neue Spalte hinzu.",
+                "**RENAME COLUMN:** Benennt eine Spalte um.",
+                "**DROP COLUMN:** Entfernt eine Spalte.",
+                "**DROP TABLE:** Löscht eine vollständige Tabelle.",
+                "**DROP TABLE IF EXISTS:** Löscht eine Tabelle nur, wenn sie existiert.",
+                "**DELETE FROM:** Entfernt Datensätze, behält aber die Tabellenstruktur."
+              ]
+            },
+            {
+              type: "note",
+              text: "**Geschafft!**\n\nDu hast jetzt die Grundlagen der Tabellenplanung und Tabellenverwaltung kennengelernt. Du weißt, wie du Tabellen und ihre Attribute planst, passende Datentypen auswählst und Tabellen mit SQL erstellst, veränderst oder löschst.\n\nDamit ist Kapitel 3 abgeschlossen. Im nächsten Kapitel geht es darum, wie du die Tabellen mit Daten füllst und diese anschließend verwaltest."
+            }
+          ]
+
+        }
       ]
     },
     {
