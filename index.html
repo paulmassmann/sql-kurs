@@ -3633,21 +3633,972 @@ const COURSE = {
               text: "**Geschafft!**\n\nDu hast jetzt die Grundlagen der Tabellenplanung und Tabellenverwaltung kennengelernt. Du weißt, wie du Tabellen und ihre Attribute planst, passende Datentypen auswählst und Tabellen mit SQL erstellst, veränderst oder löschst.\n\nDamit ist Kapitel 3 abgeschlossen. Im nächsten Kapitel geht es darum, wie du die Tabellen mit Daten füllst und diese anschließend verwaltest."
             }
           ]
-
         }
       ]
     },
+
     {
       title: "4. Objekte und Datensätze",
       subs: [
-        { id: "k4.1", title: "4.1 Objekte verstehen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k4.2", title: "4.2 Datensätze einfügen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k4.3", title: "4.3 Datensätze verändern", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k4.4", title: "4.4 Datensätze löschen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k4.5", title: "4.5 Datensätze abfragen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k4.6", title: "4.6 Datensätze filtern", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k4.7", title: "4.7 Datensätze sortieren", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k4.8", title: "4.8 Kapitelzusammenfassung", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] }
+        {
+          id: "k4.1",
+          title: "4.1 Objekte verstehen",
+          blocks: [
+            {
+              type: "goal",
+              title: "Von Tabellen zu Datensätzen",
+              text: "In Kapitel 3 hast du gelernt, wie wir Tabellen planen und ihre Struktur mit SQL erstellen. \n\nDoch bisher haben wir uns hauptsächlich mit den Tabellen selbst beschäftigt. Jetzt wollen wir diese mit tatsächlichen Informationen füllen. \n\nIn diesem Unterkapitel lernst du, was Objekte und Datensätze sind und wie sie mit den Tabellen zusammenhängen."
+            },
+            {
+              type: "theory",
+              title: "Was ist ein Objekt?",
+              text: "Ein **Objekt** beschreibt einen konkreten Gegenstand oder eine konkrete Person mit bestimmten Eigenschaften.\n\nIn unserem Schul-Szenario könnte beispielsweise ein bestimmter Schüler ein Objekt sein.\n\nDieser Schüler besitzt verschiedene Eigenschaften:\n\n- Vorname: Max\n- Nachname: Mustermann\n- Geburtsdatum: 16.11.2010\n- Wohnort: München\n\nAlle diese Informationen beschreiben gemeinsam ein konkretes Objekt."
+            },
+            {
+              type: "quiz",
+              title: "Objekte erkennen",
+              question: "Welches der folgenden Beispiele beschreibt ein konkretes Objekt?",
+              options: [
+                {
+                  text: "Die allgemeine Beschreibung aller Schüler.",
+                  correct: false,
+                  feedback: "Das beschreibt eher eine Klasse bzw. eine allgemeine Struktur."
+                },
+                {
+                  text: "Der konkrete Schüler Max Mustermann mit seinen persönlichen Eigenschaften.",
+                  correct: true,
+                  feedback: "Richtig! Max Mustermann ist ein konkretes Objekt mit individuellen Eigenschaftswerten."
+                },
+                {
+                  text: "Die Spalte geburtsdatum.",
+                  correct: false,
+                  feedback: "Das ist lediglich ein Attribut, das eine Eigenschaft beschreibt."
+                }
+              ],
+              explanation: "Ein Objekt ist eine konkrete Ausprägung einer allgemeinen Beschreibung und besitzt individuelle Werte."
+            },
+            {
+              type: "theory",
+              title: "Wie speichern wir Objekte?",
+              text: "In einer relationalen Datenbank speichern wir konkrete Objekte als **Datensätze** innerhalb einer Tabelle.\n\nEin Datensatz enthält alle Attributwerte, die zu einem bestimmten Objekt gehören.\n\nBeispielsweise wird ein Schüler als eine Zeile in der Tabelle `schueler` gespeichert."
+            },
+            {
+              type: "text",
+              text: "**Beispiel:** \n\nTabelle `schueler`\n\n**| id | vorname | nachname | wohnort |**\n\n| 1 | Max | Mustermann | München |\n\n| 2 | Lisa | Müller | Augsburg |\n\n| 3 | Tim | Schneider | Freising |\n\nJede Zeile beschreibt einen eigenen Schüler und stellt damit einen Datensatz dar.\n\nDie einzelnen Spalten enthalten die jeweiligen Eigenschaften dieser Objekte."
+            },
+            {
+              type: "theory",
+              title: "Klasse und Objekt",
+              text: "Hier gibt es eine wichtige Verbindung zwischen der objektorientierten Programmierung und relationalen Datenbanken:\n\n- **Klasse:** Beschreibt allgemein, welche Eigenschaften ein Objekt besitzt.\n- **Objekt:** Ist ein konkretes Exemplar dieser Klasse mit individuellen Werten.\n\nIn unserer Datenbank finden wir ein ähnliches Prinzip:\n\n- **Tabellenstruktur:** Legt fest, welche Attribute und Datentypen eine Tabelle besitzt.\n- **Datensatz:** Enthält konkrete Werte für diese Attribute.\n\nDie Tabellenstruktur beschreibt also, wie Daten gespeichert werden. Die Datensätze enthalten die eigentlichen Informationen."
+            },
+            {
+              type: "quiz",
+              title: "Klasse oder Objekt?",
+              question: "Die Tabelle `schueler` besitzt die Attribute vorname, nachname und geburtsdatum. Max Mustermann ist ein darin gespeicherter Schüler. Welche Zuordnung ist richtig?",
+              options: [
+                {
+                  text: "Die Tabellenstruktur entspricht der Klasse, Max Mustermann entspricht einem Objekt.",
+                  correct: true,
+                  feedback: "Richtig! Die Struktur gibt die Eigenschaften vor. Max Mustermann besitzt konkrete Werte für diese Eigenschaften."
+                },
+                {
+                  text: "Max Mustermann ist die Tabellenstruktur und die Attribute sind Objekte.",
+                  correct: false,
+                  feedback: "Hier sind die Begriffe vertauscht."
+                },
+                {
+                  text: "Die Tabelle und Max Mustermann sind beide Objekte.",
+                  correct: false,
+                  feedback: "Die Tabelle definiert die Struktur, während Max Mustermann einen konkreten Datensatz darstellt."
+                }
+              ],
+              explanation: "Eine Tabellenstruktur gibt vor, welche Informationen gespeichert werden können. Ein Datensatz enthält die konkreten Werte."
+            },
+            {
+              type: "task",
+              title: "Tabellenstruktur und Datensätze unterscheiden",
+              level: "Einfach",
+              text: "Betrachte die folgende Tabelle:\n\n**| id | name | kuerzel |**\n\n| 1 | Mathematik | MA |\n\n| 2 | Englisch | EN |\n\n| 3 | Biologie | BIO |\n\nBeantworte folgende Fragen:\n\n1. Wie viele Datensätze enthält die Tabelle?\n2. Welche Attribute besitzt die Tabelle?\n3. Welcher Datensatz beschreibt das Fach Englisch?\n4. Was würde passieren, wenn wir einen weiteren Datensatz für Physik hinzufügen?",
+              hint: "Denke daran: Spalten beschreiben Attribute, Zeilen enthalten Datensätze.",
+              solution: "1. Drei Datensätze.\n2. id, name und kuerzel.\n3. Der zweite Datensatz.\n4. Die Tabelle würde eine weitere Zeile mit den Informationen über Physik erhalten.",
+              explain: "Jeder Datensatz beschreibt ein konkretes Fach. Die Tabellenstruktur bleibt dabei unverändert. Es kommen lediglich neue Inhalte hinzu."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "Ein **Objekt** beschreibt einen konkreten Gegenstand oder eine konkrete Person mit bestimmten Eigenschaften.",
+                "Ein **Datensatz** ist die Darstellung eines solchen Objekts innerhalb einer relationalen Datenbank.",
+                "Ein Datensatz entspricht einer Zeile innerhalb einer Tabelle.",
+                "Die **Tabellenstruktur** legt fest, welche Attribute und Datentypen vorhanden sind.",
+                "**Klasse vs. Objekt:** Eine Klasse beschreibt eine allgemeine Struktur, ein Objekt besitzt konkrete Werte.",
+                "**Tabellenstruktur vs. Datensatz:** Die Struktur definiert die möglichen Informationen, der Datensatz enthält die tatsächlichen Werte."
+              ]
+            }
+          ]
+        },
+
+        {
+          id: "k4.2",
+          title: "4.2 Datensätze einfügen",
+          blocks: [
+            {
+              type: "goal",
+              title: "Unsere Tabellen mit Daten füllen",
+              text: "Du weißt jetzt, was Datensätze sind und wie sie in Tabellen gespeichert werden. \n\nIn diesem Unterkapitel lernst du, wie du neue Datensätze mit `INSERT INTO` in eine bestehende Tabelle einfügst."
+            },
+            {
+              type: "theory",
+              title: "Wie fügen wir neue Datensätze ein?",
+              text: "Eine Tabelle kann zunächst vollständig leer sein. Damit wir später mit den gespeicherten Informationen arbeiten können, müssen wir neue Datensätze hinzufügen.\n\nDafür verwenden wir den SQL-Befehl `INSERT INTO`.\n\nMit ihm können wir einen neuen Datensatz in eine bestehende Tabelle einfügen."
+            },
+            {
+              type: "syntax",
+              title: "INSERT INTO – Syntax wiederholen",
+              text: "Mit dieser Anweisung kannst du einen neuen Datensatz einfügen.",
+              code: "INSERT INTO tabellenname (attribut1, attribut2)\nVALUES ('wert1', 'wert2');",
+              note: "**Aufbau:**\n\n- `INSERT INTO`: Fügt einen neuen Datensatz ein.\n- `tabellenname`: Name der Tabelle.\n- `(attribut1, attribut2)`: Attribute, für die Werte eingetragen werden.\n- `VALUES`: Leitet die konkreten Werte ein.\n\nDie Reihenfolge der Werte muss zur Reihenfolge der angegebenen Attribute passen."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Ein neues Fach hinzufügen",
+              text: "Unsere Schule bietet ein neues Unterrichtsfach an. Wir möchten es in der Tabelle `faecher` speichern.\n\nDas Fach heißt Informatik und besitzt das Kürzel INF.",
+              code: "INSERT INTO faecher (name, kuerzel)\nVALUES ('Informatik', 'INF');",
+              note: "Nach erfolgreicher Ausführung enthält die Tabelle einen zusätzlichen Datensatz.\n\nDie ID wird von der Datenbank entsprechend der Tabellenstruktur verwaltet. Deshalb geben wir sie hier nicht an."
+            },
+            {
+              type: "quiz",
+              title: "INSERT INTO verstehen",
+              question: "Welche Aufgabe übernimmt das Schlüsselwort VALUES?",
+              options: [
+                {
+                  text: "Es bestimmt, welche Tabelle gelöscht wird.",
+                  correct: false,
+                  feedback: "Dafür gibt es DELETE FROM bzw. DROP TABLE."
+                },
+                {
+                  text: "Es leitet die konkreten Werte des neuen Datensatzes ein.",
+                  correct: true,
+                  feedback: "Richtig! VALUES enthält die Werte, die in die angegebenen Attribute eingetragen werden."
+                },
+                {
+                  text: "Es sortiert die Datensätze nach ihren Attributen.",
+                  correct: false,
+                  feedback: "Dafür verwendest du ORDER BY."
+                }
+              ],
+              explanation: "INSERT INTO bestimmt, wo ein Datensatz eingefügt wird. VALUES enthält die einzutragenden Werte."
+            },
+            {
+              type: "theory",
+              title: "Mehrere Datensätze gleichzeitig einfügen",
+              text: "Du kannst mit einer einzigen INSERT-INTO-Anweisung auch mehrere Datensätze gleichzeitig hinzufügen.\n\nDafür werden mehrere Wertgruppen durch Kommas voneinander getrennt."
+            },
+            {
+              type: "syntax",
+              title: "Mehrere Datensätze einfügen",
+              code: "INSERT INTO tabellenname (attribut1, attribut2)\nVALUES\n  ('wert1', 'wert2'),\n  ('wert3', 'wert4'),\n  ('wert5', 'wert6');",
+              note: "Jede Klammer enthält die Werte eines eigenen Datensatzes. Alle Datensätze müssen dieselbe Anzahl und Reihenfolge an Werten besitzen."
+            },
+            {
+              type: "task",
+              title: "Ein neues Fach einfügen",
+              level: "Leicht",
+              text: "Öffne die bereitgestellte Datenbank `schule.sqlite` aus dem Ordner `**datenbanken**` in der online SQL IDE: `**https://paulmassmann.github.io/sql-playground/**`.\n\nFüge der Tabelle `faecher` einen neuen Datensatz hinzu:\n\n- name: Französisch\n- kuerzel: FR\n\nVerwende den gelernten Befehl.",
+              hint: "Nutze die Struktur `INSERT INTO` mit den beiden Attributen name und kuerzel.",
+              solution: "INSERT INTO faecher (name, kuerzel)\nVALUES ('Französisch', 'FR');",
+              explain: "Die Anweisung fügt einen neuen Datensatz in die Tabelle `faecher` ein. Die beiden Werte werden den entsprechenden Attributen zugeordnet."
+            },
+            {
+              type: "task",
+              title: "Mehrere Fächer einfügen",
+              level: "Mittel",
+              text: "Füge mit einer einzigen SQL-Anweisung folgende drei Fächer in die Tabelle `faecher` ein:\n\n1. Wirtschaft und Recht, WR\n2. Politik und Gesellschaft, PuG\n3. Latein, LAT\n\nVerwende dafür den gelernten Befehl.",
+              hint: "Du benötigst nur ein INSERT INTO und mehrere durch Kommas getrennte Wertgruppen.",
+              solution: "INSERT INTO faecher (name, kuerzel)\nVALUES\n  ('Wirschaft und Recht', 'WR'),\n  ('Politik und Gesellschaft', 'PuG'),\n  ('Latein', 'LAT');",
+              explain: "Alle drei Datensätze werden mit einer einzigen Anweisung eingefügt. Jede Wertgruppe entspricht einer neuen Tabellenzeile."
+            },
+            {
+              type: "task",
+              title: "Eigene Datensätze erstellen",
+              level: "Transfer",
+              text: "Die Schule möchte ein neues Wahlfach anbieten.\n\nFüge der Tabelle `ags` einen neuen Datensatz mit folgenden Informationen hinzu:\n\n- name: AG Nachhaltigkeit\n- wochentag: Mittwoch\n- uhrzeit: 15:00\n- raum_id: 1\n- leiter_id: 1\n\nÜberlege selbstständig, welche Attribute du in deiner INSERT-INTO-Anweisung angeben musst.",
+              hint: "Die Tabelle `ags` besitzt die Attribute id, name, wochentag, uhrzeit, raum_id und leiter_id. Die ID wird hier nicht manuell angegeben.",
+              solution: "INSERT INTO ags (name, wochentag, uhrzeit, raum_id, leiter_id)\nVALUES ('AG Nachhaltigkeit', 'Mittwoch', '15:00', 1, 1);",
+              explain: "Wir geben alle benötigten Attribute außer der automatisch verwalteten ID an. Die Werte werden anschließend in einem neuen Datensatz gespeichert."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "`INSERT INTO` fügt neue Datensätze in eine bestehende Tabelle ein.",
+                "Mit der Attributliste bestimmen wir, welche Spalten Werte erhalten.",
+                "`VALUES` enthält die konkreten Werte des neuen Datensatzes.",
+                "Die Reihenfolge der Werte muss mit der Attributliste übereinstimmen.",
+                "Mehrere Datensätze können mit einer einzigen Anweisung eingefügt werden."
+              ]
+            }
+          ]
+        },
+
+        {
+          id: "k4.3",
+          title: "4.3 Datensätze verändern",
+          blocks: [
+            {
+              type: "goal",
+              title: "Vorhandene Informationen aktualisieren",
+              text: "Nicht alle Informationen bleiben dauerhaft gleich. \n\nEin Schüler zieht beispielsweise um oder eine Lehrkraft erhält eine neue E-Mail-Adresse. \n\nIn diesem Unterkapitel lernst du, wie du bestehende Datensätze mit `UPDATE` verändern kannst."
+            },
+            {
+              type: "theory",
+              title: "Wann verändern wir Datensätze?",
+              text: "Wenn sich gespeicherte Informationen ändern, müssen wir auch die entsprechenden Werte in unserer Datenbank aktualisieren.\n\nDafür verwenden wir `UPDATE`.\n\nIm Gegensatz zu INSERT INTO wird dabei kein neuer Datensatz erstellt. Stattdessen werden bereits vorhandene Werte verändert."
+            },
+            {
+              type: "syntax",
+              title: "UPDATE – Syntax",
+              text: "Mit UPDATE kannst du bestimmte Attribute eines vorhandenen Datensatzes verändern.",
+              code: "UPDATE tabellenname\nSET attribut = neuer_wert\nWHERE bedingung;",
+              note: "**Aufbau:**\n\n- `UPDATE`: Gibt an, welche Tabelle verändert wird.\n- `SET`: Legt fest, welches Attribut verändert wird.\n- `attribut = neuer_wert`: Bestimmt den neuen Wert.\n- `WHERE`: Bestimmt, welche Datensätze verändert werden."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Ein Fach umbenennen",
+              text: "Wir möchten das Fach Informatik in der Tabelle `faecher` umbenennen.\n\nDazu ändern wir den Wert des Attributs `name`.",
+              code: "UPDATE faecher\nSET name = 'Digitale Welt'\nWHERE kuerzel = 'IF';",
+              note: "Die Bedingung `WHERE kuerzel = 'IF'` sorgt dafür, dass nur der Datensatz mit diesem Kürzel verändert wird."
+            },
+            {
+              type: "quiz",
+              title: "Warum benötigen wir WHERE?",
+              question: "Was passiert, wenn du UPDATE ohne WHERE verwendest?",
+              options: [
+                {
+                  text: "Es wird automatisch nur der erste Datensatz verändert.",
+                  correct: false,
+                  feedback: "Ohne WHERE gibt es keine Einschränkung auf einen bestimmten Datensatz."
+                },
+                {
+                  text: "Alle Datensätze der angegebenen Tabelle werden verändert.",
+                  correct: true,
+                  feedback: "Richtig! Ohne WHERE wird die Änderung auf sämtliche Datensätze angewendet."
+                },
+                {
+                  text: "Die Tabelle wird vollständig gelöscht.",
+                  correct: false,
+                  feedback: "UPDATE verändert Werte. Es löscht nicht die Tabellenstruktur."
+                }
+              ],
+              explanation: "WHERE ist entscheidend, um festzulegen, welche Datensätze verändert werden sollen."
+            },
+            {
+              type: "theory",
+              title: "Mehrere Attribute gleichzeitig verändern",
+              text: "Mit UPDATE kannst du auch mehrere Attribute eines Datensatzes gleichzeitig verändern.\n\nDafür trennst du die einzelnen Zuweisungen innerhalb von SET mit Kommas."
+            },
+            {
+              type: "syntax",
+              title: "Mehrere Attribute aktualisieren",
+              code: "UPDATE tabellenname\nSET attribut1 = wert1,\n    attribut2 = wert2\nWHERE bedingung;",
+              note: "Alle angegebenen Änderungen werden auf die Datensätze angewendet, welche die WHERE-Bedingung erfüllen."
+            },
+            {
+              type: "task",
+              title: "Ein Fach aktualisieren",
+              level: "Leicht",
+              text: "Wir möchten das Fach Informatik in der Tabelle `faecher` umbenennen.\n\nÄndere den Namen des Fachs mit dem Kürzel `INF` zu `Informatik und Technik`.",
+              hint: "Verwende UPDATE, SET und eine WHERE-Bedingung mit dem Kürzel.",
+              solution: "UPDATE faecher\nSET name = 'Informatik und Technik'\nWHERE kuerzel = 'IF';",
+              explain: "Durch die Bedingung wird gezielt das Fach mit dem Kürzel IF ausgewählt. Nur dessen Name wird verändert."
+            },
+            {
+              type: "task",
+              title: "Mehrere Attribute verändern",
+              level: "Mittel",
+              text: "Das Wahlfach Schach soll künftig am Donnerstag um 16:00 Uhr stattfinden.\n\nAktualisiere in der Tabelle `ags` die beiden Attribute:\n\n- wochentag: Donnerstag\n- uhrzeit: 16:00\n\nWähle die AG über ihren Namen aus.",
+              hint: "Verwende zwei Zuweisungen innerhalb von SET und eine WHERE-Bedingung.",
+              solution: "UPDATE ags\nSET wochentag = 'Donnerstag',\n    uhrzeit = '16:00'\nWHERE name = 'Schach-AG';",
+              explain: "Mit SET werden beide Attribute verändert. WHERE stellt sicher, dass nur das Wahfach Schach betroffen ist."
+            },
+            {
+              type: "note",
+              text: "**Achtung:** \n\nVerwende UPDATE **niemals unüberlegt ohne `WHERE`**. \n\nAndernfalls werden alle Datensätze der Tabelle verändert. \n\nKontrolliere deine Bedingung deshalb immer vor dem Ausführen."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "`UPDATE` verändert vorhandene Datensätze.",
+                "`SET` legt fest, welche Attribute neue Werte erhalten.",
+                "`WHERE` bestimmt, welche Datensätze verändert werden.",
+                "Mehrere Attribute können innerhalb von SET durch Kommas getrennt werden.",
+                "Ohne WHERE werden alle Datensätze der Tabelle verändert."
+              ]
+            }
+          ]
+        },
+
+        {
+          id: "k4.4",
+          title: "4.4 Datensätze löschen",
+          blocks: [
+            {
+              type: "goal",
+              title: "Nicht mehr benötigte Datensätze entfernen",
+              text: "Manchmal müssen gespeicherte Informationen vollständig entfernt werden. \n\nBeispielsweise soll eine nicht mehr angebotene AG aus unserer Datenbank gelöscht werden. \n\nDu lernst, wie du dafür `DELETE FROM` verwendest."
+            },
+            {
+              type: "theory",
+              title: "DELETE FROM: Was wird gelöscht?",
+              text: "Mit `DELETE FROM` können wir einzelne oder mehrere **Datensätze** aus einer Tabelle entfernen.\n\nDabei bleibt die **Tabellenstruktur vollständig erhalten**.\n\nDas unterscheidet `DELETE FROM` von `DROP TABLE`, womit eine komplette Tabelle einschließlich ihrer Struktur gelöscht wird."
+            },
+            {
+              type: "syntax",
+              title: "DELETE FROM: Syntax",
+              code: "DELETE FROM tabellenname\nWHERE bedingung;",
+              note: "**Aufbau:**\n\n- `DELETE FROM`: Leitet das Löschen von Datensätzen ein.\n- `tabellenname`: Gibt die betroffene Tabelle an.\n- `WHERE`: Bestimmt, welche Datensätze gelöscht werden."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Ein Fach löschen",
+              text: "Das Fach Informatik mit dem Kürzel IF soll nicht mehr angeboten werden.\n\nWir möchten deshalb den **entsprechenden Datensatz** aus der Tabelle `faecher` entfernen.",
+              code: "DELETE FROM faecher\nWHERE kuerzel = 'IF';",
+              note: "Nur der Datensatz mit dem Kürzel IF wird gelöscht. Alle anderen Fächer und die Tabellenstruktur bleiben bestehen."
+            },
+            {
+              type: "quiz",
+              title: "DELETE FROM oder DROP TABLE?",
+              question: "Du möchtest alle Datensätze aus der Tabelle `faecher` entfernen, die Tabelle selbst aber behalten. Welchen Befehl benötigst du?",
+              options: [
+                {
+                  text: "DROP TABLE faecher;",
+                  correct: false,
+                  feedback: "Damit würdest du die gesamte Tabelle inklusive ihrer Struktur löschen."
+                },
+                {
+                  text: "DELETE FROM faecher;",
+                  correct: true,
+                  feedback: "Richtig! DELETE FROM entfernt die Datensätze, behält aber die Tabelle."
+                },
+                {
+                  text: "ALTER TABLE faecher;",
+                  correct: false,
+                  feedback: "ALTER TABLE verändert die Struktur einer Tabelle."
+                }
+              ],
+              explanation: "DELETE FROM entfernt Tabelleninhalte. DROP TABLE entfernt dagegen die vollständige Tabelle."
+            },
+            {
+              type: "note",
+              text: "**Achtung:** \n\nAuch `DELETE FROM` kann **ohne** `WHERE` verwendet werden. \n\nIn diesem Fall werden **sämtliche Datensätze der Tabelle gelöscht**. \n\nDie Tabelle selbst **bleibt bestehen**."
+            },
+            {
+              type: "task",
+              title: "Einen Datensatz löschen",
+              level: "Leicht",
+              text: "Das Wahlfach Schach wird nicht mehr angeboten.\n\nLösche den entsprechenden Datensatz aus der Tabelle `ags`.\n\nWähle den Datensatz anhand seines Namens aus.",
+              hint: "Verwende `DELETE FROM` und `WHERE` mit dem Attribut name.",
+              solution: "DELETE FROM ags\nWHERE name = 'Schach-AG';",
+              explain: "Die Bedingung wählt den Datensatz der AG Schach aus. Dieser wird anschließend entfernt."
+            },
+            {
+              type: "task",
+              title: "DELETE FROM richtig einsetzen",
+              level: "Mittel",
+              text: "Entscheide, welche SQL-Anweisung jeweils benötigt wird:\n\n1. Das Fach mit dem Kürzel `IF` soll gelöscht werden.\n2. Alle Datensätze der Tabelle `ags` sollen entfernt werden, die Tabelle soll bestehen bleiben.\n3. Die gesamte Tabelle `faecher` soll gelöscht werden.\n\nFormuliere die drei SQL-Anweisungen.",
+              hint: "Unterscheide zwischen `DELETE FROM` mit und ohne `WHERE` sowie `DROP TABLE`",
+              solution: "1. DELETE FROM faecher WHERE kuerzel = 'IF';\n\n2. DELETE FROM ags;\n\n3. DROP TABLE faecher;",
+              explain: "`DELETE FROM` mit `WHERE` entfernt gezielt Datensätze. Ohne `WHERE` werden alle Datensätze entfernt. `DROP TABLE` löscht die gesamte Tabelle."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "`DELETE FROM` entfernt Datensätze aus einer Tabelle.",
+                "`WHERE` bestimmt, welche Datensätze gelöscht werden.",
+                "Ohne WHERE werden alle Datensätze der Tabelle entfernt.",
+                "Die Tabellenstruktur bleibt bei DELETE FROM bestehen.",
+                "**DELETE FROM:** Löscht Datensätze.",
+                "**DROP TABLE:** Löscht die gesamte Tabelle inklusive ihrer Struktur."
+              ]
+            }
+          ]
+        },
+
+        {
+          id: "k4.5",
+          title: "4.5 Datensätze abfragen",
+          blocks: [
+            {
+              type: "goal",
+              title: "Informationen aus der Datenbank abrufen",
+              text: "Unsere Datenbank enthält mittlerweile zahlreiche Informationen über Schüler, Lehrer, Fächer und vieles mehr. \n\nIn diesem Unterkapitel wiederholst du, wie du mit `SELECT` Datensätze abfragen kannst. \n\nZusätzlich lernst du `DISTINCT` kennen, um doppelte Ergebnisse zu vermeiden."
+            },
+            {
+              type: "theory",
+              title: "SELECT und FROM wiederholen",
+              text: "Mit `SELECT` kannst du Informationen aus einer Datenbank abrufen.\n\n`FROM` gibt an, aus welcher Tabelle die Daten stammen.\n\nDu kannst entweder alle Attribute einer Tabelle oder nur bestimmte Spalten abfragen."
+            },
+            {
+              type: "syntax",
+              title: "SELECT: Syntax wiederholen",
+              code: "-- Alle Attribute abfragen\nSELECT *\nFROM tabellenname;\n\n-- Bestimmte Attribute abfragen\nSELECT attribut1, attribut2\nFROM tabellenname;",
+              note: "`*` steht für alle Attribute einer Tabelle."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Alle Schüler anzeigen",
+              text: "Wir möchten uns alle Informationen über die Schüler unserer Schule anzeigen lassen.",
+              code: "SELECT *\nFROM schueler;",
+              note: "Die Abfrage gibt sämtliche Datensätze und Attribute der Tabelle `schueler` zurück."
+            },
+            {
+              type: "task",
+              title: "Schülerinformationen abrufen",
+              level: "Leicht",
+              text: "Öffne die Datenbank `schule.sqlite` aus dem Ordner `**datenbanken**` in der online SQL IDE: `https://paulmassmann.github.io/sql-playground/`\n\nFormuliere eine SQL-Abfrage, die alle Datensätze der Tabelle `schueler` anzeigt.",
+              hint: "Verwende `SELECT` mit `*` und `FROM`",
+              solution: "SELECT *\nFROM schueler;",
+              explain: "Mit `SELECT *` werden alle Attribute ausgewählt. \n\n`FROM schueler` bestimmt die Tabelle."
+            },
+            {
+              type: "task",
+              title: "Bestimmte Attribute abfragen",
+              level: "Leicht",
+              text: "Die Schule benötigt eine Übersicht aller Schüler mit ihrem Vor- und Nachnamen sowie ihrem Wohnort.\n\nGib ausschließlich diese drei Attribute aus der Tabelle `schueler` aus.",
+              hint: "Du kannst hinter `SELECT` mehrere Attribute durch Kommas getrennt angeben.",
+              solution: "SELECT vorname, nachname, wohnort\nFROM schueler;",
+              explain: "Die Abfrage gibt nur die drei gewünschten Attribute aus. Alle übrigen Spalten werden nicht angezeigt."
+            },
+            {
+              type: "theory",
+              title: "DISTINCT: Doppelte Ergebnisse vermeiden",
+              text: "Manchmal enthält eine Tabelle dieselben Werte mehrfach.\n\nBeispielsweise können mehrere Schüler in derselben Stadt wohnen. Wenn wir alle Wohnorte abfragen, erscheint eine Stadt deshalb möglicherweise mehrfach.\n\nMit `DISTINCT` können wir dafür sorgen, dass jeder unterschiedliche Wert nur einmal im Abfrageergebnis erscheint."
+            },
+            {
+              type: "syntax",
+              title: "SELECT DISTINCT",
+              code: "SELECT DISTINCT attribut\nFROM tabellenname;",
+              note: "`DISTINCT` wird direkt hinter `SELECT geschrieben und entfernt doppelte Ergebniswerte."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Alle Wohnorte anzeigen",
+              text: "Wir möchten herausfinden, in welchen verschiedenen Städten unsere Schüler wohnen.\n\nDabei soll jede Stadt nur einmal angezeigt werden.",
+              code: "SELECT DISTINCT wohnort\nFROM schueler;",
+              note: "Wenn mehrere Schüler beispielsweise in München wohnen, erscheint München im Ergebnis trotzdem nur einmal."
+            },
+            {
+              type: "quiz",
+              title: "DISTINCT verstehen",
+              question: "Was bewirkt DISTINCT in einer SELECT-Abfrage?",
+              options: [
+                {
+                  text: "Es sortiert die Ergebnisse alphabetisch.",
+                  correct: false,
+                  feedback: "Dafür verwendest du ORDER BY."
+                },
+                {
+                  text: "Es verhindert doppelte Werte im Abfrageergebnis.",
+                  correct: true,
+                  feedback: "Richtig! Jeder unterschiedliche Ergebniswert wird nur einmal ausgegeben."
+                },
+                {
+                  text: "Es löscht doppelte Datensätze dauerhaft aus der Tabelle.",
+                  correct: false,
+                  feedback: "DISTINCT verändert die Datenbank nicht. Es beeinflusst nur das Abfrageergebnis."
+                }
+              ],
+              explanation: "DISTINCT filtert doppelte Ergebniswerte heraus, ohne die gespeicherten Datensätze zu verändern."
+            },
+            {
+              type: "task",
+              title: "Unterschiedliche Jahrgangsstufen",
+              level: "Mittel",
+              text: "Die Schulleitung möchte wissen, welche unterschiedlichen Jahrgangsstufen in der Datenbank gespeichert sind.\n\nGib alle verschiedenen Werte des Attributs `jahrgangsstufe` aus der Tabelle `klassen` aus. \n\nArbeite mit der online **SQL IDE** und der Datenbank `schule.sqlite`",
+              hint: "Verwende `DISTINCT` direkt hinter `SELECT`.",
+              solution: "SELECT DISTINCT jahrgangsstufe\nFROM klassen;",
+              explain: "DISTINCT sorgt dafür, dass jede vorhandene Jahrgangsstufe nur einmal im Ergebnis erscheint."
+            },
+            {
+              type: "quiz",
+              title: "Ergebnistabelle überprüfen",
+              question: "Wie viele Datensätze hat die Ergebnistabelle?",
+              placeholder: "Deine Antwort ...",
+              accept: [
+                "6",
+                "sechs",
+                "Sechs",
+                "SECHS"
+              ],
+              explanation: "Die Ergebnistabelle zeigt alle Jahrgangsstufen nur einmal an. \n\nDoppelt vorkommende Werte werden zusammengefasst."
+            },
+            {
+              type: "task",
+              title: "Abfragen kombinieren",
+              level: "Mittel",
+              text: "Formuliere folgende drei Abfragen:\n\n1. Alle Namen und Kürzel der Unterrichtsfächer.\n2. Alle **unterschiedlichen** Wohnorte der Schüler.\n3. Alle Nachnamen und E-Mail-Adressen der Lehrkräfte.",
+              hint: "Verwende `SELECT` und `FROM`. \n\nBei Aufgabe 2 benötigst du zusätzlich `DISTINCT`.",
+              solution: "SELECT name, kuerzel\nFROM faecher;\n\nSELECT DISTINCT wohnort\nFROM schueler;\n\nSELECT nachname, email\nFROM lehrer;",
+              explain: "Die Aufgaben wiederholen die Auswahl aller oder bestimmter Attribute sowie die Verwendung von `DISTINCT`."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "`SELECT` wählt die gewünschten Attribute aus.",
+                "`FROM` bestimmt die Tabelle, aus der Daten abgefragt werden.",
+                "`SELECT *` gibt alle Attribute einer Tabelle aus.",
+                "Mit einer Attributliste können bestimmte Spalten ausgewählt werden.",
+                "`DISTINCT` verhindert doppelte Werte im Abfrageergebnis.",
+                "SELECT-Abfragen verändern die gespeicherten Datensätze nicht."
+              ]
+            }
+          ]
+        },
+
+        {
+          id: "k4.6",
+          title: "4.6 Datensätze filtern",
+          blocks: [
+            {
+              type: "goal",
+              title: "Nur bestimmte Informationen anzeigen",
+              text: "Häufig möchten wir nicht alle Datensätze einer Tabelle anzeigen. Stattdessen interessieren uns nur bestimmte Schüler, Lehrer oder Fächer. \n\nIn diesem Unterkapitel wiederholst du `WHERE` und wie du mehrere Bedingungen mit `AND`, `OR` und `NOT` kombinierst."
+            },
+            {
+              type: "theory",
+              title: "WHERE: Datensätze gezielt auswählen",
+              text: "Mit `WHERE` kannst du festlegen, welche Datensätze in einer Abfrage angezeigt werden sollen.\n\nDazu formulierst du eine Bedingung. Nur Datensätze, die diese Bedingung erfüllen, erscheinen im Ergebnis."
+            },
+            {
+              type: "syntax",
+              title: "WHERE: Syntax wiederholen",
+              code: "SELECT attribut\nFROM tabellenname\nWHERE bedingung;",
+              note: "Beispielsweise kannst du nach einem bestimmten Namen, einem Wohnort oder einer Jahrgangsstufe suchen."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Schüler aus München",
+              text: "Wir möchten alle Schüler anzeigen, die in München wohnen.",
+              code: "SELECT *\nFROM schueler\nWHERE wohnort = 'München';",
+              note: "Nur Datensätze, bei denen das Attribut wohnort den Wert München besitzt, werden ausgegeben."
+            },
+            {
+              type: "theory",
+              title: "AND: Mehrere Bedingungen müssen zutreffen",
+              text: "Mit `AND` kannst du mehrere Bedingungen miteinander verbinden.\n\nEin Datensatz wird nur dann angezeigt, wenn **alle** Bedingungen erfüllt sind.\n\nBeispielsweise möchten wir Schüler finden, die sowohl in München wohnen als auch in einer bestimmten Klasse sind."
+            },
+            {
+              type: "syntax",
+              title: "AND: Syntax",
+              code: "SELECT *\nFROM tabellenname\nWHERE bedingung1 AND bedingung2;",
+              note: "Beide Bedingungen müssen erfüllt sein, damit ein Datensatz im Ergebnis erscheint."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Schüler gezielt finden",
+              text: "Wir möchten alle Schüler aus München anzeigen, die zur Klasse mit der ID 1 gehören.",
+              code: "SELECT *\nFROM schueler\nWHERE wohnort = 'München'\nAND klasse_id = 1;",
+              note: "Ein Schüler erscheint nur dann im Ergebnis, wenn sowohl sein Wohnort als auch seine Klassen-ID passen."
+            },
+            {
+              type: "theory",
+              title: "OR: Mindestens eine Bedingung muss zutreffen",
+              text: "Mit `OR` kannst du mehrere alternative Bedingungen miteinander verbinden.\n\nEin Datensatz wird bereits dann angezeigt, wenn **mindestens eine** der Bedingungen erfüllt ist."
+            },
+            {
+              type: "syntax",
+              title: "OR: Syntax",
+              code: "SELECT *\nFROM tabellenname\nWHERE bedingung1 OR bedingung2;",
+              note: "Es reicht aus, wenn eine der Bedingungen erfüllt ist. \n\nAuch wenn beide zutreffen, wird der Datensatz nur einmal ausgegeben."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Zwei Wohnorte abfragen",
+              text: "Wir möchten alle Schüler anzeigen, die entweder in München oder in Garching wohnen.",
+              code: "SELECT *\nFROM schueler\nWHERE wohnort = 'München'\nOR wohnort = 'Garching';",
+              note: "Schüler aus München und Garching werden angezeigt."
+            },
+            {
+              type: "theory",
+              title: "NOT: Bedingungen umkehren",
+              text: "Mit `NOT` kannst du eine Bedingung umkehren.\n\nDadurch werden alle Datensätze angezeigt, bei denen ein bestimmter Wert **nicht** zutrifft."
+            },
+            {
+              type: "syntax",
+              title: "NOT: Syntax",
+              code: "SELECT *\nFROM tabellenname\nWHERE NOT bedingung;",
+              note: "`NOT` kehrt die Bedingung um."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Andere Wohnorte finden",
+              text: "Wir wollen alle Schüler ausgeben, die **nicht** in München wohnen:",
+              code: "SELECT *\nFROM schueler\nWHERE NOT wohnort = 'München';",
+              note: "Im Ergebnis erscheinen alle Schüler, deren Wohnort nicht München ist."
+            },
+            {
+              type: "quiz",
+              title: "AND, OR und NOT unterscheiden",
+              question: "Welche Aussage über AND und OR ist richtig?",
+              options: [
+                {
+                  text: "Bei AND reicht eine erfüllte Bedingung aus.",
+                  correct: false,
+                  feedback: "Bei AND müssen alle Bedingungen erfüllt sein."
+                },
+                {
+                  text: "Bei OR müssen alle Bedingungen erfüllt sein.",
+                  correct: false,
+                  feedback: "Das wäre die Funktionsweise von AND."
+                },
+                {
+                  text: "Bei AND müssen alle Bedingungen erfüllt sein.",
+                  correct: true,
+                  feedback: "Richtig! Das ist der entscheidende Unterschied zwischen beiden Operatoren."
+                }
+              ],
+              explanation: "AND verbindet Bedingungen, die gemeinsam erfüllt sein müssen. OR verbindet alternative Bedingungen."
+            },
+            {
+              type: "task",
+              title: "Schüler nach Wohnort filtern",
+              level: "Einfach",
+              text: "Gib alle Schüler aus, die in München wohnen.\n\nZeige sämtliche Attribute der entsprechenden Datensätze an. \n\nArbeite mit der **SQL IDE** (`https://paulmassmann.github.io/sql-playground/`) und der Datenbank `schule.sqlite`aus dem Ordner `**datenbanken**`",
+              hint: "Verwende `SELECT *`, `FROM` und eine `WHERE`-Bedingung.",
+              solution: "SELECT *\nFROM schueler\nWHERE wohnort = 'München';",
+              explain: "`WHERE` filtert die Datensätze anhand des Wohnorts."
+            },
+            {
+              type: "task",
+              title: "Mehrere Bedingungen kombinieren",
+              level: "Mittel",
+              text: "Formuliere folgende Abfragen in der SQL IDE:\n\n1. Alle Schüler aus München, die zur Klasse mit der ID 1 gehören.\n2. Alle Schüler, die in München oder Ismaning wohnen.\n3. Alle Lehrkräfte, deren Anrede nicht 'Herr' ist.",
+              hint: "Du benötigst `AND`, `OR` und `NOT` jeweils mindestens einmal.",
+              solution: "1.\nSELECT *\nFROM schueler\nWHERE wohnort = 'München' AND klasse_id = 1;\n\n2.\nSELECT *\nFROM schueler\nWHERE wohnort = 'München' OR wohnort = 'Ismaning';\n\n3.\nSELECT *\nFROM lehrer\nWHERE NOT anrede = 'Herr';",
+              explain: "`AND` verbindet zwei notwendige Bedingungen. \n\n`OR` ermöglicht alternative Bedingungen. \n\n`NOT` kehrt eine Bedingung um."
+            },
+            {
+              type: "task",
+              title: "Komplexere Abfragen",
+              level: "Schwer",
+              text: "Die Schule möchte eine Übersicht bestimmter Schüler erstellen.\n\nGib alle Schüler aus, die:\n\n- entweder in München oder Freising wohnen,\n- und gleichzeitig zur Klasse mit der ID 1 gehören.\n\nFormuliere eine SQL-Abfrage, die beide Anforderungen berücksichtigt.",
+              hint: "Du benötigst `OR` für die beiden Wohnorte und `AND` für die zusätzliche Klassenbedingung. Verwende **Klammern**, um die beiden Wohnortbedingungen zusammenzufassen.",
+              solution: "SELECT *\nFROM schueler\nWHERE (wohnort = 'München' OR wohnort = 'Freising')\nAND klasse_id = 1;",
+              explain: "Die Klammern sorgen dafür, dass zuerst die beiden Wohnortbedingungen als gemeinsame Alternative betrachtet werden. Zusätzlich muss die Klassen-ID 1 zutreffen."
+            },
+            {
+              type: "quiz",
+              title: "Ergebnistabelle überprüfen",
+              question: "Wie viele Datensätze hat die Ergebnistabelle?",
+              placeholder: "Deine Antwort ...",
+              accept: [
+                "8",
+                "acht",
+                "Acht",
+                "ACHT"
+              ],
+              explanation: "Die Ergebnistabelle zeigt alle Schüler mit klasse_id = 1 an, die aus München oder Freising kommen."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "`WHERE` filtert Datensätze anhand bestimmter Bedingungen.",
+                "`AND` verlangt, dass alle verbundenen Bedingungen erfüllt sind.",
+                "`OR` verlangt, dass mindestens eine der verbundenen Bedingungen erfüllt ist.",
+                "`NOT` kehrt eine Bedingung um.",
+                "Mehrere Bedingungen können miteinander kombiniert werden.",
+                "Klammern helfen dabei, komplexere Bedingungen übersichtlich zu formulieren."
+              ]
+            }
+          ]
+        },
+
+        {
+          id: "k4.7",
+          title: "4.7 Datensätze sortieren",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ordnung in unsere Abfrageergebnisse bringen",
+              text: "Unsere Abfragen liefern häufig viele Datensätze zurück. \n\nUm die Ergebnisse übersichtlicher zu gestalten, können wir sie sortieren. \n\nIn diesem Unterkapitel wiederholst du `ORDER BY` und die beiden Sortierrichtungen `ASC` und `DESC`."
+            },
+            {
+              type: "theory",
+              title: "ORDER BY: Ergebnisse sortieren",
+              text: "Mit `ORDER BY` kannst du festlegen, nach welchem Attribut die Ergebnisse einer SELECT-Abfrage sortiert werden sollen.\n\nDabei kannst du beispielsweise Schüler alphabetisch nach ihrem Nachnamen oder Noten nach ihrer Höhe sortieren."
+            },
+            {
+              type: "syntax",
+              title: "ORDER BY: Syntax wiederholen",
+              code: "SELECT *\nFROM tabellenname\nORDER BY attribut;",
+              note: "Wenn keine Sortierrichtung angegeben wird, verwendet SQL standardmäßig die aufsteigende Sortierung."
+            },
+            {
+              type: "theory",
+              title: "ASC und DESC: Die Sortierrichtung",
+              text: "Für die Sortierung gibt es zwei Möglichkeiten:\n\n**`ASC` (Ascending):** Aufsteigende Sortierung.\n\n- Zahlen: vom kleinsten zum größten Wert.\n- Text: alphabetisch von A bis Z.\n\n**`DESC` (Descending):** Absteigende Sortierung.\n\n- Zahlen: vom größten zum kleinsten Wert.\n- Text: alphabetisch von Z bis A."
+            },
+            {
+              type: "syntax",
+              title: "ASC und DESC verwenden",
+              code: "-- Aufsteigend sortieren\nSELECT *\nFROM tabellenname\nORDER BY attribut ASC;\n\n-- Absteigend sortieren\nSELECT *\nFROM tabellenname\nORDER BY attribut DESC;",
+              note: "ASC und DESC werden direkt hinter dem Attributnamen angegeben."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Schüler alphabetisch sortieren",
+              text: "Wir möchten alle Schüler alphabetisch nach ihrem Nachnamen sortiert anzeigen.",
+              code: "SELECT *\nFROM schueler\nORDER BY nachname ASC;",
+              note: "Die Nachnamen werden aufsteigend alphabetisch sortiert. Bei gleichen Nachnamen ist die Reihenfolge nicht festgelegt."
+            },
+            {
+              type: "quiz",
+              title: "ASC oder DESC?",
+              question: "Welche Sortierrichtung benötigst du, um Noten vom höchsten zum niedrigsten Wert anzuzeigen?",
+              options: [
+                {
+                  text: "ASC",
+                  correct: false,
+                  feedback: "ASC sortiert Zahlen vom kleinsten zum größten Wert."
+                },
+                {
+                  text: "DESC",
+                  correct: true,
+                  feedback: "Richtig! DESC sortiert Zahlen absteigend."
+                },
+              ],
+              explanation: "ASC steht für aufsteigend und DESC für absteigend."
+            },
+            {
+              type: "theory",
+              title: "Nach mehreren Attributen sortieren",
+              text: "Du kannst Ergebnisse auch nach mehreren Attributen sortieren.\n\nDafür gibst du die gewünschten Attribute hinter `ORDER BY` durch Kommas getrennt an.\n\nDas erste Attribut bestimmt die hauptsächliche Sortierung. \n\nBei gleichen Werten wird das nächste Attribut berücksichtigt."
+            },
+            {
+              type: "syntax",
+              title: "Mehrere Sortierkriterien",
+              code: "SELECT *\nFROM tabellenname\nORDER BY attribut1 ASC, attribut2 DESC;",
+              note: "Für jedes Sortierkriterium kann eine eigene Sortierrichtung angegeben werden."
+            },
+            {
+              type: "task",
+              title: "Schüler sortieren",
+              level: "Einfach",
+              text: "Arbeite in der SQL IDE (`https://paulmassmann.github.io/sql-playground/`) mit der DB `schueler.sqlite` aus dem Ordner `**datenbanken**`: \n\nGib alle Schüler aus und sortiere sie alphabetisch nach ihrem Nachnamen.\n\nVerwende dafür ORDER BY und ASC.",
+              hint: "Die Sortierung erfolgt nach dem Attribut nachname.",
+              solution: "SELECT *\nFROM schueler\nORDER BY nachname ASC;",
+              explain: "Die Schüler werden alphabetisch nach ihrem Nachnamen sortiert."
+            },
+            {
+              type: "task",
+              title: "Noten sortieren",
+              level: "Mittel",
+              text: "Die Schule möchte eine Übersicht aller eingetragenen Noten erstellen.\n\nGib alle Datensätze der Tabelle `noten` aus und sortiere sie nach dem Attribut `note` aufsteigend.",
+              hint: "Verwende `ORDER BY note ASC`",
+              solution: "SELECT *\nFROM noten\nORDER BY note ASC;",
+              explain: "Die Noten werden vom kleinsten zum größten Zahlenwert sortiert."
+            },
+            {
+              type: "task",
+              title: "Mehrere Sortierkriterien verwenden",
+              level: "Schwer",
+              text: "Die Schule möchte ihre Schüler übersichtlich auflisten.\n\nSortiere die Datensätze nach folgenden Kriterien:\n\n1. Zuerst nach dem Nachnamen aufsteigend.\n2. Bei gleichem Nachnamen zusätzlich nach dem Vornamen aufsteigend.\n\nGib alle Attribute aus.",
+              hint: "Verwende zwei Attribute hinter `ORDER BY`.",
+              solution: "SELECT *\nFROM schueler\nORDER BY nachname ASC, vorname ASC;",
+              explain: "Zunächst werden alle Schüler nach ihrem Nachnamen sortiert. \n\nBei gleichen Nachnamen entscheidet anschließend der Vorname über die Reihenfolge."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "`ORDER BY` sortiert die Ergebnisse einer SELECT-Abfrage.",
+                "`ASC` sortiert aufsteigend, beispielsweise alphabetisch von A bis Z.",
+                "`DESC` sortiert absteigend, beispielsweise von der größten zur kleinsten Zahl.",
+                "Ohne Angabe einer Sortierrichtung wird standardmäßig aufsteigend sortiert.",
+                "Es können mehrere Sortierkriterien miteinander kombiniert werden."
+              ]
+            }
+          ]
+        },
+
+        {
+          id: "k4.8",
+          title: "4.8 Kapitelzusammenfassung",
+          blocks: [
+            {
+              type: "goal",
+              title: "Das hast du gelernt",
+              text: "In diesem Kapitel hast du gelernt, wie konkrete Informationen in relationalen Datenbanken gespeichert und verwaltet werden.\n\nDu kannst jetzt Datensätze einfügen, verändern, löschen, abfragen, filtern und sortieren. \n\nIn dieser Zusammenfassung wiederholst du die wichtigsten Befehle und überprüfst, ob du sie selbstständig anwenden kannst."
+            },
+            {
+              type: "summary",
+              title: "Überblick: Objekte und Datensätze",
+              points: [
+                "Ein **Objekt** beschreibt einen konkreten Gegenstand oder eine konkrete Person mit individuellen Eigenschaften.",
+                "Ein **Datensatz** entspricht einer Zeile innerhalb einer Tabelle.",
+                "Die **Tabellenstruktur** legt fest, welche Attribute und Datentypen vorhanden sind.",
+                "Ein Datensatz enthält die konkreten Werte dieser Attribute.",
+                "Die Tabellenstruktur entspricht dem allgemeinen Aufbau einer Klasse, ein Datensatz einem konkreten Objekt."
+              ]
+            },
+            {
+              type: "summary",
+              title: "Überblick: Datensätze verwalten",
+              points: [
+                "**`INSERT INTO`:** Fügt neue Datensätze in eine bestehende Tabelle ein.",
+                "**`UPDATE`:** Verändert bereits vorhandene Datensätze.",
+                "**`DELETE FROM`:** Löscht Datensätze aus einer Tabelle.",
+                "**Wichtig:** `INSERT INTO`, `UPDATE` und `DELETE FROM` verändern die Tabelleninhalte, nicht die Tabellenstruktur."
+              ]
+            },
+            {
+              type: "syntax",
+              title: "Die drei wichtigsten Befehle",
+              code: "-- Datensatz einfügen\nINSERT INTO tabellenname (attribut1, attribut2)\nVALUES ('wert1', 'wert2');\n\n-- Datensatz verändern\nUPDATE tabellenname\nSET attribut = neuer_wert\nWHERE bedingung;\n\n-- Datensatz löschen\nDELETE FROM tabellenname\nWHERE bedingung;",
+              note: "Achte bei `UPDATE` und `DELETE FROM` besonders auf die `WHERE`-Bedingung. Ohne sie werden alle Datensätze verändert bzw. gelöscht."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 1",
+              question: "Welcher SQL-Befehl fügt einen neuen Datensatz in eine bestehende Tabelle ein?",
+              options: [
+                {
+                  text: "CREATE TABLE",
+                  correct: false,
+                  feedback: "Damit wird eine neue Tabellenstruktur erstellt."
+                },
+                {
+                  text: "INSERT INTO",
+                  correct: true,
+                  feedback: "Richtig! INSERT INTO fügt neue Datensätze ein."
+                },
+                {
+                  text: "UPDATE",
+                  correct: false,
+                  feedback: "UPDATE verändert bereits vorhandene Datensätze."
+                },
+                {
+                  text: "DROP TABLE",
+                  correct: false,
+                  feedback: "Damit wird eine vollständige Tabelle gelöscht."
+                }
+              ],
+              explanation: "INSERT INTO wird verwendet, um neue Datensätze in eine bereits vorhandene Tabelle einzufügen."
+            },
+            {
+              type: "summary",
+              title: "Überblick: Datensätze abfragen",
+              points: [
+                "`SELECT` bestimmt, welche Attribute abgefragt werden.",
+                "`FROM` gibt die Tabelle an, aus der die Daten stammen.",
+                "`*` steht für alle Attribute.",
+                "`DISTINCT` verhindert doppelte Werte im Abfrageergebnis.",
+                "Eine SELECT-Abfrage verändert keine gespeicherten Datensätze."
+              ]
+            },
+            {
+              type: "syntax",
+              title: "SELECT und DISTINCT",
+              code: "-- Alle Attribute abfragen\nSELECT *\nFROM tabellenname;\n\n-- Bestimmte Attribute abfragen\nSELECT attribut1, attribut2\nFROM tabellenname;\n\n-- Doppelte Werte vermeiden\nSELECT DISTINCT attribut\nFROM tabellenname;"
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 2",
+              question: "Du möchtest alle unterschiedlichen Wohnorte deiner Schüler anzeigen. Welche SQL-Anweisung ist richtig?",
+              options: [
+                {
+                  text: "SELECT DISTINCT wohnort FROM schueler;",
+                  correct: true,
+                  feedback: "Richtig! DISTINCT verhindert doppelte Wohnorte im Ergebnis."
+                },
+                {
+                  text: "SELECT wohnort FROM schueler;",
+                  correct: false,
+                  feedback: "Damit können Wohnorte mehrfach ausgegeben werden."
+                },
+                {
+                  text: "DELETE DISTINCT wohnort FROM schueler;",
+                  correct: false,
+                  feedback: "DELETE FROM löscht Datensätze und ist hier nicht geeignet."
+                }
+              ],
+              explanation: "DISTINCT sorgt dafür, dass jeder unterschiedliche Wohnort nur einmal ausgegeben wird."
+            },
+            {
+              type: "summary",
+              title: "Überblick: Filtern und Sortieren",
+              points: [
+                "`WHERE`: Filtert Datensätze anhand einer Bedingung.",
+                "`AND`: Alle verbundenen Bedingungen müssen zutreffen.",
+                "`OR`: Mindestens eine Bedingung muss zutreffen.",
+                "`NOT`: Kehrt eine Bedingung um.",
+                "`ORDER BY`: Sortiert die Abfrageergebnisse.",
+                "`ASC`: Aufsteigende Sortierung.",
+                "`DESC`: Absteigende Sortierung."
+              ]
+            },
+            {
+              type: "syntax",
+              title: "WHERE und ORDER BY",
+              code: "-- Nach einer Bedingung filtern\nSELECT *\nFROM tabellenname\nWHERE bedingung;\n\n-- Bedingungen kombinieren\nSELECT *\nFROM tabellenname\nWHERE bedingung1 AND bedingung2;\n\n-- Aufsteigend sortieren\nSELECT *\nFROM tabellenname\nORDER BY attribut ASC;\n\n-- Absteigend sortieren\nSELECT *\nFROM tabellenname\nORDER BY attribut DESC;"
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen 3",
+              question: "Welche Aussage beschreibt AND und OR richtig?",
+              options: [
+                {
+                  text: "AND benötigt mindestens eine erfüllte Bedingung, OR benötigt alle.",
+                  correct: false,
+                  feedback: "Die beiden Operatoren wurden vertauscht."
+                },
+                {
+                  text: "Beide Operatoren funktionieren ausschließlich mit Zahlen.",
+                  correct: false,
+                  feedback: "Beide können auch bei Textvergleichen und anderen Bedingungen eingesetzt werden."
+                },
+                {
+                  text: "AND verlangt alle Bedingungen, OR mindestens eine.",
+                  correct: true,
+                  feedback: "Richtig! Das ist der grundlegende Unterschied."
+                }
+              ],
+              explanation: "AND und OR verbinden Bedingungen. Sie unterscheiden sich darin, wie viele Bedingungen erfüllt sein müssen."
+            },
+            {
+              type: "task",
+              title: "Abschlussaufgabe: Die Schuldatenbank verwalten",
+              level: "Transfer",
+              text: "Öffne die bereitgestellte Datenbank `schule.sqlite`.\n\nDie Schulleitung benötigt verschiedene Informationen und möchte außerdem ein neues Fach anlegen.\n\nBearbeite folgende Aufgaben selbstständig:\n\n**1. Neues Fach anlegen**\n\nFüge das Fach `Kochen` mit dem Kürzel `KO` in die Tabelle `faecher` ein.\n\n**2. Schüler anzeigen**\n\nGib Vorname, Nachname und Wohnort aller Schüler aus.\n\n**3. Wohnorte ermitteln**\n\nGib alle unterschiedlichen Wohnorte der Schüler aus.\n\n**4. Schüler filtern**\n\nGib alle Schüler aus, die entweder in München oder Fürstenfeldbruck wohnen.\n\n**5. Noten sortieren**\n\nGib alle Datensätze der Tabelle `noten` aus und sortiere sie nach der Note aufsteigend.\n\n**6. Fach aktualisieren**\n\nÄndere den Namen des Fachs mit dem Kürzel `IF` in `Informatik und Technik`.\n\n**7. Fach löschen**\n\nEntferne anschließend den Datensatz mit dem Kürzel `IF` wieder aus der Tabelle `faecher`.\n\nVerwende für jede Teilaufgabe eine eigene SQL-Anweisung.",
+              hint: "Du benötigst `INSERT INTO`, `SELECT`, `DISTINCT`, `WHERE` mit `OR`, `ORDER BY`, `UPDATE` und `DELETE FROM`.",
+              solution: "-- 1. Neues Fach anlegen\nINSERT INTO faecher (name, kuerzel)\nVALUES ('Kochen', 'KO');\n\n-- 2. Schüler anzeigen\nSELECT vorname, nachname, wohnort\nFROM schueler;\n\n-- 3. Unterschiedliche Wohnorte\nSELECT DISTINCT wohnort\nFROM schueler;\n\n-- 4. Schüler aus München oder Fürstenfeldbruck\nSELECT *\nFROM schueler\nWHERE wohnort = 'München' OR wohnort = 'Fürstenfeldbruck';\n\n-- 5. Noten sortieren\nSELECT *\nFROM noten\nORDER BY note ASC;\n\n-- 6. Fach aktualisieren\nUPDATE faecher\nSET name = 'Informatik und Technik'\nWHERE kuerzel = 'IF';\n\n-- 7. Fach löschen\nDELETE FROM faecher\nWHERE kuerzel = 'IF';",
+              explain: "Mit dieser Aufgabe hast du die wichtigsten Befehle aus Kapitel 4 miteinander kombiniert.\n\nDu hast einen neuen Datensatz angelegt, vorhandene Informationen abgefragt, Ergebnisse gefiltert und sortiert sowie einen Datensatz verändert und anschließend gelöscht.\n\nDamit hast du die grundlegenden Möglichkeiten zur Verwaltung von Tabelleninhalten praktisch angewendet."
+            },
+            {
+              type: "summary",
+              title: "Alle wichtigen SQL-Befehle im Überblick",
+              points: [
+                "**`INSERT INTO`:** Fügt neue Datensätze ein.",
+                "**`UPDATE`:** Verändert vorhandene Datensätze.",
+                "**`DELETE FROM`:** Löscht vorhandene Datensätze.",
+                "**`SELECT`:** Fragt Informationen aus einer Tabelle ab.",
+                "**`DISTINCT`:** Verhindert doppelte Ergebniswerte.",
+                "**`WHERE`:** Filtert Datensätze.",
+                "**`AND` / `OR` / `NOT`:** Verknüpfen bzw. verändern Bedingungen.",
+                "**`ORDER BY`:** Sortiert Abfrageergebnisse.",
+                "**`ASC` / `DESC`:** Legen die Sortierrichtung fest."
+              ]
+            },
+            {
+              type: "note",
+              text: "**Geschafft!**\n\nDu hast jetzt gelernt, wie du mit den gespeicherten Informationen einer relationalen Datenbank arbeitest.\n\nDu weißt, wie du Datensätze einfügst, veränderst, löschst, abfragst, filterst und sortierst.\n\nDamit ist Kapitel 4 abgeschlossen. Im nächsten Kapitel können wir uns damit beschäftigen, wie wir Informationen aus mehreren Tabellen miteinander verknüpfen und gemeinsam abfragen."
+            }
+          ]
+        }
       ]
     },
     {
