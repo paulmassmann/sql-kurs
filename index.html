@@ -4601,57 +4601,2287 @@ const COURSE = {
         }
       ]
     },
+
     {
       title: "5. Beziehungen",
       subs: [
-        { id: "k5.1", title: "5.1 Wann brauchen wir Beziehungen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k5.2", title: "5.2 Was sind Beziehungen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k5.3", title: "5.3 Was sind Kardinalitäten", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k5.4", title: "5.4 Beziehungstypen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k5.5", title: "5.5 Von Kardinalität zu Beziehungstyp", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k5.6", title: "5.6 Fremdschlüssel", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k5.7", title: "5.7 1:1 Beziehungen umsetzen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k5.8", title: "5.8 1:n Beziehungen umsetzen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k5.9", title: "5.9 n:m Beziehungen umsetzen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k5.10", title: "5.10 Tabellen zusammenführen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k5.11", title: "5.11 Kapitelzusammenfassung", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] }
+        {
+          id: "k5.1",
+          title: "5.1 Warum brauchen wir Beziehungen?",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "In diesem Unterkapitel lernst du, warum Tabellen innerhalb einer relationalen Datenbank miteinander verbunden werden müssen. \n\nDu verstehst, welche Vorteile Beziehungen bieten und warum es nicht sinnvoll ist, alle Informationen in einer einzigen Tabelle zu speichern."
+            },
+            {
+              type: "theory",
+              title: "Das Problem: Getrennte Tabellen",
+              text: "Unsere Schuldatenbank besteht inzwischen aus mehreren Tabellen. Wir speichern beispielsweise Schüler in `schueler`, Klassen in `klassen` und Fächer in `faecher`.\n\nDoch dabei entsteht eine Frage: Woher weiß die Datenbank, welcher Schüler zu welcher Klasse gehört? Und welchem Lehrer ist ein bestimmtes Fach zugeordnet?\n\nDie Informationen liegen zunächst in unterschiedlichen Tabellen. Ohne eine Verbindung können wir nicht direkt erkennen, welche Datensätze zusammengehören."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen",
+              question: "Welches Problem entsteht, wenn wir Schüler und Klassen vollständig unabhängig voneinander speichern?",
+              options: [
+                {
+                  text: "Wir können nicht erkennen, welcher Schüler zu welcher Klasse gehört.",
+                  correct: true,
+                  feedback: "Richtig! Wir benötigen eine Verbindung zwischen den Tabellen, um diese Zuordnung nachvollziehen zu können."
+                },
+                {
+                  text: "Die Datenbank kann keine weiteren Datensätze speichern.",
+                  correct: false,
+                  feedback: "Die Anzahl möglicher Datensätze hängt nicht davon ab, ob Tabellen miteinander verbunden sind."
+                },
+                {
+                  text: "Die Tabellen können keine Attribute besitzen.",
+                  correct: false,
+                  feedback: "Auch unabhängige Tabellen können beliebig viele passende Attribute enthalten."
+                }
+              ],
+              explanation: "Tabellen enthalten unterschiedliche Informationen. Beziehungen ermöglichen es uns, zusammengehörige Datensätze miteinander zu verknüpfen."
+            },
+            {
+              type: "theory",
+              title: "Warum sind Beziehungen sinnvoll?",
+              text: "Stellen wir uns vor, eine Schule hat 30 Klassen und mehrere hundert Schüler.\n\nWenn wir bei jedem Schüler zusätzlich alle Informationen seiner Klasse speichern würden, müssten wir beispielsweise den Namen und die Jahrgangsstufe der Klasse immer wieder wiederholen.\n\nDas bringt einige Probleme mit sich:\n\n- **Doppelte Informationen:** Klassennamen und weitere Angaben müssten mehrfach gespeichert werden.\n- **Änderungsaufwand:** Ändert sich eine Klassenbezeichnung, müssten wir viele Datensätze anpassen.\n- **Widersprüche:** Es könnten unterschiedliche Angaben zur gleichen Klasse entstehen.\n\nStattdessen speichern wir die Informationen getrennt und verbinden die Tabellen miteinander."
+            },
+            {
+              type: "note",
+              text: "**Merke:** Beziehungen verbinden zusammengehörige Datensätze aus verschiedenen Tabellen. Dadurch können wir Informationen übersichtlich speichern, Änderungen einfacher durchführen und Daten gemeinsam auswerten."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "Unsere Datenbank besteht aus mehreren thematisch getrennten Tabellen.",
+                "Beziehungen verbinden Datensätze, die inhaltlich zusammengehören.",
+                "Sie vermeiden unnötige Wiederholungen und erleichtern die Verwaltung.",
+                "Durch Beziehungen können wir Informationen aus mehreren Tabellen gemeinsam verwenden."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k5.2",
+          title: "5.2 Was sind Beziehungen?",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du verstehst, was eine Beziehung zwischen Tabellen beschreibt und wie zusammengehörige Datensätze miteinander verbunden werden können."
+            },
+            {
+              type: "theory",
+              title: "Eine Beziehung beschreibt eine Verbindung",
+              text: "Eine Beziehung beschreibt, wie Datensätze aus unterschiedlichen Tabellen miteinander zusammenhängen.\n\nBetrachten wir unsere Schuldatenbank: Ein Schüler gehört zu einer bestimmten Klasse. Ein Lehrer unterrichtet bestimmte Fächer. Ein Schüler besitzt einen Schülerausweis.\n\nDiese Zusammenhänge können wir als Beziehungen zwischen Tabellen darstellen.\n\nDabei werden die Tabellen nicht zu einer einzigen Tabelle zusammengefügt. Sie bleiben eigenständig und werden über bestimmte Attribute miteinander verbunden."
+            },
+            {
+              type: "text",
+              text: "**Beispiele aus unserer Schuldatenbank:**\n\n- `schueler` ↔ `schuelerausweise`: Ein Schüler besitzt einen Schülerausweis.\n- `schueler` ↔ `klassen`: Ein Schüler gehört zu einer Klasse.\n- `lehrer` ↔ `faecher`: Ein Lehrer unterrichtet Fächer."
+            },
+            {
+              type: "theory",
+              title: "Wie können wir Beziehungen darstellen?",
+              text: "Beziehungen können wir zunächst ganz einfach mit Linien zwischen Tabellen darstellen.\n\nDabei zeigt eine Linie, dass zwischen den beiden Tabellen ein Zusammenhang besteht.\n\nSpäter ergänzen wir diese Darstellung um sogenannte Kardinalitäten. Sie geben an, wie viele Datensätze miteinander verbunden sein können."
+            },
+            {
+              type: "quiz",
+              title: "Beziehungen erkennen",
+              question: "Welche der folgenden Situationen beschreibt eine Beziehung zwischen zwei Tabellen?",
+              options: [
+                {
+                  text: "Ein Schüler besitzt einen Vornamen.",
+                  correct: false,
+                  feedback: "Das beschreibt eine Eigenschaft eines Schülers, aber keine Beziehung zwischen zwei Tabellen."
+                },
+                {
+                  text: "Eine Tabelle besitzt sechs Attribute.",
+                  correct: false,
+                  feedback: "Das beschreibt lediglich die Struktur einer Tabelle."
+                },
+                {
+                  text: "Ein Schüler gehört zu einer bestimmten Klasse.",
+                  correct: true,
+                  feedback: "Richtig! Hier besteht ein Zusammenhang zwischen einem Schüler und einer Klasse."
+                }
+              ],
+              explanation: "Eine Beziehung liegt vor, wenn Datensätze unterschiedlicher Tabellen inhaltlich miteinander verbunden sind."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "Eine Beziehung beschreibt einen Zusammenhang zwischen Datensätzen verschiedener Tabellen.",
+                "Tabellen bleiben eigenständig und werden miteinander verbunden.",
+                "Beispiele sind Schüler und Klassen oder Lehrer und Fächer."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k5.3",
+          title: "5.3 Was sind Kardinalitäten?",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du lernst, was Kardinalitäten beschreiben und wie du mithilfe von Zahlen erkennst, wie viele Datensätze miteinander verbunden sein können."
+            },
+            {
+              type: "theory",
+              title: "Wie viele Datensätze gehören zusammen?",
+              text: "Wir wissen jetzt, dass Beziehungen Zusammenhänge zwischen Tabellen beschreiben.\n\nDoch eine wichtige Frage ist noch offen: Wie viele Datensätze können eigentlich miteinander verbunden sein?\n\nBetrachten wir die Beziehung zwischen Schülern und Klassen:\n\n- Ein Schüler gehört zu **genau einer** Klasse.\n- Eine Klasse besteht aus **mehreren** Schülern.\n\nDie Anzahl der möglichen Verbindungen wird durch eine sogenannte **Kardinalität** beschrieben."
+            },
+            {
+              type: "theory",
+              title: "Die grundlegenden Kardinalitäten",
+              text: "Eine Kardinalität beschreibt, wie viele Datensätze mindestens und höchstens an einer Beziehung beteiligt sein können.\n\nDafür verwenden wir eine Schreibweise aus zwei Angaben: **`Mindestanzahl..Höchstanzahl`**.\n\n**`0..1`: Kein oder ein Datensatz**\n\nEin Datensatz kann mit keinem oder genau einem Datensatz der anderen Tabelle verbunden sein.\n\nBeispiel: Ein Schüler kann optional einen Schülerausweis besitzen. Er muss aber keinen besitzen und darf höchstens einen haben.\n\n**`1`: Genau ein Datensatz**\n\nEin Datensatz muss mit genau einem Datensatz der anderen Tabelle verbunden sein.\n\nBeispiel: Jeder Schüler gehört genau einer Klasse an.\n\n**`0..*`: Kein oder mehrere Datensätze**\n\nEin Datensatz kann mit keinem, einem oder mehreren Datensätzen der anderen Tabelle verbunden sein.\n\nBeispiel: Ein Lehrer kann kein Fach oder mehrere Fächer unterrichten.\n\n**`1..*`: Mindestens ein Datensatz**\n\nEin Datensatz muss mit mindestens einem Datensatz der anderen Tabelle verbunden sein. Es können auch mehrere sein.\n\nBeispiel: Ein Lehrer unterrichtet mindestens ein Fach, kann aber auch mehrere Fächer unterrichten.\n\n**Merke:** \n\nDie erste Zahl beschreibt die **Mindestanzahl**, die zweite Zahl die **Höchstanzahl**. Das Sternchen `*` bedeutet, dass beliebig viele Zuordnungen möglich sind."
+            },
+            {
+              type: "quiz",
+              title: "Kardinalitäten zuordnen",
+              question: "Jede Klasse besteht aus mehreren Schülern, aber jeder Schüler gehört genau zu einer Klasse. \n\nWelche Kardinalitäten passen zu welcher Seite?",
+              options: [
+                {
+                  text: "Klasse: `0..1` und Schüler: `0..*`",
+                  correct: false,
+                  feedback: "Das würde bedeuten, dass eine Klasse höchstens einen Schüler hat und ein Schüler mehreren Klassen oder keinen zugeordnet sein kann."
+                },
+                {
+                  text: "Klasse: `1` und Schüler: `1..*`",
+                  correct: false,
+                  feedback: "Das würde bedeuten, dass jede Klasse genau einen Schüler hat und ein Schüler mehreren Klassen angehören kann."
+                },
+                {
+                  text: "Klasse: `1..*` und Schüler: `1`",
+                  correct: true,
+                  feedback: "Richtig! Einer Klasse sind mindestens ein Schüler und möglicherweise viele Schüler zugeordnet. Jeder Schüler gehört genau einer Klasse an."
+                }
+              ],
+              explanation: "Die Kardinalität einer Klasse zu ihren Schülern beträgt `1..*`. Umgekehrt gehört jeder Schüler genau einer Klasse an: `1`."
+            },
+            {
+              type: "theory",
+              title: "Was bedeuten die Kardinalitäten?",
+              text: "Die Kardinalitäten geben an, wie viele Datensätze mindestens und höchstens miteinander verbunden sein können.\n\n- **`0..1`:** Kein oder genau ein Datensatz.\n- **`1`:** Genau ein Datensatz.\n- **`0..*`:** Kein, ein oder beliebig viele Datensätze.\n- **`1..*`:** Mindestens ein Datensatz, möglicherweise viele.\n\nDie erste Zahl beschreibt die Mindestanzahl, die zweite Zahl die Höchstanzahl. Das Sternchen `*` steht für beliebig viele mögliche Verbindungen.\n\n**Wichtig:** \n\nDie Kardinalität beschreibt die **möglichen Verbindungen** eines Datensatzes und **nicht die tatsächliche Anzahl** der Verbindungen."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen",
+              question: "Was bedeutet die Kardinalität `0..*`?",
+              options: [
+                {
+                  text: "Es können keine, eine oder beliebig viele Verbindungen bestehen.",
+                  correct: true,
+                  feedback: "Richtig! Die 0 bedeutet, dass keine Verbindung bestehen muss. Das Sternchen steht für beliebig viele mögliche Verbindungen."
+                },
+                {
+                  text: "Es muss mindestens eine Verbindung bestehen.",
+                  correct: false,
+                  feedback: "Das wäre die Kardinalität 1..*."
+                },
+                {
+                  text: "Es darf höchstens eine Verbindung bestehen.",
+                  correct: false,
+                  feedback: "Das wäre die Kardinalität 0..1."
+                }
+              ],
+              explanation: "Bei 0..* ist eine Verbindung optional. Es können aber auch beliebig viele Verbindungen bestehen."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "Kardinalitäten beschreiben, wie viele Verbindungen zwischen Datensätzen mindestens und höchstens möglich sind.",
+                "**`0..1`:** Kein oder genau ein Datensatz.",
+                "**`1`:** Genau ein Datensatz.",
+                "**`0..`*:** Kein oder beliebig viele Datensätze.",
+                "**`1..*`:** Mindestens ein Datensatz, möglicherweise viele.",
+                "Die erste Zahl beschreibt die Mindestanzahl, die zweite die Höchstanzahl.",
+                "Das Sternchen `*` steht für beliebig viele mögliche Verbindungen."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k5.4",
+          title: "5.4 Welche Beziehungstypen gibt es? Was beschreiben sie?",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du lernst die drei grundlegenden Beziehungstypen kennen und kannst erklären, wie sie sich unterscheiden."
+            },
+            {
+              type: "theory",
+              title: "1:1 Beziehungen: Eins zu eins",
+              text: "Bei einer **1:1-Beziehung** gehört jeder Datensatz der ersten Tabelle zu genau einem Datensatz der zweiten Tabelle.\n\nAuch umgekehrt darf jeder Datensatz der zweiten Tabelle nur einem Datensatz der ersten Tabelle zugeordnet sein.\n\n**Beispiel:** Ein Schüler besitzt einen Schülerausweis. Jeder Schülerausweis gehört wiederum zu genau einem Schüler."
+            },
+            {
+              type: "text",
+              text: "**Vereinfachte Darstellung:**\n\n`schueler` 1 ───── 1 `schuelerausweise`"
+            },
+            {
+              type: "theory",
+              title: "1:n Beziehungen: Eins zu viele",
+              text: "Bei einer **1:n-Beziehung** kann ein Datensatz der ersten Tabelle mit mehreren Datensätzen der zweiten Tabelle verbunden sein.\n\nEin einzelner Datensatz der zweiten Tabelle gehört jedoch nur zu einem Datensatz der ersten Tabelle.\n\n**Beispiel:** Eine Klasse besteht aus vielen Schülern. Jeder Schüler gehört aber nur zu einer Klasse."
+            },
+            {
+              type: "text",
+              text: "**Vereinfachte Darstellung:**\n\n`klassen` 1 ───── n `schueler`"
+            },
+            {
+              type: "theory",
+              title: "n:m Beziehungen: Viele zu viele",
+              text: "Bei einer **n:m-Beziehung** können mehrere Datensätze der ersten Tabelle mit mehreren Datensätzen der zweiten Tabelle verbunden sein.\n\n**Beispiel:** Ein Lehrer kann mehrere Fächer unterrichten. Gleichzeitig kann ein Fach von mehreren Lehrern unterrichtet werden.\n\nDamit entsteht eine Verbindung zwischen vielen Lehrern und vielen Fächern."
+            },
+            {
+              type: "text",
+              text: "**Vereinfachte Darstellung:**\n\n`lehrer` n ───── m `faecher`"
+            },
+            {
+              type: "quiz",
+              title: "Beziehungstypen unterscheiden",
+              question: "Ein Lehrer unterrichtet mehrere Fächer. Jedes Fach kann von mehreren Lehrern unterrichtet werden. Welcher Beziehungstyp liegt vor?",
+              options: [
+                {
+                  text: "1:1",
+                  correct: false,
+                  feedback: "Ein Lehrer und ein Fach sind nicht auf eine einzige Zuordnung beschränkt."
+                },
+                {
+                  text: "1:n",
+                  correct: false,
+                  feedback: "Bei 1:n wäre nur eine Seite mehrfach zuordenbar."
+                },
+                {
+                  text: "n:m",
+                  correct: true,
+                  feedback: "Richtig! Beide Seiten können mehrere Zuordnungen besitzen."
+                }
+              ],
+              explanation: "Wenn auf beiden Seiten mehrere Datensätze miteinander verbunden sein können, handelt es sich um eine n:m-Beziehung."
+            },
+            {
+              type: "task",
+              title: "Beziehungstypen zuordnen",
+              level: "Leicht",
+              text: "Ordne den folgenden Situationen den passenden Beziehungstyp zu:\n\n1. Ein Schüler besitzt genau einen Schülerausweis.\n2. Eine Klasse besteht aus mehreren Schülern.\n3. Ein Lehrer unterrichtet mehrere Fächer und ein Fach wird von mehreren Lehrern unterrichtet.\n\nVerwende die Schreibweisen `1:1`, `1:n` und `n:m`.",
+              hint: "Überlege bei jeder Situation, ob eine oder beide Seiten mehrere Verbindungen besitzen können.",
+              solution: "1. schueler 1 ───── 1 schuelerausweis\n2. klasse 1 ───── n schueler\n3. lehrer n ───── m feacher",
+              explain: "Die Zuordnung hängt davon ab, wie viele Datensätze auf beiden Seiten miteinander verbunden sein können."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "**1:1:** Beide Seiten können jeweils nur einem Datensatz zugeordnet sein.",
+                "**1:n:** Ein Datensatz auf einer Seite kann mehreren Datensätzen auf der anderen Seite zugeordnet sein.",
+                "**n:m:** Auf beiden Seiten sind mehrere Zuordnungen möglich.",
+                "Der Beziehungstyp hängt davon ab, wie die Datensätze fachlich miteinander zusammenhängen."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k5.5",
+          title: "5.5 Die 1-Seite und n-Seite bestimmen",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du kannst bei einer 1:n-Beziehung selbstständig bestimmen, welche Tabelle die 1-Seite und welche die n-Seite ist."
+            },
+            {
+              type: "theory",
+              title: "Das häufigste Problem: Welche Seite ist welche?",
+              text: "Bei einer 1:n-Beziehung ist es wichtig, die beiden Seiten richtig zuzuordnen.\n\nOft wird dabei versehentlich die 1-Seite mit der n-Seite vertauscht.\n\nUm das zu vermeiden, verwenden wir eine feste Methode: **Wir betrachten immer einen einzelnen Datensatz und fragen, wie viele Datensätze der anderen Tabelle dazu gehören können.**"
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Klassen und Schüler",
+              text: "Wir betrachten die Beziehung zwischen `klassen` und `schueler`.\n\nStell dir zunächst eine einzelne Klasse vor, zum Beispiel die Klasse 10a.\n\n**Frage 1:** Wie viele Schüler können zu dieser einen Klasse gehören?\n\nAntwort: Viele Schüler.\n\nDamit steht auf der Schüler-Seite ein `n`.\n\nBetrachten wir jetzt einen einzelnen Schüler.\n\n**Frage 2:** Zu wie vielen Klassen gehört dieser Schüler gleichzeitig?\n\nAntwort: Genau einer Klasse.\n\nDamit steht auf der Klassen-Seite eine `1`.\n\nDie richtige Beziehung lautet also:\n\n**Klasse 1 ───── n Schüler**"
+            },
+            {
+              type: "theory",
+              title: "Die wichtigste Merkhilfe",
+              text: "Merke dir diese einfache Regel:\n\n**Die 1 steht auf der Seite, auf der ein einzelner Datensatz höchstens einem Datensatz der anderen Tabelle zugeordnet ist. Die n steht auf der Seite, auf der mehrere Datensätze zu einem Datensatz der anderen Tabelle gehören können.**\n\nBei der Bestimmung hilft dir diese Frage:\n\n- Wie viele Schüler gehören zu einer Klasse? → Viele → n auf der Schüler-Seite.\n- Zu wie vielen Klassen gehört ein Schüler? → Einer → 1 auf der Klassen-Seite.\n\n**Achtung:** Die Reihenfolge der Tabellen in einer Aufgabenstellung ist nicht automatisch die Reihenfolge der Zahlen im Beziehungstyp. Entscheidend ist immer die tatsächliche Zuordnung!"
+            },
+            {
+              type: "quiz",
+              title: "Welche Seite ist die n-Seite?",
+              question: "Eine Schule hat mehrere Klassen. Jede Klasse besteht aus vielen Schülern. Jeder Schüler gehört genau einer Klasse an. Welche Tabelle ist die n-Seite?",
+              options: [
+                {
+                  text: "Die Tabelle klassen",
+                  correct: false,
+                  feedback: "Nicht ganz! Eine einzelne Klasse kann zwar viele Schüler haben, aber die n steht auf der Schüler-Seite."
+                },
+                {
+                  text: "Die Tabelle schueler",
+                  correct: true,
+                  feedback: "Richtig! Einer Klasse können viele Schüler zugeordnet sein. Deshalb ist schueler die n-Seite."
+                },
+                {
+                  text: "Beide Tabellen",
+                  correct: false,
+                  feedback: "Nein. Bei einer 1:n-Beziehung gibt es eine 1-Seite und eine n-Seite."
+                }
+              ],
+              explanation: "Die richtige Zuordnung lautet: Klasse 1 ───── n Schüler."
+            },
+            {
+              type: "theory",
+              title: "So gehst du immer vor",
+              text: "Wenn du eine 1:n-Beziehung bestimmen sollst, gehe immer in diesen drei Schritten vor:\n\n**1. Einen Datensatz der ersten Tabelle auswählen.**\n\nBeispiel: Eine einzelne Klasse.\n\n**2. Fragen, wie viele Datensätze der anderen Tabelle dazugehören können.**\n\nBeispiel: Wie viele Schüler können zu dieser Klasse gehören? → Viele.\n\n**3. Die Seiten zuordnen.**\n\nDie Tabelle, von der mehrere Datensätze zu einem einzelnen Datensatz der anderen Tabelle gehören können, ist die n-Seite.\n\n**Ergebnis:** Klasse 1 ───── n Schüler."
+            },
+            {
+              type: "task",
+              title: "Bestimme die 1- und n-Seite",
+              level: "Mittel",
+              text: "Bestimme bei den folgenden Situationen jeweils die 1-Seite und die n-Seite. Schreibe die Beziehung in der Form `Tabelle 1 ───── n Tabelle` auf.\n\n**1. Lehrer und Klassen:** Ein Lehrer kann mehrere Klassen unterrichten. Jede Klasse hat genau einen Klassenlehrer.\n\n**2. Klassen und Schüler:** Eine Klasse hat mehrere Schüler. Jeder Schüler gehört genau einer Klasse an.\n\n**3. Lehrer und Fächer:** Ein Lehrer unterrichtet mehrere Fächer. In dieser vereinfachten Situation wird jedes Fach genau einem Lehrer zugeordnet.",
+              hint: "Wähle immer zuerst einen einzelnen Datensatz aus. Frage dann: Wie viele Datensätze der anderen Tabelle können diesem einen Datensatz zugeordnet sein? Wiederhole das anschließend in die andere Richtung.",
+              solution: "1. Lehrer 1 ───── n Klassen. Ein Lehrer kann mehrere Klassen leiten, jede Klasse hat genau einen Klassenlehrer.\n\n2. Klasse 1 ───── n Schüler. Eine Klasse hat mehrere Schüler, jeder Schüler gehört genau einer Klasse an.\n\n3. Lehrer 1 ───── n Fächer. Ein Lehrer unterrichtet mehrere Fächer, jedes Fach hat in diesem vereinfachten Modell genau einen Lehrer.",
+              explain: "Entscheidend ist immer, wie viele Datensätze auf der jeweiligen Seite zu einem einzelnen Datensatz der anderen Seite gehören können. Die n-Seite ist die Seite mit den mehreren möglichen Zuordnungen."
+            },
+            {
+              type: "quiz",
+              title: "Abschluss: Die richtige Seite erkennen",
+              question: "Eine Bestellung kann mehrere Bestellpositionen enthalten. Jede Bestellposition gehört genau zu einer Bestellung. Welche Aussage ist richtig?",
+              options: [
+                {
+                  text: "Bestellung 1 ───── n Bestellposition",
+                  correct: true,
+                  feedback: "Richtig! Eine Bestellung kann viele Bestellpositionen enthalten. Deshalb ist Bestellposition die n-Seite."
+                },
+                {
+                  text: "Bestellposition 1 ───── n Bestellung",
+                  correct: false,
+                  feedback: "Hier sind die Seiten vertauscht. Eine Bestellposition gehört nur zu einer Bestellung."
+                },
+                {
+                  text: "Bestellung n ───── n Bestellposition",
+                  correct: false,
+                  feedback: "Eine Bestellposition gehört in diesem Beispiel nicht zu mehreren Bestellungen."
+                }
+              ],
+              explanation: "Die Bestellung ist die 1-Seite, die Bestellposition die n-Seite. Der Fremdschlüssel würde deshalb in der Tabelle bestellposition stehen."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "Betrachte immer einen einzelnen Datensatz und frage, wie viele Datensätze der anderen Tabelle dazugehören können.",
+                "Die 1-Seite ist die Seite mit genau einem zugeordneten Datensatz.",
+                "Die n-Seite ist die Seite, auf der mehrere Datensätze zu einem Datensatz der anderen Tabelle gehören können.",
+                "Bei Klasse und Schüler lautet die Beziehung: **Klasse 1 ───── n Schüler**.",
+                "Bei einer 1:n-Beziehung steht der Fremdschlüssel immer auf der n-Seite.",
+                "**Merksatz:** Viele gehören zu einem – die vielen sind die n-Seite!"
+              ]
+            }
+          ]
+        },
+        {
+          id: "k5.6",
+          title: "5.6 Primärschlüssel und Fremdschlüssel",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du verstehst, wie Tabellen technisch miteinander verbunden werden. \n\nDu kennst den Unterschied zwischen Primärschlüsseln und Fremdschlüsseln und weißt, wofür wir sie benötigen."
+            },
+            {
+              type: "theory",
+              title: "Wie verbinden wir zwei Tabellen?",
+              text: "Wir wissen jetzt, welche Beziehungen zwischen unseren Tabellen bestehen sollen. Doch wie kann die Datenbank diese Verbindungen tatsächlich speichern?\n\nDafür verwenden wir Schlüssel.\n\nDu kennst bereits den **Primärschlüssel (PRIMARY KEY)**. Er identifiziert jeden Datensatz einer Tabelle eindeutig.\n\nEin weiterer wichtiger Schlüssel ist der **Fremdschlüssel (FOREIGN KEY)**. Er verweist auf einen Primärschlüssel in einer anderen Tabelle."
+            },
+            {
+              type: "theory",
+              title: "Primärschlüssel: PRIMARY KEY",
+              text: "Jede Tabelle besitzt normalerweise einen Primärschlüssel, der jeden Datensatz eindeutig identifiziert.\n\nBeispiel: In der Tabelle `klassen` besitzt jede Klasse eine eigene `id`.\n\nDiese ID unterscheidet eine Klasse eindeutig von allen anderen Klassen.\n\nAndere Tabellen können anschließend auf genau diese ID verweisen."
+            },
+            {
+              type: "theory",
+              title: "Fremdschlüssel: FOREIGN KEY",
+              text: "Ein Fremdschlüssel ist ein Attribut, das auf den Primärschlüssel einer anderen Tabelle verweist.\n\nBeispiel: In der Tabelle `schueler` speichern wir das Attribut `klasse_id`.\n\nDarin steht die ID der Klasse, zu der ein Schüler gehört.\n\nDie `klasse_id` verweist somit auf die `id` in der Tabelle `klassen`."
+            },
+            {
+              type: "quiz",
+              title: "Primär- oder Fremdschlüssel?",
+              question: "In der Tabelle `schueler` befindet sich das Attribut `klasse_id`. Es verweist auf `klassen.id`. Welche Funktion besitzt `klasse_id`?",
+              options: [
+                {
+                  text: "Primärschlüssel",
+                  correct: false,
+                  feedback: "Der Primärschlüssel identifiziert einen Schüler eindeutig. Das übernimmt hier die ID des Schülers."
+                },
+                {
+                  text: "Fremdschlüssel",
+                  correct: true,
+                  feedback: "Richtig! `klasse_id` verweist auf den Primärschlüssel der Tabelle `klassen`."
+                },
+                {
+                  text: "Datentyp",
+                  correct: false,
+                  feedback: "Ein Datentyp legt fest, welche Art von Werten gespeichert werden kann."
+                }
+              ],
+              explanation: "Ein Fremdschlüssel verweist auf einen Schlüssel einer anderen Tabelle und stellt dadurch eine Verbindung her."
+            },
+            {
+              type: "theory",
+              title: "Wie hängen beide Schlüssel zusammen?",
+              text: "Primär- und Fremdschlüssel übernehmen unterschiedliche Aufgaben:\n\n- **PRIMARY KEY:** Identifiziert einen Datensatz eindeutig in seiner eigenen Tabelle.\n- **FOREIGN KEY:** Verweist auf einen Datensatz in einer anderen Tabelle.\n\nErst durch dieses Zusammenspiel können wir Beziehungen zwischen Tabellen zuverlässig abbilden."
+            },
+            {
+              type: "syntax",
+              title: "FOREIGN KEY: Grundstruktur",
+              text: "Einen Fremdschlüssel können wir beim Erstellen einer Tabelle definieren.",
+              code: "CREATE TABLE tabellenname (\n  attribut INTEGER,\n  FOREIGN KEY (attribut)\n    REFERENCES andere_tabelle(id)\n);",
+              note: "**Aufbau:**\n\n- `FOREIGN KEY (attribut)`: Legt fest, welches Attribut als Fremdschlüssel verwendet wird.\n- `REFERENCES`: Gibt an, auf welche Tabelle verwiesen wird.\n- `andere_tabelle(id)`: Bezeichnet die Tabelle und das Attribut, auf das verwiesen wird."
+            },
+            {
+              type: "syntax",
+              title: "Wichtig!",
+              code: "CREATE TABLE tabellenname (\n  attribut INTEGER,\n  FOREIGN KEY (attribut)\n    REFERENCES andere_tabelle(id)\n);",
+              text: "Bevor wir den Fremdschlüssel mit `FOREIGN KEY(attribut)` festlegen können, müssen wir diesen als Attribut definieren: `attribut INTEGER`."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen",
+              question: "Welche Aussage beschreibt den Unterschied zwischen Primär- und Fremdschlüssel richtig?",
+              options: [
+                {
+                  text: "Der Primärschlüssel identifiziert einen Datensatz. Der Fremdschlüssel verweist auf einen Datensatz einer anderen Tabelle.",
+                  correct: true,
+                  feedback: "Richtig! Beide Schlüssel haben unterschiedliche Aufgaben und ermöglichen gemeinsam die Verknüpfung von Tabellen."
+                },
+                {
+                  text: "Beide Schlüssel müssen immer denselben Namen besitzen.",
+                  correct: false,
+                  feedback: "Die Namen können unterschiedlich sein. Wichtig ist, dass der Fremdschlüssel auf den passenden Schlüssel verweist."
+                },
+                {
+                  text: "Ein Fremdschlüssel darf niemals auf eine andere Tabelle verweisen.",
+                  correct: false,
+                  feedback: "Genau das ist die Aufgabe eines Fremdschlüssels."
+                }
+              ],
+              explanation: "Primärschlüssel identifizieren Datensätze eindeutig. Fremdschlüssel stellen Verbindungen zu anderen Tabellen her."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "`PRIMARY KEY` identifiziert einen Datensatz eindeutig.",
+                "`FOREIGN KEY` verweist auf einen Schlüssel einer anderen Tabelle.",
+                "`REFERENCES` gibt an, auf welche Tabelle und welches Attribut verwiesen wird.",
+                "Fremdschlüssel ermöglichen die technische Umsetzung von Beziehungen."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k5.7",
+          title: "5.7 1:1-Beziehungen umsetzen",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du lernst, wie eine 1:1-Beziehung mit SQL umgesetzt wird. Dazu erstellst du selbstständig eine Verbindung zwischen den Tabellen `schueler` und `schuelerausweise`."
+            },
+            {
+              type: "theory",
+              title: "Unsere Beziehung: Schüler und Schülerausweise",
+              text: "Wir möchten in unserer Schuldatenbank speichern, welcher Schüler welchen Schülerausweis besitzt.\n\nDafür verwenden wir zwei Tabellen:\n\n- `schueler`: Enthält die Informationen über die Schüler.\n- `schuelerausweise`: Enthält Ausweisnummer, Ausstellungsdatum und Gültigkeitsdatum.\n\nJeder Schüler besitzt genau einen Schülerausweis. Jeder Schülerausweis gehört genau einem Schüler.\n\nEs handelt sich also um eine 1:1-Beziehung."
+            },
+            {
+              type: "text",
+              text: "**Beziehung:**\n\n`schueler` 1 ───── 1 `schuelerausweise`\n\nDie Tabelle `schuelerausweise` benötigt einen Fremdschlüssel, der auf einen Schüler verweist."
+            },
+            {
+              type: "theory",
+              title: "Wie setzen wir 1:1 um?",
+              text: "Wir erstellen die Tabelle `schuelerausweise` und ergänzen sie um das Attribut `schueler_id`.\n\nDieses Attribut verweist auf die ID eines Schülers.\n\nDamit daraus tatsächlich eine 1:1-Beziehung wird, muss `schueler_id` zusätzlich eindeutig sein. Dafür verwenden wir `UNIQUE`.\n\nOhne diese Einschränkung könnten mehrere Schülerausweise auf denselben Schüler verweisen. Dann wäre es keine 1:1-Beziehung mehr."
+            },
+            {
+              type: "syntax",
+              title: "Eine 1:1-Beziehung erstellen",
+              text: "Die folgende Struktur zeigt, wie wir eine Tabelle mit einem eindeutigen Fremdschlüssel erstellen können.",
+              code: "CREATE TABLE schuelerausweise (\n  id INTEGER PRIMARY KEY,\n  schueler_id INTEGER UNIQUE NOT NULL,\n  ausweisnummer TEXT UNIQUE,\n  ausgestellt_am TEXT,\n  gueltig_bis TEXT,\n  FOREIGN KEY (schueler_id)\n    REFERENCES schueler(id)\n);",
+              note: "**Entscheidend:**\n\n- `FOREIGN KEY` stellt die Verbindung zur Tabelle `schueler` her.\n- `UNIQUE` verhindert, dass mehrere Schülerausweise demselben Schüler zugeordnet werden.\n- `NOT NULL` sorgt dafür, dass jeder Schülerausweis einem Schüler zugeordnet sein muss."
+            },
+            {
+              type: "text",
+              text: "**Merke: **\n\nDadurch, dass jeder Schülerausweis mithilfe des **Fremdschlüssels** auf eine einzigartige Eigenschaft (Primärschlüssel) eines Schülers **verweist**, wissen wir, **welcher Schülerausweis zu welchem Schüler** gehört."
+            },
+            {
+              type: "task",
+              title: "Unsere 1:1-Beziehung erstellen",
+              level: "Mittel",
+              text: "Erstelle selbstständig die Tabelle `schueler` und `schuelerausweise` und verknüpfe die Tabelle `schuelerausweise` beim Erstellen mit der Tabelle `schueler`, indem du den Primärschlüssel der Tabelle `schueler` als Fremdschlüssel der Tabelle `schuelerausweise` erstellst.\n\nArbeite in der online SQL IDE: `https://paulmassmann.github.io/sql-playground/` \n\nVerwende folgende Attribute für die Tabelle `schueler`:\n\n- `id`: INTEGER, Primärschlüssel\n- `vorname`: TEXT\n- `nachname`: TEXT\n- `geburtsdatum`: TEXT \n\nVerwende folgende Attribute für die Tabelle `schuelerausweise`:\n\n- `id`: INTEGER, Primärschlüssel\n- `schueler_id`: INTEGER, Fremdschlüssel, eindeutig und Pflichtangabe\n- `ausweisnummer`: TEXT, eindeutig\n- `ausgestellt_am`: TEXT\n- `gueltig_bis`: TEXT\n\nAchte darauf, dass jeder Schüler höchstens einen Schülerausweis besitzen kann.",
+              hint: "Du benötigst `PRIMARY KEY`, `FOREIGN KEY`, `REFERENCES`, `UNIQUE` und `NOT NULL`.",
+              solution: "CREATE TABLE schueler (\n" +
+                      "  id INTEGER PRIMARY KEY,\n" +
+                      "  vorname TEXT,\n" +
+                      "  nachname TEXT,\n" +
+                      "  geburtsdatum TEXT\n" +
+                      ");" +
+                      "\n\n------------------------------------\n\n" +
+                      "CREATE TABLE schuelerausweise (\n  id INTEGER PRIMARY KEY,\n  schueler_id INTEGER UNIQUE NOT NULL,\n  ausweisnummer TEXT UNIQUE,\n  ausgestellt_am TEXT,\n  gueltig_bis TEXT,\n  FOREIGN KEY (schueler_id)\n    REFERENCES schueler(id)\n);",
+
+              explain: "Die Tabelle erhält einen eigenen Primärschlüssel. \n\n`schueler_id` verweist auf einen Schüler und wird durch `UNIQUE` eindeutig gehalten. \n\nDadurch kann jeder Schüler höchstens einem Schülerausweis zugeordnet werden."
+            },
+            {
+              type: "quiz",
+              title: "Prüfe deine Umsetzung",
+              question: "Welche Einschränkung sorgt dafür, dass nicht mehrere Schülerausweise demselben Schüler zugeordnet werden können?",
+              options: [
+                {
+                  text: "PRIMARY KEY",
+                  correct: false,
+                  feedback: "Der Primärschlüssel identifiziert den Ausweisdatensatz eindeutig. Er verhindert nicht, dass mehrere Ausweise dieselbe `schueler_id` verwenden."
+                },
+                {
+                  text: "UNIQUE auf schueler_id",
+                  correct: true,
+                  feedback: "Richtig! UNIQUE verhindert doppelte Werte in `schueler_id`."
+                },
+                {
+                  text: "TEXT",
+                  correct: false,
+                  feedback: "TEXT ist ein Datentyp und keine Einschränkung für doppelte Werte."
+                }
+              ],
+              explanation: "Die Kombination aus Fremdschlüssel und UNIQUE bildet hier die 1:1-Beziehung ab."
+            },
+            {
+              type: "quiz",
+              title: "Prüfe deine Zuordnung",
+              question: "Welche Tabelle enthält den Fremdschlüssel, der auf den Schüler verweist?",
+              options: [
+                {
+                  text: "schueler",
+                  correct: false,
+                  feedback: "In diesem Beispiel liegt der Fremdschlüssel in der Tabelle `schuelerausweise`."
+                },
+                {
+                  text: "schuelerausweise",
+                  correct: true,
+                  feedback: "Richtig! Die Tabelle `schuelerausweise` enthält `schueler_id`."
+                },
+                {
+                  text: "faecher",
+                  correct: false,
+                  feedback: "Die Tabelle `faecher` hat mit dieser Beziehung nichts zu tun."
+                }
+              ],
+              explanation: "Bei dieser Umsetzung liegt der Fremdschlüssel auf der Seite der Schülerausweise."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "Eine 1:1-Beziehung verbindet jeweils einen Datensatz mit genau einem anderen.",
+                "Wir setzen sie mithilfe eines Fremdschlüssels um.",
+                "Bei einer 1:1-Beziehung kann der Fremdschlüssel grundsätzlich in **einer der beiden** Tabellen stehen.",
+                "Der Fremdschlüssel muss auf eindeutige Zuordnungen beschränkt sein (`UNIQUE`).",
+                "`NOT NULL` kann sicherstellen, dass jeder Datensatz eine Zuordnung besitzt."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k5.8",
+          title: "5.8 1:n-Beziehungen umsetzen",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du lernst, wie eine 1:n-Beziehung mit SQL umgesetzt wird. \n\nDazu verknüpfst du die Tabellen `schueler` und `klassen`."
+            },
+            {
+              type: "theory",
+              title: "Unsere Beziehung: Klassen und Schüler",
+              text: "Eine Klasse besteht aus mehreren Schülern. Jeder Schüler gehört in unserem Modell jedoch nur zu einer Klasse.\n\nWir haben also folgende Situation:\n\n- Eine Klasse kann viele Schüler besitzen.\n- Ein Schüler gehört zu genau einer Klasse.\n\nDas ist eine typische **1:n-Beziehung**."
+            },
+            {
+              type: "text",
+              text: "**Beziehung:**\n\n`klassen` 1 ───── n `schueler`"
+            },
+            {
+              type: "theory",
+              title: "Wo speichern wir den Fremdschlüssel?",
+              text: "Bei einer 1:n-Beziehung wird der Fremdschlüssel **immer** auf der n-Seite gespeichert.\n\nIn unserem Beispiel ist das die Tabelle `schueler`, denn mehrere Schüler können derselben Klasse angehören.\n\nDort speichern wir das Attribut `klasse_id`. Es verweist auf die `id` der Tabelle `klassen`.\n\nSo können wir bei jedem Schüler erkennen, zu welcher Klasse er gehört."
+            },
+            {
+              type: "syntax",
+              title: "Eine 1:n-Beziehung erstellen",
+              text: "Die folgende vereinfachte Struktur zeigt, wie die Tabellen miteinander verbunden werden.",
+              code: "CREATE TABLE klassen (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL\n);\n\nCREATE TABLE schueler (\n  id INTEGER PRIMARY KEY,\n  vorname TEXT NOT NULL,\n  nachname TEXT NOT NULL,\n  klasse_id INTEGER,\n  FOREIGN KEY (klasse_id)\n    REFERENCES klassen(id)\n);",
+              note: "Der Fremdschlüssel `klasse_id` befindet sich in der Tabelle `schueler`, also auf der n-Seite der Beziehung."
+            },
+            {
+              type: "task",
+              title: "Unsere 1:n-Beziehung erstellen",
+              level: "Mittel",
+              text: "Arbeite in der online SQL IDE: `https://paulmassmann.github.io/sql-playground/`. \n\nDu musst keine Datenbank importieren. \n\nErstelle zwei Tabellen für ein vereinfachtes Schulbeispiel:\n\n**Tabelle `klassen`:**\n\n- `id`: INTEGER, Primärschlüssel\n- `name`: TEXT\n\n**Tabelle `schueler`:**\n\n- `id`: INTEGER, Primärschlüssel\n- `vorname`: TEXT\n- `nachname`: TEXT\n- `klasse_id`: INTEGER, Fremdschlüssel\n\nVerknüpfe `schueler.klasse_id` mit `klassen.id`.",
+              hint: "Erstelle zuerst die Tabelle `klassen`. Anschließend kannst du in der Tabelle `schueler` den Fremdschlüssel definieren.",
+              solution: "CREATE TABLE klassen (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL\n);" +
+                      "\n\n--------------------------"+
+                      "\n\nCREATE TABLE schueler (\n  id INTEGER PRIMARY KEY,\n  vorname TEXT NOT NULL,\n  nachname TEXT NOT NULL,\n  klasse_id INTEGER,\n  FOREIGN KEY (klasse_id)\n    REFERENCES klassen(id)\n);",
+              explain: "Die Tabelle `schueler` enthält den Fremdschlüssel `klasse_id`. \n\nEr verweist auf eine Klasse. \n\nMehrere Schüler können dieselbe `klasse_id` besitzen. \n\nDeshalb entsteht eine 1:n-Beziehung."
+            },
+            {
+              type: "quiz",
+              title: "Prüfe deine Umsetzung",
+              question: "In welcher Tabelle befindet sich bei einer 1:n-Beziehung zwischen Klassen und Schülern der Fremdschlüssel?",
+              options: [
+                {
+                  text: "klassen",
+                  correct: false,
+                  feedback: "Die Tabelle `klassen` befindet sich auf der 1-Seite."
+                },
+                {
+                  text: "schueler",
+                  correct: true,
+                  feedback: "Richtig! Der Fremdschlüssel liegt auf der n-Seite, also in `schueler`."
+                },
+                {
+                  text: "In einer zusätzlichen Beziehungstabelle",
+                  correct: false,
+                  feedback: "Eine zusätzliche Beziehungstabelle benötigen wir für diese 1:n-Beziehung nicht."
+                }
+              ],
+              explanation: "Bei einer 1:n-Beziehung wird der Fremdschlüssel auf der n-Seite gespeichert."
+            },
+            {
+              type: "task",
+              title: "Schüler einer Klasse zuordnen",
+              level: "Leicht",
+              text: "Füge zwei Schüler in deine Tabelle `schueler` ein.\n\nBeide Schüler sollen zur gleichen Klasse gehören.\n\nVerwende dafür die `klasse_id` der entsprechenden Klasse.",
+              hint: "Beide INSERT-Anweisungen müssen dieselbe vorhandene `klasse_id` verwenden.",
+              solution: "INSERT INTO schueler (vorname, nachname, klasse_id)\nVALUES ('Max', 'Mustermann', 1);\n\nINSERT INTO schueler (vorname, nachname, klasse_id)\nVALUES ('Anna', 'Musterfrau', 1);",
+              explain: "Beide Schüler erhalten dieselbe `klasse_id`. Dadurch werden sie derselben Klasse zugeordnet."
+            },
+            {
+              type: "quiz",
+              title: "Prüfe deine Zuordnung",
+              question: "Welche Aussage beschreibt deine beiden eingefügten Schüler richtig?",
+              options: [
+                {
+                  text: "Sie gehören zur gleichen Klasse.",
+                  correct: true,
+                  feedback: "Richtig! Beide Datensätze verwenden dieselbe `klasse_id`."
+                },
+                {
+                  text: "Sie gehören automatisch zu unterschiedlichen Klassen.",
+                  correct: false,
+                  feedback: "Die Zuordnung wird durch den Wert von `klasse_id` bestimmt."
+                },
+                {
+                  text: "Sie bilden eine n:m-Beziehung.",
+                  correct: false,
+                  feedback: "Mehrere Schüler derselben Klasse ergeben weiterhin eine 1:n-Beziehung."
+                }
+              ],
+              explanation: "Mehrere Schüler können auf denselben Klassendatensatz verweisen. Genau das beschreibt eine 1:n-Beziehung."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "Bei einer 1:n-Beziehung kann ein Datensatz mehreren Datensätzen zugeordnet sein.",
+                "Der Fremdschlüssel befindet sich auf der n-Seite.",
+                "In unserem Beispiel liegt `klasse_id` in der Tabelle `schueler`.",
+                "Mehrere Schüler können dieselbe `klasse_id` besitzen."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k5.9",
+          title: "5.9 n:m-Beziehungen umsetzen",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du lernst, wie eine n:m-Beziehung mithilfe einer zusätzlichen Beziehungstabelle umgesetzt wird. \n\nDazu verknüpfst du die Tabellen `lehrer`, `faecher` und `lehrer_faecher`."
+            },
+            {
+              type: "theory",
+              title: "Unsere Beziehung: Lehrer und Fächer",
+              text: "An unserer Schule unterrichtet ein Lehrer möglicherweise mehrere Fächer. Gleichzeitig wird ein Fach häufig von mehreren Lehrern unterrichtet.\n\nBeispielsweise:\n\n- Frau Müller unterrichtet Mathematik und Physik.\n- Herr Schmidt unterrichtet ebenfalls Mathematik.\n- Frau Müller und Herr Schmidt unterrichten also beide Mathematik.\n\nAuf beiden Seiten sind mehrere Zuordnungen möglich. Es handelt sich um eine n:m-Beziehung."
+            },
+            {
+              type: "text",
+              text: "**Beziehung:**\n\n`lehrer` n ───── m `faecher`"
+            },
+            {
+              type: "theory",
+              title: "Warum benötigen wir eine zusätzliche Tabelle?",
+              text: "Eine n:m-Beziehung können wir nicht einfach mit einem einzelnen Fremdschlüssel in einer der beiden Tabellen umsetzen.\n\nStattdessen erstellen wir eine zusätzliche Tabelle. Sie speichert, welche Datensätze miteinander verbunden sind.\n\nIn unserem Projekt heißt diese Tabelle `lehrer_faecher`.\n\nSie enthält zwei wichtige Attribute:\n\n- `lehrer_id`: Verweist auf einen Lehrer.\n- `fach_id`: Verweist auf ein Fach.\n\nJeder Datensatz dieser Tabelle beschreibt eine einzelne Zuordnung zwischen einem Lehrer und einem Fach."
+            },
+            {
+              type: "theory",
+              title: "Die Beziehungstabelle",
+              text: "Die zusätzliche Tabelle verbindet die beiden ursprünglichen Tabellen miteinander.\n\nAus der ursprünglichen n:m-Beziehung entstehen technisch zwei 1:n-Beziehungen:\n\n- Ein Lehrer kann mehrere Einträge in `lehrer_faecher` besitzen.\n- Ein Fach kann mehreren Einträgen in `lehrer_faecher` zugeordnet sein.\n\nDie Tabelle `lehrer_faecher` ist also die Verbindung zwischen Lehrern und Fächern."
+            },
+            {
+              type: "syntax",
+              title: "Eine n:m-Beziehung erstellen",
+              text: "Die folgende SQL-Struktur zeigt, wie wir die Beziehungstabelle erstellen.",
+              code: "CREATE TABLE lehrer_faecher (\n  lehrer_id INTEGER,\n  fach_id INTEGER,\n  PRIMARY KEY (lehrer_id, fach_id),\n  FOREIGN KEY (lehrer_id)\n    REFERENCES lehrer(id),\n  FOREIGN KEY (fach_id)\n    REFERENCES faecher(id)\n);",
+              note: "**Wichtig:**\n\n- Beide Attribute sind Fremdschlüssel.\n- Der zusammengesetzte Primärschlüssel verhindert doppelte Zuordnungen.\n- Jeder Datensatz beschreibt genau eine Verbindung zwischen einem Lehrer und einem Fach."
+            },
+            {
+              type: "task",
+              title: "Unsere n:m-Beziehung erstellen",
+              level: "Mittel",
+              text: "Arbeite in der online SQL IDE: `https://paulmassmann.github.io/sql-playground/`. \n\nImportiere die Datenbank `lehrer_faecher_beziehung.sqlite`, welche du im Ordner `**datenbanken**` findest. \n\nErstelle die zusätzliche Tabelle `lehrer_faecher`.\n\nSie soll folgende Attribute besitzen:\n\n- `lehrer_id`: INTEGER, Fremdschlüssel auf `lehrer.id`\n- `fach_id`: INTEGER, Fremdschlüssel auf `faecher.id`\n\nVerwende beide Attribute gemeinsam als Primärschlüssel.\n\nDie Tabellen `lehrer` und `faecher` existieren bereits.",
+              hint: "Du benötigst zwei Fremdschlüssel und einen zusammengesetzten Primärschlüssel. Dieser besteht aus beiden Attributen.",
+              solution: "CREATE TABLE lehrer_faecher (\n  lehrer_id INTEGER,\n  fach_id INTEGER,\n  PRIMARY KEY (lehrer_id, fach_id),\n  FOREIGN KEY (lehrer_id)\n    REFERENCES lehrer(id),\n  FOREIGN KEY (fach_id)\n    REFERENCES faecher(id)\n);",
+              explain: "Die Tabelle verbindet Lehrer und Fächer. Der zusammengesetzte Primärschlüssel sorgt dafür, dass dieselbe Kombination aus Lehrer und Fach nicht mehrfach gespeichert werden kann."
+            },
+            {
+              type: "quiz",
+              title: "Prüfe deine Umsetzung",
+              question: "Wie viele Fremdschlüssel enthält die Tabelle `lehrer_faecher`?",
+              options: [
+                {
+                  text: "Einen",
+                  correct: false,
+                  feedback: "Die Tabelle muss sowohl auf einen Lehrer als auch auf ein Fach verweisen."
+                },
+                {
+                  text: "Zwei",
+                  correct: true,
+                  feedback: "Richtig! `lehrer_id` und `fach_id` sind beide Fremdschlüssel."
+                },
+                {
+                  text: "Drei",
+                  correct: false,
+                  feedback: "Für die beiden Verbindungen werden genau zwei Fremdschlüssel benötigt."
+                }
+              ],
+              explanation: "Die Beziehungstabelle enthält einen Fremdschlüssel für jede der beiden ursprünglichen Tabellen."
+            },
+            {
+              type: "task",
+              title: "Lehrer und Fächer miteinander verbinden",
+              level: "Mittel",
+              text: "Füge in `lehrer_faecher` die zwei folgenden Zuordnungen ein.\n\nVerwende dafür den Befehl `INSERT INTO`.\n\n- Frau Johanna Beck unterrichtet Englisch.\n- Herr Luca Roth unterrichtet Physik.",
+              hint: "Verwende `INSERT INTO lehrer_faecher (lehrer_id, fach_id) VALUES (...);`. \n\nDu findest die den Lehrern und Fächern entsprechenden `ids` in den Tabellen `lehrer` und `faecher`.",
+              solution: "INSERT INTO lehrer_faecher (lehrer_id, fach_id)\nVALUES (1, 3);\n\nINSERT INTO lehrer_faecher (lehrer_id, fach_id)\nVALUES (2, 4);",
+              explain: "Frau Johanna Beck `(id = 1)` unterrichtet Englisch `(id = 3)`, also: `VALUES(1, 3)`. \n\n Herr Luca Roth `(id = 2)` unterrichtet Physik `(id = 4)`, also: `VALUES(1, 4)`."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "Eine n:m-Beziehung verbindet mehrere Datensätze auf beiden Seiten.",
+                "Für die Umsetzung benötigen wir eine zusätzliche Beziehungstabelle.",
+                "Die Beziehungstabelle enthält die Fremdschlüssel beider ursprünglichen Tabellen.",
+                "Ein zusammengesetzter Primärschlüssel kann doppelte Zuordnungen verhindern.",
+                "Aus einer n:m-Beziehung entstehen technisch zwei 1:n-Beziehungen."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k5.10",
+          title: "5.10 Tabellen zusammenführen (JOIN)",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du lernst die grundlegende Verwendung von `JOIN` kennen. \n\nDamit kannst du Informationen aus mehreren miteinander verbundenen Tabellen gemeinsam abfragen."
+            },
+            {
+              type: "theory",
+              title: "Warum benötigen wir JOIN?",
+              text: "Wir haben unsere Tabellen miteinander verbunden. \n\nDoch bisher liegen die Informationen weiterhin in getrennten Tabellen.\n\nWenn wir beispielsweise den Namen eines Schülers und den Namen seiner Klasse gemeinsam anzeigen möchten, müssen wir beide Tabellen miteinander verbinden.\n\nDafür verwenden wir den SQL-Befehl `JOIN`."
+            },
+            {
+              type: "theory",
+              title: "Was macht JOIN?",
+              text: "`JOIN` führt Datensätze aus mehreren Tabellen anhand einer passenden Verbindung zusammen.\n\nDafür vergleichen wir normalerweise den Primärschlüssel einer Tabelle mit dem dazugehörigen Fremdschlüssel einer anderen Tabelle.\n\nSo können wir Informationen aus verschiedenen Tabellen gemeinsam ausgeben."
+            },
+            {
+              type: "syntax",
+              title: "JOIN: Grundstruktur",
+              text: "Mit `JOIN` werden nur Datensätze ausgegeben, bei denen die Verknüpfungsbedingung erfüllt ist.",
+              code: "SELECT tabelle1.attribut1, tabelle2.attribut1,\nFROM tabelle1\nJOIN tabelle2\nON tabelle1.fremdschluessel = tabelle2.primaerschluessel;",
+              note: "**Aufbau:**\n\n- `SELECT`: Legt fest, welche Informationen ausgegeben werden.\n- `FROM`: Gibt die erste Tabelle an.\n- `JOIN`: Verknüpft eine weitere Tabelle.\n- `ON`: Legt fest, über welche Attribute die Tabellen verbunden werden."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Schüler und Klassen",
+              text: "Wir möchten nicht nur die Schülernamen anzeigen, sondern auch wissen, zu welcher Klasse sie gehören.\n\nDafür verbinden wir `schueler` und `klassen` über `klasse_id` und `id`.",
+              code: "SELECT schueler.vorname,\n       schueler.nachname,\n       klassen.name\nFROM schueler\nJOIN klassen\nON schueler.klasse_id = klassen.id;",
+              note: "Die Abfrage verbindet jeden Schüler mit seiner Klasse. Anschließend werden Vorname, Nachname und Klassenname gemeinsam ausgegeben."
+            },
+            {
+              type: "quiz",
+              title: "JOIN verstehen",
+              question: "Welche Aufgabe übernimmt das Schlüsselwort `ON` bei einem JOIN?",
+              options: [
+                {
+                  text: "Es legt fest, über welche Attribute die Tabellen miteinander verbunden werden.",
+                  correct: true,
+                  feedback: "Richtig! ON enthält die Verknüpfungsbedingung."
+                },
+                {
+                  text: "Es löscht alle Datensätze, die nicht übereinstimmen.",
+                  correct: false,
+                  feedback: "ON definiert die Verbindung. Es ist kein Löschbefehl."
+                },
+                {
+                  text: "Es erstellt eine neue Tabelle.",
+                  correct: false,
+                  feedback: "JOIN verbindet Datensätze für eine Abfrage. Es erstellt keine dauerhafte neue Tabelle."
+                }
+              ],
+              explanation: "Die ON-Bedingung legt fest, welche Werte der beiden Tabellen übereinstimmen müssen."
+            },
+            {
+              type: "task",
+              title: "Schüler und Schülerausweis gemeinsam anzeigen",
+              level: "Mittel",
+              text: "**Ziel:** Wir möchten die zwei Tabellen `schueler` und `schuelerausweise` miteinander verknüpfen." +
+                      "\n\n**Material:** Nutze die **online SQL IDE** (`https://paulmassmann.github.io/sql-playground/`) und importiere die DB `schule.sql` aus dem Ordner `**datenbanken**` " +
+                      "\n\n**Aufgabe:** Zeige die Attribute `vorname` und `nachname` aus der Tabelle `**schueler**` mit der entsprechenden `ausweisnummer` aus der Tabelle `**schuelerausweise**` an.",
+              hint: "Verwende `JOIN` und verknüpfe `schuelerausweise.schueler_id` mit `schueler.id`.",
+              solution: "SELECT schueler.vorname, schueler.nachname, schuelerausweise.ausweisnummer\n" +
+                      "FROM schuelerausweise\n" +
+                      "JOIN schueler\n" +
+                      "ON schuelerausweise.schueler_id = schueler.id;",
+              explain: "Die Tabellen werden über die Fremdschlüsselverbindung zusammengeführt. \n\nDadurch können wir die Schülernamen gemeinsam mit den jeweiligen Ausweisnummern ausgeben."
+            },
+            {
+              type: "quiz",
+              title: "Ausweisnummer einem Schüler zuordnen",
+              question: "Welche Ausweisnummer gehört dem Ausweis der Schülerin 'Sarah Schneider'?",
+              placeholder: "Deine Antwort ...",
+              accept: ["SA-2026-0005", "SA20260005"],
+              explanation: "Durch die Verknüpfung der Tabellen `schueler` und `schuelerausweise` können wir Ausweisnummern viel schneller den richtigen Schülern zuordnen."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "`JOIN` verbindet Datensätze aus mehreren Tabellen für eine gemeinsame Abfrage.",
+                "`ON` legt die Verknüpfungsbedingung fest.",
+                "Häufig vergleichen wir einen Primärschlüssel mit dem dazugehörigen Fremdschlüssel."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k5.11",
+          title: "5.11 Kapitelzusammenfassung",
+          blocks: [
+            {
+              type: "goal",
+              title: "Das Wichtigste auf einen Blick",
+              text: "In diesem Kapitel hast du gelernt, warum Beziehungen zwischen Tabellen notwendig sind, wie du Kardinalitäten bestimmst und wie du die verschiedenen Beziehungstypen mit SQL umsetzt.\n\nWiederhole die wichtigsten Grundlagen und überprüfe, ob du die Zusammenhänge verstanden hast."
+            },
+            {
+              type: "summary",
+              title: "Beziehungen und Kardinalitäten",
+              points: [
+                "**Beziehungen:** Verbinden zusammengehörige Datensätze aus unterschiedlichen Tabellen.",
+                "**Beziehungstypen:**",
+                "**1:1:** Ein Datensatz ist genau einem anderen Datensatz zugeordnet.",
+                "**1:n:** Ein Datensatz kann mehreren Datensätzen zugeordnet sein.",
+                "**n:m:** Mehrere Datensätze können mehreren anderen Datensätzen zugeordnet sein."
+              ]
+            },
+            {
+              type: "summary",
+              title: "Schlüssel und Umsetzung",
+              points: [
+                "**PRIMARY KEY:** Identifiziert einen Datensatz eindeutig.",
+                "**FOREIGN KEY:** Verweist auf einen Schlüssel einer anderen Tabelle.",
+                "**1:1:** Fremdschlüssel mit `UNIQUE` absichern.",
+                "**1:n:** Fremdschlüssel auf der n-Seite speichern.",
+                "**n:m:** Zusätzliche Beziehungstabelle mit zwei Fremdschlüsseln erstellen.",
+                "**JOIN:** Verbindet Datensätze für gemeinsame Abfragen."
+              ]
+            },
+            {
+              type: "quiz",
+              title: "Abschlussfrage 1",
+              question: "Welcher Beziehungstyp liegt vor, wenn eine Klasse mehrere Schüler besitzt, jeder Schüler aber nur zu einer Klasse gehört?",
+              options: [
+                {
+                  text: "1:1",
+                  correct: false,
+                  feedback: "Eine Klasse kann mehreren Schülern zugeordnet sein."
+                },
+                {
+                  text: "1:n",
+                  correct: true,
+                  feedback: "Richtig! Eine Klasse kann viele Schüler besitzen."
+                },
+                {
+                  text: "n:m",
+                  correct: false,
+                  feedback: "Ein Schüler gehört in unserem Modell nicht mehreren Klassen an."
+                }
+              ],
+              explanation: "Die Beziehung zwischen Klassen und Schülern ist eine 1:n-Beziehung."
+            },
+            {
+              type: "quiz",
+              title: "Abschlussfrage 2",
+              question: "Wo wird bei einer 1:n-Beziehung der Fremdschlüssel gespeichert?",
+              options: [
+                {
+                  text: "Auf der 1-Seite",
+                  correct: false,
+                  feedback: "Der Fremdschlüssel wird grundsätzlich auf der n-Seite gespeichert."
+                },
+                {
+                  text: "Immer in einer zusätzlichen Beziehungstabelle",
+                  correct: false,
+                  feedback: "Eine zusätzliche Beziehungstabelle ist typisch für n:m-Beziehungen."
+                },
+                {
+                  text: "Auf der n-Seite",
+                  correct: true,
+                  feedback: "Richtig! Dort können mehrere Datensätze auf denselben Datensatz der 1-Seite verweisen."
+                }
+              ],
+              explanation: "Bei einer 1:n-Beziehung befindet sich der Fremdschlüssel auf der n-Seite."
+            },
+            {
+              type: "quiz",
+              title: "Abschlussfrage 3",
+              question: "Warum benötigen wir bei einer n:m-Beziehung eine zusätzliche Tabelle?",
+              options: [
+                {
+                  text: "Weil wir damit die Zuordnungen zwischen beiden Tabellen speichern können.",
+                  correct: true,
+                  feedback: "Richtig! Jeder Datensatz der Beziehungstabelle beschreibt eine Verbindung zwischen zwei Datensätzen."
+                },
+                {
+                  text: "Damit wir die ursprünglichen Tabellen löschen können.",
+                  correct: false,
+                  feedback: "Die ursprünglichen Tabellen bleiben bestehen."
+                },
+                {
+                  text: "Damit jede Tabelle nur noch einen Datensatz enthält.",
+                  correct: false,
+                  feedback: "Die Anzahl der Datensätze wird dadurch nicht begrenzt."
+                }
+              ],
+              explanation: "Die Beziehungstabelle speichert die einzelnen Zuordnungen und enthält dafür die Fremdschlüssel beider Tabellen."
+            },
+            {
+              type: "note",
+              text: "**Geschafft!**\n\nDu weißt jetzt, wie Tabellen miteinander verbunden werden und wie du Beziehungen in einer relationalen Datenbank umsetzt.\n\nDu kannst 1:1-, 1:n- und n:m-Beziehungen unterscheiden, passende Fremdschlüssel festlegen und mit `JOIN` Informationen aus mehreren Tabellen gemeinsam abfragen.\n\nDamit hast du einen wichtigen Schritt zum Verständnis relationaler Datenbanken geschafft."
+            }
+          ]
+        }
       ]
     },
     {
       title: "6. Redundanzen und Anomalien",
       subs: [
-        { id: "k6.1", title: "6.1 Warum keine große Tabelle?", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k6.2", title: "6.2 Redundanzen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k6.3", title: "6.3 Anomalien", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k6.4", title: "6.4 Einfügeanomalien", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k6.5", title: "6.5 Änderungsanomalien", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k6.6", title: "6.6 Löschanomalien", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k6.7", title: "6.7 Redundanzen vermeiden", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k6.8", title: "6.8 Kapitelzusammenfassung", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] }
+        {
+          id: "k6.1",
+          title: "6.1 Warum keine einzige große Tabelle?",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du verstehst, warum es problematisch sein kann, alle Informationen einer Datenbank in einer einzigen großen Tabelle zu speichern.\n\nDu lernst, welche Schwierigkeiten dadurch entstehen können."
+            },
+            {
+              type: "theory",
+              title: "Eine einzige große Tabelle?",
+              text: "Stellen wir uns vor, wir würden alle Informationen unserer Schuldatenbank in einer einzigen Tabelle speichern.\n\nDarin würden wir beispielsweise sowohl Schüler als auch ihre Klassen speichern. Jeder Datensatz müsste dann neben den Schülerdaten auch den Namen seiner Klasse enthalten.\n\nEine solche Tabelle könnte folgendermaßen aussehen:"
+            },
+            {
+              type: "text",
+              text: "**| schueler_id | vorname | nachname | klasse_id | klassenname |**\n\n| 1 | Max | Mustermann | 1 | 10a |\n\n| 2 | Anna | Musterfrau | 1 | 10a |\n\n| 4 | Lisa | Schmidt | 2 | 10b |"
+            },
+            {
+              type: "theory",
+              title: "Wo liegt das Problem?",
+              text: "Auf den ersten Blick scheint diese Tabelle praktisch zu sein: Alle Informationen befinden sich an einem Ort.\n\nDoch betrachten wir die Daten genauer:\n\n- Der Klassenname `10a` wird bei jedem Schüler dieser Klasse erneut gespeichert.\n- Auch die Klassen-ID wird mehrfach wiederholt.\n- Ändert sich der Name einer Klasse, müssen wir mehrere Datensätze anpassen.\n\nJe größer unsere Datenbank wird, desto häufiger wiederholen sich solche Informationen.\n\nDadurch entstehen unnötige Wiederholungen und mögliche Fehler."
+            },
+            {
+              type: "quiz",
+              title: "Wissen überprüfen",
+              question: "Warum kann eine einzige große Tabelle problematisch sein?",
+              options: [
+                {
+                  text: "Weil Informationen mehrfach gespeichert werden und dadurch Fehler entstehen können.",
+                  correct: true,
+                  feedback: "Richtig! Dieselben Informationen müssen möglicherweise in mehreren Datensätzen wiederholt werden."
+                },
+                {
+                  text: "Weil eine Tabelle grundsätzlich nur wenige Datensätze speichern kann.",
+                  correct: false,
+                  feedback: "Eine Tabelle kann sehr viele Datensätze enthalten. Das eigentliche Problem sind die wiederholten Informationen."
+                },
+                {
+                  text: "Weil Tabellen keine unterschiedlichen Datentypen enthalten dürfen.",
+                  correct: false,
+                  feedback: "Eine Tabelle kann unterschiedliche Datentypen enthalten. Das ist kein Problem einer großen Tabelle."
+                }
+              ],
+              explanation: "Eine große Tabelle kann dazu führen, dass dieselben Informationen mehrfach gespeichert und bei Änderungen leicht widersprüchlich werden."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "In einer einzigen großen Tabelle können Informationen unnötig oft wiederholt werden.",
+                "Änderungen müssen möglicherweise an mehreren Stellen vorgenommen werden.",
+                "Dadurch können Fehler und widersprüchliche Angaben entstehen.",
+                "Diese Probleme werden in den nächsten Unterkapiteln genauer betrachtet."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k6.2",
+          title: "6.2 Redundanzen",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du verstehst, was Redundanzen in einer Datenbank sind und kannst unnötige Wiederholungen von Informationen erkennen."
+            },
+            {
+              type: "theory",
+              title: "Was sind Redundanzen?",
+              text: "Eine **Redundanz** liegt vor, wenn dieselbe Information mehrfach in einer Datenbank gespeichert wird.\n\nBetrachten wir erneut unsere große Schultabelle:\n\n**| schueler_id | vorname | klasse_id | klassenname |**\n\n| 1 | Max | 1 | 10a |\n\n| 2 | Anna | 1 | 10a |\n\n| 3 | Tim | 2 | 10b |\n\nDer Klassenname `10a` wird bei Max und Anna jeweils erneut gespeichert.\n\nDie Information über den Namen der Klasse ist also **redundant** vorhanden."
+            },
+            {
+              type: "theory",
+              title: "Warum sind Redundanzen problematisch?",
+              text: "Wiederholte Informationen benötigen nicht nur zusätzlichen Speicherplatz. Sie können auch zu Problemen bei der Verwaltung unserer Daten führen.\n\nStellen wir uns vor, die Klasse `10a` wird in `10c` umbenannt.\n\nWir müssen nun jeden Datensatz ändern, in dem der alte Klassenname gespeichert ist.\n\nVergessen wir einen Datensatz, entstehen unterschiedliche Angaben zur gleichen Klasse.\n\n**Merke:** Je häufiger eine Information gespeichert wird, desto mehr Stellen müssen wir bei einer Änderung berücksichtigen."
+            },
+            {
+              type: "quiz",
+              title: "Redundanzen erkennen",
+              question: "In einer Tabelle steht bei zehn verschiedenen Schülern jeweils der Klassenname `10a`. \n\nWas ist daran redundant?",
+              options: [
+                {
+                  text: "Jeder Schüler besitzt eine eigene Schüler-ID.",
+                  correct: false,
+                  feedback: "Die Schüler-ID ist notwendig, um jeden Schüler eindeutig zu identifizieren."
+                },
+                {
+                  text: "Die Tabelle enthält unterschiedliche Klassennamen.",
+                  correct: false,
+                  feedback: "Unterschiedliche Klassennamen sind keine Redundanz."
+                },
+                {
+                  text: "Der Klassenname wird mehrfach gespeichert.",
+                  correct: true,
+                  feedback: "Richtig! Die gleiche Information wird in mehreren Datensätzen wiederholt."
+                }
+              ],
+              explanation: "Redundanzen entstehen, wenn dieselbe Information unnötig mehrfach gespeichert wird."
+            },
+            {
+              type: "note",
+              text: "**Merke:** \n\nRedundanzen sind unnötige Wiederholungen derselben Informationen in einer Datenbank. \n\nSie erschweren die Verwaltung und können zu widersprüchlichen Daten führen."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "Eine Redundanz ist eine mehrfach gespeicherte Information.",
+                "Beispiel: Der Name einer Klasse wird bei jedem Schüler erneut gespeichert.",
+                "Redundanzen benötigen zusätzlichen Speicherplatz.",
+                "Sie können zu widersprüchlichen Angaben und Problemen bei Änderungen führen."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k6.3",
+          title: "6.3 Anomalien",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du lernst, was Anomalien in einer Datenbank sind und welche drei grundlegenden Arten es gibt."
+            },
+            {
+              type: "theory",
+              title: "Was sind Anomalien?",
+              text: "Durch unnötige Wiederholungen von Informationen können bei der Verwaltung einer Datenbank verschiedene Probleme entstehen.\n\nSolche Probleme werden als **Anomalien** bezeichnet.\n\nSie treten beispielsweise auf, wenn wir Datensätze einfügen, verändern oder löschen.\n\nDabei unterscheiden wir drei grundlegende Arten:"
+            },
+            {
+              type: "text",
+              text: "**Die drei Arten von Anomalien:**\n\n- **Einfügeanomalie:** Neue Informationen können nicht unabhängig gespeichert werden.\n- **Änderungsanomalie:** Eine Information muss an mehreren Stellen geändert werden.\n- **Löschanomalie:** Beim Löschen eines Datensatzes gehen unbeabsichtigt weitere Informationen verloren."
+            },
+            {
+              type: "deepen",
+              title: "Wie entstehen diese Probleme?",
+              text: "Betrachten wir unsere große Schultabelle mit Schülern und Klassen.\n\nIn dieser Tabelle werden Informationen über Schüler und Klassen gemeinsam gespeichert.\n\nDadurch sind beide Arten von Informationen voneinander abhängig:\n\n- Möchten wir eine neue Klasse speichern, benötigen wir möglicherweise auch einen Schülerdatensatz.\n- Ändert sich ein Klassenname, müssen wir mehrere Schülerdatensätze anpassen.\n- Löschen wir den letzten Schüler einer Klasse, kann dabei auch die Information über diese Klasse verloren gehen.\n\nDiese drei Situationen zeigen die grundlegenden Anomalien."
+            },
+            {
+              type: "quiz",
+              title: "Welche Anomalie ist gemeint?",
+              question: "Eine Klasse wird umbenannt. Dabei muss der Klassenname in mehreren Schülerdatensätzen angepasst werden. Um welche Anomalie handelt es sich?",
+              options: [
+                {
+                  text: "Einfügeanomalie",
+                  correct: false,
+                  feedback: "Hier geht es nicht um das Einfügen neuer Informationen."
+                },
+                {
+                  text: "Änderungsanomalie",
+                  correct: true,
+                  feedback: "Richtig! Dieselbe Information muss an mehreren Stellen geändert werden."
+                },
+                {
+                  text: "Löschanomalie",
+                  correct: false,
+                  feedback: "Es wird kein Datensatz gelöscht."
+                }
+              ],
+              explanation: "Eine Änderungsanomalie entsteht, wenn dieselbe Information an mehreren Stellen angepasst werden muss."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "Anomalien sind Probleme, die bei der Verwaltung von Daten entstehen können.",
+                "Sie werden häufig durch redundante Informationen begünstigt.",
+                "Wir unterscheiden Einfüge-, Änderungs- und Löschanomalien.",
+                "Die drei Arten betreffen das Einfügen, Ändern und Löschen von Datensätzen."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k6.4",
+          title: "6.4 Einfügeanomalien",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du verstehst, wie eine Einfügeanomalie entsteht und kannst ein entsprechendes Beispiel aus unserer Schuldatenbank erklären."
+            },
+            {
+              type: "theory",
+              title: "Was ist eine Einfügeanomalie?",
+              text: "Eine **Einfügeanomalie** entsteht, wenn wir bestimmte Informationen nicht unabhängig speichern können, weil sie in einer Tabelle mit anderen Informationen verbunden sind.\n\nWir können also eine Information nur dann einfügen, wenn gleichzeitig weitere Informationen vorhanden sind, die wir eigentlich noch gar nicht speichern möchten."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Eine neue Klasse einfügen",
+              text: "Stellen wir uns vor, unsere große Schultabelle enthält nur Informationen über Schüler und ihre Klassen.\n\nWir möchten nun eine neue Klasse `10c` in der Datenbank speichern.\n\nAllerdings enthält unsere Tabelle auch die Schülerdaten. Die `schueler_id` ist der Primärschlüssel und muss eindeutig sein.\n\nDa es in der neuen Klasse noch keine Schüler gibt, können wir keinen passenden Schülerdatensatz einfügen.\n\nWir können die neue Klasse also nicht unabhängig speichern.\n\nDas ist eine **Einfügeanomalie**."
+            },
+            {
+              type: "text",
+              text: "**Das Problem:**\n\nWir möchten eine neue Klasse speichern, müssen dafür aber gleichzeitig einen Schülerdatensatz anlegen. \n\nDie Informationen über Klasse und Schüler sind unnötig voneinander abhängig."
+            },
+            {
+              type: "quiz",
+              title: "Einfügeanomalien erkennen",
+              question: "Wir möchten ein neues Fach in unserer großen Schultabelle speichern. Allerdings können wir einen Datensatz nur anlegen, wenn gleichzeitig ein Schüler mit diesem Fach eingetragen wird. Welche Anomalie liegt vor?",
+              options: [
+                {
+                  text: "Einfügeanomalie",
+                  correct: true,
+                  feedback: "Richtig! Die Information über das neue Fach kann nicht unabhängig gespeichert werden."
+                },
+                {
+                  text: "Änderungsanomalie",
+                  correct: false,
+                  feedback: "Es wird keine bereits gespeicherte Information geändert."
+                },
+                {
+                  text: "Löschanomalie",
+                  correct: false,
+                  feedback: "Es wird kein Datensatz gelöscht."
+                }
+              ],
+              explanation: "Eine Einfügeanomalie liegt vor, wenn neue Informationen nicht unabhängig von anderen Informationen gespeichert werden können."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "Eine Einfügeanomalie betrifft das Speichern neuer Informationen.",
+                "Bestimmte Informationen können nicht unabhängig eingefügt werden.",
+                "Beispiel: Eine neue Klasse kann erst gespeichert werden, wenn auch ein Schülerdatensatz vorhanden ist."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k6.5",
+          title: "6.5 Änderungsanomalien",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du verstehst, wie eine Änderungsanomalie entsteht und kannst erklären, warum redundante Informationen bei Änderungen problematisch sind."
+            },
+            {
+              type: "theory",
+              title: "Was ist eine Änderungsanomalie?",
+              text: "Eine **Änderungsanomalie** entsteht, wenn dieselbe Information mehrfach in einer Tabelle gespeichert ist und deshalb an mehreren Stellen geändert werden muss.\n\nWird eine dieser Stellen vergessen, können unterschiedliche Angaben zur gleichen Information entstehen."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Eine Klasse umbenennen",
+              text: "Betrachten wir erneut unsere große Schultabelle:\n\n**| schueler_id | vorname | klasse_id | klassenname |**\n\n| 1 | Max | 1 | 10a |\n\n| 2 | Anna | 1 | 10a |\n\n| 3 | Tim | 1 | 10a |\n\nDie Klasse `10a` soll in `10c` umbenannt werden.\n\nDafür müssen wir den Namen **in jedem Datensatz ändern**, der zu dieser Klasse gehört.\n\nVergessen wir beispielsweise den Datensatz von Anna, entsteht folgendes Problem:\n\n**| schueler_id | vorname | klasse_id | klassenname |**\n\n| 1 | Max | 1 | 10c |\n\n| 2 | Anna | 1 | 10a |\n\n| 3 | Tim | 1 | 10c |\n\nJetzt existieren zwei unterschiedliche Namen für dieselbe Klasse.\n\nDas ist eine **Änderungsanomalie**."
+            },
+            {
+              type: "quiz",
+              title: "Änderungsanomalien erkennen",
+              question: "Der Name einer Klasse wird in einer Tabelle bei mehreren Schülern gespeichert. Bei einer Umbenennung wird versehentlich nur ein Teil der Datensätze angepasst. Was kann passieren?",
+              options: [
+                {
+                  text: "Die Datenbank erstellt automatisch eine neue Klasse.",
+                  correct: false,
+                  feedback: "Eine Änderung eines Wertes erstellt nicht automatisch einen neuen Datensatz."
+                },
+                {
+                  text: "Es entstehen unterschiedliche Angaben zur gleichen Klasse.",
+                  correct: true,
+                  feedback: "Richtig! Die Datenbank enthält nun widersprüchliche Informationen."
+                },
+                {
+                  text: "Alle Schüler erhalten automatisch eine neue ID.",
+                  correct: false,
+                  feedback: "Die IDs der Schüler werden durch die Änderung des Klassennamens nicht verändert."
+                }
+              ],
+              explanation: "Wenn redundante Informationen nicht überall gleich geändert werden, können widersprüchliche Daten entstehen."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "Eine Änderungsanomalie betrifft das Ändern gespeicherter Informationen.",
+                "Dieselbe Information muss möglicherweise in mehreren Datensätzen angepasst werden.",
+                "Werden nicht alle Stellen geändert, entstehen widersprüchliche Angaben.",
+                "Beispiel: Eine Klasse besitzt nach einer Umbenennung unterschiedliche Namen in verschiedenen Schülerdatensätzen."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k6.6",
+          title: "6.6 Löschanomalien",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du verstehst, wie eine Löschanomalie entsteht und warum beim Löschen eines Datensatzes unbeabsichtigt weitere Informationen verloren gehen können."
+            },
+            {
+              type: "theory",
+              title: "Was ist eine Löschanomalie?",
+              text: "Eine **Löschanomalie** entsteht, wenn wir beim Löschen eines Datensatzes unbeabsichtigt weitere Informationen verlieren.\n\nDas passiert, wenn unterschiedliche Informationen gemeinsam in einem Datensatz gespeichert sind und es keine andere Stelle gibt, an der wir die zusätzlichen Informationen behalten."
+            },
+            {
+              type: "deepen",
+              title: "Beispiel: Den letzten Schüler einer Klasse löschen",
+              text: "Stellen wir uns vor, unsere große Schultabelle enthält folgende Datensätze:\n\n**| schueler_id | vorname | klasse_id | klassenname |**\n\n| 1 | Max | 1 | 10a |\n\n| 2 | Anna | 1 | 10a |\n\n| 3 | Tim | 2 | 10b |\n\nTim ist der einzige Schüler der Klasse `10b`.\n\nNun löschen wir seinen Datensatz, weil er die Schule verlässt.\n\nDabei verschwindet nicht nur die Information über Tim. Auch die einzige gespeicherte Information über die Klasse `10b` geht verloren.\n\nWir wollten also einen Schüler löschen, verlieren dabei aber zusätzlich die Informationen über seine Klasse.\n\nDas ist eine **Löschanomalie**."
+            },
+            {
+              type: "quiz",
+              title: "Löschanomalien erkennen",
+              question: "In einer großen Tabelle ist ein Fach nur bei einem einzigen Schüler gespeichert. Wird dieser Schüler gelöscht, verschwindet auch die einzige Information über das Fach. Welche Anomalie liegt vor?",
+              options: [
+                {
+                  text: "Einfügeanomalie",
+                  correct: false,
+                  feedback: "Es wird keine neue Information eingefügt."
+                },
+                {
+                  text: "Änderungsanomalie",
+                  correct: false,
+                  feedback: "Es wird keine bestehende Information geändert."
+                },
+                {
+                  text: "Löschanomalie",
+                  correct: true,
+                  feedback: "Richtig! Beim Löschen eines Datensatzes geht unbeabsichtigt eine weitere Information verloren."
+                }
+              ],
+              explanation: "Eine Löschanomalie entsteht, wenn beim Löschen eines Datensatzes zusätzliche Informationen verloren gehen, die eigentlich erhalten bleiben sollten."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "Eine Löschanomalie betrifft das Löschen von Datensätzen.",
+                "Dabei können unbeabsichtigt weitere Informationen verloren gehen.",
+                "Beispiel: Wird der einzige Schüler einer Klasse gelöscht, verschwindet auch die Information über diese Klasse."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k6.7",
+          title: "6.7 Redundanzen vermeiden",
+          blocks: [
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du lernst, wie wir Redundanzen und die daraus entstehenden Anomalien vermeiden können.\n\nDazu teilst du Informationen sinnvoll auf mehrere Tabellen auf und verbindest diese mithilfe von Schlüsseln."
+            },
+            {
+              type: "theory",
+              title: "Informationen sinnvoll aufteilen",
+              text: "Wir haben gesehen, dass eine einzige große Tabelle zu unnötigen Wiederholungen und verschiedenen Anomalien führen kann.\n\nDie Lösung besteht darin, Informationen thematisch auf mehrere Tabellen aufzuteilen.\n\nStatt Schüler- und Klasseninformationen gemeinsam zu speichern, verwenden wir zwei getrennte Tabellen:\n\n- `schueler`: Speichert die Informationen über einzelne Schüler.\n- `klassen`: Speichert die Informationen über einzelne Klassen.\n\nJede Information wird dadurch an einer passenden Stelle gespeichert."
+            },
+            {
+              type: "deepen",
+              title: "Unsere Schuldatenbank",
+              text: "Wir teilen unsere große Tabelle in zwei Tabellen auf.\n\n**Tabelle `klassen`:**\n\n**| id | name |**\n\n| 1 | 10a |\n\n| 2 | 10b |\n\n**Tabelle `schueler`:**\n\n**| id | vorname | klasse_id |**\n\n| 1 | Max | 1 |\n\n| 2 | Anna | 1 |\n\n| 3 | Tim | 2 |\n\nDie Informationen über eine Klasse werden jetzt nur noch einmal in der Tabelle `klassen` gespeichert.\n\nIn der Tabelle `schueler` steht lediglich die `klasse_id`, die auf die passende Klasse verweist."
+            },
+            {
+              type: "theory",
+              title: "Primär- und Fremdschlüssel verbinden die Tabellen",
+              text: "Damit wir trotz der getrennten Speicherung erkennen können, welcher Schüler zu welcher Klasse gehört, benötigen wir eine Beziehung.\n\nDafür verwenden wir einen Primär- und einen Fremdschlüssel:\n\n- `klassen.id` ist der **Primärschlüssel** und identifiziert jede Klasse eindeutig.\n- `schueler.klasse_id` ist der **Fremdschlüssel** und verweist auf die passende Klasse.\n\nSo bleiben die Informationen getrennt, können aber weiterhin gemeinsam verwendet werden."
+            },
+            {
+              type: "syntax",
+              title: "Getrennte Tabellen erstellen",
+              text: "Mit SQL können wir die beiden Tabellen folgendermaßen erstellen:",
+              code: "CREATE TABLE klassen (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL\n);\n\nCREATE TABLE schueler (\n  id INTEGER PRIMARY KEY,\n  vorname TEXT NOT NULL,\n  klasse_id INTEGER,\n  FOREIGN KEY (klasse_id)\n    REFERENCES klassen(id)\n);",
+              note: "**Wichtig:**\n\n- Die Klasseninformationen werden nur in `klassen` gespeichert.\n- Die Tabelle `schueler` enthält den Fremdschlüssel `klasse_id`.\n- Mehrere Schüler können auf dieselbe Klasse verweisen.\n\nDadurch müssen wir den Namen einer Klasse nur noch an einer Stelle ändern."
+            },
+            {
+              type: "quiz",
+              title: "Redundanzen vermeiden",
+              question: "Wo sollte der Name einer Klasse gespeichert werden, wenn mehrere Schüler derselben Klasse angehören?",
+              options: [
+                {
+                  text: "Einmal in der Tabelle klassen",
+                  correct: true,
+                  feedback: "Richtig! Die Klasseninformationen werden zentral gespeichert. Schüler verweisen über den Fremdschlüssel auf ihre Klasse."
+                },
+                {
+                  text: "Bei jedem Schüler erneut in der Tabelle schueler",
+                  correct: false,
+                  feedback: "Dadurch würde derselbe Klassenname unnötig oft gespeichert werden."
+                },
+                {
+                  text: "In jeder Tabelle der Datenbank",
+                  correct: false,
+                  feedback: "Informationen sollten dort gespeichert werden, wo sie inhaltlich hingehören."
+                }
+              ],
+              explanation: "Wir speichern jede Information möglichst an einer passenden Stelle und verbinden die Tabellen mithilfe von Primär- und Fremdschlüsseln."
+            },
+            {
+              type: "task",
+              title: "Eine große Tabelle aufteilen",
+              level: "Mittel",
+              text: "**Ziel:** Wir möchten die Datenbank eines Onlineshops verbessern.\n\n" +
+                      "**Material:** Importiere die Datenbank `onlineshop.sqlite` aus dem Ordner `**datenbanken**`. Arbeite in der online SQL IDE: `https://paulmassmann.github.io/sql-playground/`" +
+                    "**Aufgabe:** In der Datenbank existiert aktuell nur die Tabelle `bestellungen`. \n\n- Überlege dir, welche Probleme durch diese große Tabelle entstehen können. \n\n- Überlege dir, wie man die Tabelle in Themenbereiche unterteilen kann, sodass die gefundenen Probleme nicht mehr entsehen können. \n\n- Erstelle passende Tabellen, welche die große Tabelle in kleinere Tabellen zerlegen. Denke auch daran, Beziehungen zwischen den einzelnen Tabellen zu implementieren.",
+              hint: "Drei Tabellen wie `kunden`, `produkte` und `kaufvorgaenge` lösen das Problem redundanter Daten und entstehenden Anomalien.",
+              solution: "-- Kundentabelle\n" +
+                      "CREATE TABLE kunden (\n" +
+                      "    kunden_id INTEGER PRIMARY KEY,\n" +
+                      "    kundenname VARCHAR(100),\n" +
+                      "    kunden_email VARCHAR(100)\n" +
+                      ");\n" +
+                      "\n" +
+                      "-- Produkttabelle\n" +
+                      "CREATE TABLE produkte (\n" +
+                      "    produkt_id INTEGER PRIMARY KEY,\n" +
+                      "    produktname VARCHAR(100),\n" +
+                      "    produktpreis DECIMAL(10, 2)\n" +
+                      ");\n" +
+                      "\n" +
+                      "-- Bestelltabelle\n" +
+                      "CREATE TABLE kaufvorgaenge (\n" +
+                      "    kaufvorgang_id INTEGER PRIMARY KEY,\n" +
+                      "    kunden_id INTEGER,\n" +
+                      "    produkt_id INTEGER,\n" +
+                      "    bestelldatum DATE,\n" +
+                      "\n" +
+                      "    FOREIGN KEY (kunden_id) REFERENCES kunden(kunden_id),\n" +
+                      "    FOREIGN KEY (produkt_id) REFERENCES produkte(produkt_id)\n" +
+                      ");",
+              explain: "Durch die Unterteilung der Tabelle `bestellungen` in 3 kleinere Tabellen `kunden`, `produkte` und `kaufvorgaenge` können **Redundanzen und Anomalien** vermieden werden."
+            },
+            {
+              type: "summary",
+              title: "Zusammenfassung",
+              points: [
+                "Wir teilen große Tabellen in mehrere thematisch passende Tabellen auf.",
+                "Jede Information wird möglichst nur an einer passenden Stelle gespeichert.",
+                "Primärschlüssel identifizieren Datensätze eindeutig.",
+                "Fremdschlüssel verbinden zusammengehörige Datensätze.",
+                "Dadurch vermeiden wir unnötige Wiederholungen und reduzieren das Risiko von Anomalien."
+              ]
+            }
+          ]
+        },
+        {
+          id: "k6.8",
+          title: "6.8 Kapitelzusammenfassung",
+          blocks: [
+            {
+              type: "goal",
+              title: "Das Wichtigste auf einen Blick",
+              text: "In diesem Kapitel hast du gelernt, warum eine einzige große Tabelle problematisch sein kann und wie Redundanzen und Anomalien entstehen.\n\nWiederhole die wichtigsten Grundlagen und überprüfe, ob du die drei Arten von Anomalien unterscheiden kannst."
+            },
+            {
+              type: "summary",
+              title: "Redundanzen",
+              points: [
+                "**Redundanzen:** Dieselben Informationen werden unnötig mehrfach gespeichert.",
+                "Sie benötigen zusätzlichen Speicherplatz und erschweren Änderungen.",
+                "Werden nicht alle Wiederholungen angepasst, können widersprüchliche Daten entstehen."
+              ]
+            },
+            {
+              type: "summary",
+              title: "Die drei Anomalien",
+              points: [
+                "**Einfügeanomalie:** Neue Informationen können nicht unabhängig gespeichert werden.",
+                "**Änderungsanomalie:** Dieselbe Information muss an mehreren Stellen geändert werden.",
+                "**Löschanomalie:** Beim Löschen eines Datensatzes gehen unbeabsichtigt weitere Informationen verloren."
+              ]
+            },
+            {
+              type: "summary",
+              title: "Redundanzen vermeiden",
+              points: [
+                "Wir teilen große Tabellen in mehrere thematisch passende Tabellen auf.",
+                "Informationen werden möglichst nur an einer passenden Stelle gespeichert.",
+                "`PRIMARY KEY` identifiziert Datensätze eindeutig.",
+                "`FOREIGN KEY` verbindet zusammengehörige Datensätze aus unterschiedlichen Tabellen."
+              ]
+            },
+            {
+              type: "quiz",
+              title: "Abschlussfrage 1: Redundanzen",
+              question: "Was versteht man unter einer Redundanz in einer Datenbank?",
+              options: [
+                {
+                  text: "Ein Datensatz besitzt einen Primärschlüssel.",
+                  correct: false,
+                  feedback: "Ein Primärschlüssel dient dazu, Datensätze eindeutig zu identifizieren."
+                },
+                {
+                  text: "Eine Information wird unnötig mehrfach gespeichert.",
+                  correct: true,
+                  feedback: "Richtig! Eine Redundanz ist eine wiederholt gespeicherte Information."
+                },
+                {
+                  text: "Zwei Tabellen werden miteinander verbunden.",
+                  correct: false,
+                  feedback: "Das beschreibt eine Beziehung zwischen Tabellen."
+                }
+              ],
+              explanation: "Redundanzen sind unnötige Wiederholungen derselben Informationen."
+            },
+            {
+              type: "quiz",
+              title: "Abschlussfrage 2: Einfügeanomalien",
+              question: "Eine neue Klasse kann in einer großen Schultabelle nur gespeichert werden, wenn gleichzeitig ein Schülerdatensatz angelegt wird. Welche Anomalie liegt vor?",
+              options: [
+                {
+                  text: "Einfügeanomalie",
+                  correct: true,
+                  feedback: "Richtig! Die neue Klasse kann nicht unabhängig eingefügt werden."
+                },
+                {
+                  text: "Änderungsanomalie",
+                  correct: false,
+                  feedback: "Es wird keine bereits gespeicherte Information geändert."
+                },
+                {
+                  text: "Löschanomalie",
+                  correct: false,
+                  feedback: "Es wird kein Datensatz gelöscht."
+                }
+              ],
+              explanation: "Eine Einfügeanomalie entsteht, wenn neue Informationen nicht unabhängig von anderen Informationen gespeichert werden können."
+            },
+            {
+              type: "quiz",
+              title: "Abschlussfrage 3: Änderungsanomalien",
+              question: "Der Name einer Klasse wird bei mehreren Schülern gespeichert. Bei einer Umbenennung wird nur ein Teil der Datensätze angepasst. Welche Anomalie entsteht?",
+              options: [
+                {
+                  text: "Einfügeanomalie",
+                  correct: false,
+                  feedback: "Hier wird keine neue Information eingefügt."
+                },
+                {
+                  text: "Änderungsanomalie",
+                  correct: true,
+                  feedback: "Richtig! Die mehrfach gespeicherte Information wurde nicht überall angepasst."
+                },
+                {
+                  text: "Löschanomalie",
+                  correct: false,
+                  feedback: "Hier wurde kein Datensatz gelöscht."
+                }
+              ],
+              explanation: "Wenn dieselbe Information mehrfach gespeichert wird, müssen bei einer Änderung alle entsprechenden Stellen angepasst werden."
+            },
+            {
+              type: "quiz",
+              title: "Abschlussfrage 4: Löschanomalien",
+              question: "Beim Löschen des einzigen Schülers einer Klasse verschwindet gleichzeitig die einzige gespeicherte Information über diese Klasse. Welche Anomalie liegt vor?",
+              options: [
+                {
+                  text: "Einfügeanomalie",
+                  correct: false,
+                  feedback: "Es wird keine neue Information eingefügt."
+                },
+                {
+                  text: "Änderungsanomalie",
+                  correct: false,
+                  feedback: "Es wird keine bestehende Information geändert."
+                },
+                {
+                  text: "Löschanomalie",
+                  correct: true,
+                  feedback: "Richtig! Beim Löschen des Schülers geht zusätzlich die Information über seine Klasse verloren."
+                }
+              ],
+              explanation: "Eine Löschanomalie entsteht, wenn beim Löschen eines Datensatzes unbeabsichtigt weitere Informationen verloren gehen."
+            },
+            {
+              type: "quiz",
+              title: "Abschlussfrage 5: Redundanzen vermeiden",
+              question: "Wie können wir unnötige Wiederholungen von Informationen in unserer Schuldatenbank vermeiden?",
+              options: [
+                {
+                  text: "Alle Informationen weiterhin in einer einzigen Tabelle speichern.",
+                  correct: false,
+                  feedback: "Dadurch können dieselben Informationen weiterhin mehrfach gespeichert werden."
+                },
+                {
+                  text: "Informationen auf mehrere Tabellen aufteilen und diese mit Schlüsseln verbinden.",
+                  correct: true,
+                  feedback: "Richtig! Wir speichern Informationen thematisch getrennt und verbinden die Tabellen über Primär- und Fremdschlüssel."
+                },
+                {
+                  text: "Alle Fremdschlüssel aus der Datenbank entfernen.",
+                  correct: false,
+                  feedback: "Fremdschlüssel helfen uns dabei, zusammengehörige Datensätze miteinander zu verbinden."
+                }
+              ],
+              explanation: "Durch eine sinnvolle Aufteilung auf mehrere Tabellen können wir Redundanzen reduzieren und Anomalien vermeiden."
+            },
+            {
+              type: "note",
+              text: "**Geschafft!**\n\nDu weißt jetzt, warum unnötige Wiederholungen von Informationen problematisch sind und welche Anomalien dadurch entstehen können.\n\nDu kannst Einfüge-, Änderungs- und Löschanomalien unterscheiden und weißt, wie wir Redundanzen durch eine sinnvolle Aufteilung auf mehrere Tabellen vermeiden.\n\nDamit hast du einen weiteren wichtigen Schritt zum Verständnis relationaler Datenbanken geschafft."
+            }
+          ]
+        }
       ]
     },
     {
-      title: "7. Vertiefung",
+      title: "7. Abschluss des Kurses",
       subs: [
-        { id: "k7.1", title: "7.1 Einführung in eine neue Situation", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k7.2", title: "7.2 Datenbank modellieren", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k7.3", title: "7.3 Tabellen und Datensätze verwalten", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k7.4", title: "7.4 Daten abfragen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k7.5", title: "7.5 komplexe Beziehungen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k7.6", title: "7.6 Fehler erkennen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k7.8", title: "7.8 Kapitelzusammenfassung", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] }
-      ]
-    },
-    {
-      title: "8. Abschluss des Kurses",
-      subs: [
-        { id: "k8.1", title: "8.1 Überblick über alle Themen", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k8.2", title: "8.2 Überblick über alle SQL-Befehle", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k8.3", title: "8.3 Wichtige Zusammenhänge", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k8.4", title: "8.4 Typische Fehler vermeiden", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k8.5", title: "8.5 Abschlussquiz", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k8.6", title: "8.6 Tipps zur Problemlösung", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] },
-        { id: "k8.7", title: "8.7 Abschluss", blocks: [{ type:"goal", title:"Ziel", text:"Platzhalter — Ziel dieses Unterkapitels." }] }
+
+        // =====================================================
+        // 8.1 ÜBERBLICK ÜBER ALLE THEMEN
+        // =====================================================
+
+        {
+          id: "k7.1",
+          title: "7.1 Überblick über alle Themen",
+          blocks: [
+
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du wiederholst die wichtigsten Themen des Kurses und erkennst, wie die einzelnen Bestandteile einer relationalen Datenbank zusammenhängen."
+            },
+
+            {
+              type: "theory",
+              title: "Was haben wir gelernt?",
+              text: "Im Laufe des Kurses haben wir Schritt für Schritt gelernt, wie relationale Datenbanken aufgebaut, verwaltet und genutzt werden.\n\n**1. Datenbanken und DBMS:** Wir haben geklärt, was Datenbanken sind und welche Aufgaben ein Datenbankmanagementsystem übernimmt.\n\n**2. Tabellen und Attribute:** Wir haben gelernt, wie Daten strukturiert werden, welche Datentypen es gibt und wie Tabellen aufgebaut sind.\n\n**3. Objekte und Datensätze:** Wir haben einzelne Datensätze eingefügt, ausgelesen, verändert und gelöscht.\n\n**4. Beziehungen:** Wir haben Tabellen mithilfe von Primär- und Fremdschlüsseln miteinander verbunden und Daten aus mehreren Tabellen abgefragt.\n\n**5. Redundanzen und Anomalien:** Wir haben erkannt, warum eine einzige große Tabelle problematisch sein kann und wie eine sinnvolle Aufteilung diese Probleme reduziert."
+            },
+
+            {
+              type: "deepen",
+              title: "Der Zusammenhang",
+              text: "Die Themen bauen aufeinander auf: Zuerst planen wir die Struktur unserer Datenbank. Anschließend erstellen wir Tabellen und speichern Datensätze darin. Wenn Informationen zusammengehören, verbinden wir Tabellen durch Beziehungen. Dabei achten wir darauf, unnötige Wiederholungen und daraus entstehende Probleme zu vermeiden.\n\nSo entsteht eine strukturierte und sinnvoll aufgebaute relationale Datenbank."
+            },
+
+            {
+              type: "quiz",
+              title: "Wissen überprüfen",
+              question: "Welche Reihenfolge beschreibt den grundlegenden Aufbau einer relationalen Datenbank am besten?",
+              options: [
+                {
+                  text: "Datensätze planen → DBMS installieren → SQL löschen",
+                  correct: false,
+                  feedback: "Nicht ganz. Das beschreibt keinen sinnvollen Aufbauprozess."
+                },
+                {
+                  text: "Daten strukturieren → Tabellen erstellen → Datensätze speichern → Tabellen verknüpfen",
+                  correct: true,
+                  feedback: "Richtig! So bauen wir Schritt für Schritt eine relationale Datenbank auf."
+                },
+                {
+                  text: "SQL schreiben → Daten löschen → Tabellen planen",
+                  correct: false,
+                  feedback: "Die Planung der Datenstruktur sollte vor der Umsetzung erfolgen."
+                }
+              ],
+              explanation: "Zuerst überlegen wir, welche Informationen gespeichert werden sollen und wie sie strukturiert werden. Danach setzen wir die Tabellen um, fügen Daten ein und verbinden zusammengehörige Tabellen."
+            },
+
+            {
+              type: "summary",
+              title: "Das solltest du mitnehmen",
+              points: [
+                "Eine Datenbank speichert Informationen strukturiert.",
+                "Tabellen bestehen aus Attributen und Datensätzen.",
+                "SQL ermöglicht die Verwaltung und Abfrage von Daten.",
+                "Primär- und Fremdschlüssel verbinden Tabellen.",
+                "Eine sinnvolle Tabellenstruktur reduziert Redundanzen und Anomalien."
+              ]
+            }
+
+          ]
+        },
+
+
+        // =====================================================
+        // 7.2 ÜBERBLICK ÜBER ALLE SQL-BEFEHLE
+        // =====================================================
+
+        {
+          id: "k7.2",
+          title: "7.2 Überblick über alle SQL-Befehle",
+          blocks: [
+
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du wiederholst die wichtigsten SQL-Befehle und kannst sie den jeweiligen Aufgaben zuordnen."
+            },
+
+            {
+              type: "theory",
+              title: "SQL-Befehle im Überblick",
+              text: "SQL (Structured Query Language) ist die Sprache, mit der wir mit relationalen Datenbanken arbeiten.\n\nDie wichtigsten Befehle lassen sich nach ihrer Aufgabe einteilen:\n\n**Tabellen verwalten:** Tabellen erstellen, verändern und löschen.\n\n**Datensätze verwalten:** Neue Daten einfügen, vorhandene Daten verändern oder löschen.\n\n**Daten abfragen:** Informationen aus Tabellen auswählen, filtern, sortieren und miteinander verbinden."
+            },
+
+            {
+              type: "syntax",
+              title: "Tabellen verwalten",
+              text: "Mit diesen Befehlen verändern wir die Struktur unserer Datenbank.",
+              code: `-- Tabelle erstellen
+CREATE TABLE kunden (
+    kunden_id INTEGER PRIMARY KEY,
+    kundenname VARCHAR(100)
+);
+
+-- Tabelle verändern
+ALTER TABLE kunden
+ADD kunden_email VARCHAR(100);
+
+-- Tabelle löschen
+DROP TABLE kunden;`
+            },
+
+            {
+              type: "syntax",
+              title: "Datensätze verwalten",
+              text: "Diese Befehle verändern die Inhalte einer Tabelle.",
+              code: `-- Datensatz einfügen
+INSERT INTO kunden (kunden_id, kundenname)
+VALUES (1, 'Max Müller');
+
+-- Datensatz verändern
+UPDATE kunden
+SET kundenname = 'Max Mustermann'
+WHERE kunden_id = 1;
+
+-- Datensatz löschen
+DELETE FROM kunden
+WHERE kunden_id = 1;`
+            },
+
+            {
+              type: "syntax",
+              title: "Daten abfragen",
+              text: "Mit SELECT lesen wir Daten aus. WHERE filtert Ergebnisse und ORDER BY sortiert sie.",
+              code: `-- Alle Daten abfragen
+SELECT *
+FROM kunden;
+
+-- Bestimmte Attribute auswählen
+SELECT kundenname
+FROM kunden;
+
+-- Daten filtern
+SELECT *
+FROM kunden
+WHERE kunden_id = 1;
+
+-- Daten sortieren
+SELECT *
+FROM kunden
+ORDER BY kundenname ASC;`
+            },
+
+            {
+              type: "syntax",
+              title: "Tabellen verbinden",
+              text: "Mit JOIN können wir Informationen aus mehreren Tabellen zusammenführen.",
+              code: `SELECT kunden.kundenname, bestellungen.bestelldatum
+FROM kunden
+JOIN bestellungen
+ON kunden.kunden_id = bestellungen.kunden_id;`
+            },
+
+            {
+              type: "quiz",
+              title: "Welcher Befehl passt?",
+              question: "Du möchtest alle Kunden anzeigen, deren Kunden-ID größer als 10 ist. Welchen Befehl benötigst du?",
+              options: [
+                {
+                  text: "ORDER BY",
+                  correct: false,
+                  feedback: "ORDER BY sortiert Ergebnisse, filtert sie aber nicht."
+                },
+                {
+                  text: "WHERE",
+                  correct: true,
+                  feedback: "Richtig! Mit WHERE kannst du Datensätze anhand einer Bedingung filtern."
+                },
+                {
+                  text: "ALTER TABLE",
+                  correct: false,
+                  feedback: "ALTER TABLE verändert die Tabellenstruktur."
+                }
+              ],
+              explanation: "Die passende Abfrage lautet: SELECT * FROM kunden WHERE kunden_id > 10;"
+            },
+            {
+              type: "summary",
+              title: "SQL-Spickzettel",
+              points: [
+                "`CREATE TABLE`: Tabelle erstellen",
+                "`ALTER TABLE``: Tabelle verändern",
+                "`DROP TABLE`: Tabelle löschen",
+                "`INSERT INTO`: Datensatz einfügen",
+                "`SELECT`: Daten abfragen",
+                "`WHERE`: Daten filtern",
+                "`ORDER BY`: Daten sortieren",
+                "`UPDATE`: Datensatz verändern",
+                "`DELETE`: Datensatz löschen",
+                "`JOIN`: Tabellen verbinden",
+                "`ON`: Verknüpfungsbedingung festlegen",
+                "`ASC / DESC`: Aufsteigend / absteigend sortieren"
+              ]
+            }
+
+          ]
+        },
+
+
+        // =====================================================
+        // 7.3 WICHTIGE ZUSAMMENHÄNGE
+        // =====================================================
+
+        {
+          id: "k7.3",
+          title: "7.3 Wichtige Zusammenhänge",
+          blocks: [
+
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du verstehst die wichtigsten Zusammenhänge zwischen Tabellen, Datensätzen, Schlüsseln und Beziehungen."
+            },
+
+            {
+              type: "theory",
+              title: "Klassen, Tabellen und Datensätze",
+              text: "Eine Tabelle besitzt eine festgelegte Struktur. Diese besteht aus Attributen, die jeweils einen bestimmten Datentyp besitzen.\n\nDie einzelnen Zeilen einer Tabelle nennt man Datensätze. Jeder Datensatz enthält konkrete Werte für die festgelegten Attribute.\n\n**Beispiel:** Die Tabelle kunden besitzt die Attribute kunden_id und kundenname. Ein Datensatz könnte die Werte 1 und 'Max Müller' enthalten."
+            },
+
+            {
+              type: "theory",
+              title: "Primärschlüssel und Fremdschlüssel",
+              text: "Ein Primärschlüssel (PRIMARY KEY) identifiziert jeden Datensatz einer Tabelle eindeutig.\n\nEin Fremdschlüssel (FOREIGN KEY) verweist auf den Primärschlüssel einer anderen Tabelle. Dadurch können wir Datensätze miteinander in Beziehung setzen.\n\n**Wichtig:** Ein Fremdschlüssel stellt eine Verbindung zwischen Tabellen her. Er ersetzt nicht den Primärschlüssel der eigenen Tabelle."
+            },
+
+            {
+              type: "theory",
+              title: "Beziehungen und JOIN",
+              text: "Beziehungen beschreiben, wie Datensätze verschiedener Tabellen zusammengehören. Dabei unterscheiden wir unter anderem 1:1-, 1:n- und n:m-Beziehungen.\n\nMit JOIN können wir zusammengehörige Datensätze aus mehreren Tabellen in einer gemeinsamen Ergebnistabelle anzeigen.\n\nDie Verknüpfung erfolgt über eine Bedingung mit ON, die beispielsweise einen Fremdschlüssel mit dem passenden Primärschlüssel vergleicht."
+            },
+
+            {
+              type: "theory",
+              title: "Redundanzen und Anomalien",
+              text: "Wenn dieselben Informationen mehrfach gespeichert werden, entstehen Redundanzen. Diese können zu Problemen führen:\n\n- Einfügeanomalie: Informationen können nicht unabhängig voneinander gespeichert werden.\n- Änderungsanomalie: Eine Änderung muss an mehreren Stellen durchgeführt werden.\n- Löschanomalie: Beim Löschen gehen unbeabsichtigt weitere Informationen verloren.\n\nDurch eine sinnvolle Aufteilung in mehrere Tabellen und deren Verknüpfung können wir solche Probleme vermeiden."
+            },
+
+            {
+              type: "quiz",
+              title: "Zusammenhänge verstehen",
+              question: "Warum benötigen wir einen Fremdschlüssel?",
+              options: [
+                {
+                  text: "Damit eine Tabelle automatisch sortiert wird.",
+                  correct: false,
+                  feedback: "Ein Fremdschlüssel hat nichts mit der Sortierung zu tun."
+                },
+                {
+                  text: "Damit Datensätze aus verschiedenen Tabellen miteinander in Beziehung gesetzt werden können.",
+                  correct: true,
+                  feedback: "Richtig! Ein Fremdschlüssel verweist auf einen Primärschlüssel einer anderen Tabelle."
+                },
+                {
+                  text: "Damit alle Attribute einer Tabelle gelöscht werden.",
+                  correct: false,
+                  feedback: "Das ist keine Aufgabe eines Fremdschlüssels."
+                }
+              ],
+              explanation: "Fremdschlüssel ermöglichen es, zusammengehörige Informationen auf mehrere Tabellen zu verteilen und trotzdem miteinander zu verbinden."
+            },
+
+            {
+              type: "deepen",
+              title: "Alles hängt zusammen",
+              text: "Stell dir einen Online-Shop vor:\n\n- In der Tabelle kunden werden Kundeninformationen gespeichert.\n- In der Tabelle produkte werden Produktinformationen gespeichert.\n- In der Tabelle bestellungen werden Bestellungen gespeichert.\n\nDie Tabellen sind über IDs miteinander verbunden. Mit JOIN können wir anschließend beispielsweise den Namen eines Kunden und die bestellten Produkte gemeinsam anzeigen.\n\nSo können wir Daten sinnvoll aufteilen, ohne den Zusammenhang zwischen ihnen zu verlieren."
+            },
+
+            {
+              type: "summary",
+              title: "Die wichtigsten Zusammenhänge",
+              points: [
+                "Attribute bestimmen die Struktur einer Tabelle.",
+                "Datensätze enthalten konkrete Werte.",
+                "Primärschlüssel identifizieren Datensätze eindeutig.",
+                "Fremdschlüssel verbinden Tabellen.",
+                "JOIN führt zusammengehörige Informationen zusammen.",
+                "Eine sinnvolle Tabellenaufteilung reduziert Redundanzen und Anomalien."
+              ]
+            }
+
+          ]
+        },
+
+
+        // =====================================================
+        // 7.4 TYPISCHE FEHLER VERMEIDEN
+        // =====================================================
+
+        {
+          id: "k7.4",
+          title: "7.4 Typische Fehler vermeiden",
+          blocks: [
+
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du erkennst häufige Fehler in SQL-Abfragen und weißt, wie du sie vermeiden kannst."
+            },
+
+            {
+              type: "theory",
+              title: "Häufige Fehler",
+              text: "Beim Schreiben von SQL-Abfragen können kleine Fehler dazu führen, dass eine Abfrage nicht funktioniert oder falsche Ergebnisse liefert.\n\nAchte besonders auf folgende Punkte:\n\n**1. Schreibfehler:** Tabellen- und Attributnamen müssen korrekt geschrieben werden.\n\n**2. Fehlende Satzzeichen:** Klammern, Kommas und Semikolons müssen an den richtigen Stellen stehen.\n\n**3. Datentypen:** Textwerte benötigen einfache Anführungszeichen. Zahlen werden normalerweise ohne Anführungszeichen geschrieben.\n\n**4. Fehlende Bedingungen:** Bei UPDATE und DELETE kann eine fehlende WHERE-Bedingung dazu führen, dass alle Datensätze betroffen sind.\n\n**5. Falsche Verknüpfungen:** Bei JOIN muss die ON-Bedingung die richtigen Attribute miteinander verbinden."
+            },
+            {
+              type: "quiz",
+              title: "Fehler erkennen",
+              question: "Was passiert bei dieser Abfrage?",
+              code: `DELETE FROM kunden;`,
+              options: [
+                {
+                  text: "Der erste Kunde wird gelöscht.",
+                  correct: false,
+                  feedback: "Dafür müsste eine passende WHERE-Bedingung angegeben werden."
+                },
+                {
+                  text: "Alle Datensätze der Tabelle kunden werden gelöscht.",
+                  correct: true,
+                  feedback: "Richtig! Ohne WHERE betrifft DELETE alle Datensätze."
+                },
+                {
+                  text: "Die gesamte Tabelle wird gelöscht.",
+                  correct: false,
+                  feedback: "DELETE löscht Datensätze, nicht die Tabellenstruktur. Dafür gibt es DROP TABLE."
+                }
+              ],
+              explanation: "DELETE FROM kunden löscht alle Datensätze. Die Tabelle selbst bleibt bestehen."
+            },
+
+            {
+              type: "tip",
+              title: "Bevor du eine Abfrage ausführst",
+              text: "**Bevor du eine Abfrage ausführst:** \n\nPrüfe deine SQL-Abfrage kurz:\n\n- Sind alle Tabellen- und Attributnamen korrekt?\n- Stimmen Klammern, Kommas und Semikolons?\n- Sind Textwerte in einfachen Anführungszeichen?\n- Ist die WHERE-Bedingung richtig?\n- Werden beim JOIN die passenden Schlüssel verbunden?\n\nBesonders bei UPDATE und DELETE solltest du immer prüfen, welche Datensätze betroffen sind."
+            },
+
+            {
+              type: "summary",
+              title: "Merke dir",
+              points: [
+                "Textwerte stehen in einfachen Anführungszeichen.",
+                "WHERE begrenzt die betroffenen Datensätze.",
+                "DELETE löscht Datensätze, DROP TABLE löscht die Tabelle.",
+                "JOIN benötigt eine passende ON-Bedingung.",
+                "Kleine Syntaxfehler können eine ganze Abfrage verhindern."
+              ]
+            }
+
+          ]
+        },
+
+
+        // =====================================================
+        // 7.5 ABSCHLUSSQUIZ
+        // =====================================================
+
+        {
+          id: "k7.5",
+          title: "7.5 Abschlussquiz",
+          blocks: [
+
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du überprüfst dein Wissen aus dem gesamten Kurs. Die Fragen umfassen Datenbanken, Tabellen, Datensätze, SQL, Beziehungen und Anomalien."
+            },
+
+            {
+              type: "quiz",
+              title: "Frage 1: Grundlagen",
+              question: "Was ist ein DBMS?",
+              options: [
+                {
+                  text: "Eine einzelne Tabelle mit Daten.",
+                  correct: false,
+                  feedback: "Eine Tabelle ist nur ein Bestandteil einer Datenbank."
+                },
+                {
+                  text: "Ein System zur Verwaltung von Datenbanken.",
+                  correct: true,
+                  feedback: "Richtig! Ein DBMS ermöglicht das Erstellen, Verwalten und Abfragen von Datenbanken."
+                },
+                {
+                  text: "Eine Programmiersprache für Webseiten.",
+                  correct: false,
+                  feedback: "SQL ist eine Sprache zur Arbeit mit relationalen Datenbanken."
+                }
+              ],
+              explanation: "Ein Datenbankmanagementsystem (DBMS) stellt die Funktionen bereit, um Datenbanken zu verwalten."
+            },
+
+            {
+              type: "quiz",
+              title: "Frage 2: Tabellen",
+              question: "Was beschreibt ein Attribut?",
+              options: [
+                {
+                  text: "Eine Spalte einer Tabelle.",
+                  correct: true,
+                  feedback: "Richtig! Ein Attribut beschreibt eine Eigenschaft, die für jeden Datensatz gespeichert wird."
+                },
+                {
+                  text: "Eine vollständige Zeile einer Tabelle.",
+                  correct: false,
+                  feedback: "Eine vollständige Zeile ist ein Datensatz."
+                },
+                {
+                  text: "Eine Verbindung zwischen zwei Tabellen.",
+                  correct: false,
+                  feedback: "Eine solche Verbindung wird über Schlüssel und Beziehungen hergestellt."
+                }
+              ],
+              explanation: "Attribute legen fest, welche Informationen in einer Tabelle gespeichert werden."
+            },
+
+            {
+              type: "quiz",
+              title: "Frage 3: Datensätze",
+              question: "Mit welchem SQL-Befehl fügst du einen neuen Datensatz ein?",
+              options: [
+                {
+                  text: "CREATE TABLE",
+                  correct: false,
+                  feedback: "Damit erstellst du eine neue Tabelle."
+                },
+                {
+                  text: "INSERT INTO",
+                  correct: true,
+                  feedback: "Richtig! INSERT INTO fügt neue Datensätze ein."
+                },
+                {
+                  text: "ORDER BY",
+                  correct: false,
+                  feedback: "Damit sortierst du Abfrageergebnisse."
+                }
+              ],
+              explanation: "INSERT INTO wird verwendet, um neue Daten in eine bestehende Tabelle einzufügen."
+            },
+
+            {
+              type: "quiz",
+              title: "Frage 4: Abfragen",
+              question: "Welche Aufgabe übernimmt WHERE?",
+              options: [
+                {
+                  text: "Tabellen miteinander verbinden.",
+                  correct: false,
+                  feedback: "Dafür verwenden wir JOIN."
+                },
+                {
+                  text: "Datensätze anhand einer Bedingung filtern.",
+                  correct: true,
+                  feedback: "Richtig! WHERE legt fest, welche Datensätze ausgewählt werden."
+                },
+                {
+                  text: "Eine Tabelle erstellen.",
+                  correct: false,
+                  feedback: "Dafür verwenden wir CREATE TABLE."
+                }
+              ],
+              explanation: "WHERE ermöglicht es, nur die Datensätze auszuwählen, die eine bestimmte Bedingung erfüllen."
+            },
+
+            {
+              type: "quiz",
+              title: "Frage 5: Schlüssel",
+              question: "Was ist die wichtigste Aufgabe eines Primärschlüssels?",
+              options: [
+                {
+                  text: "Er sortiert die Tabelle automatisch.",
+                  correct: false,
+                  feedback: "Ein Primärschlüssel dient nicht der Sortierung."
+                },
+                {
+                  text: "Er identifiziert jeden Datensatz eindeutig.",
+                  correct: true,
+                  feedback: "Richtig! Jeder Datensatz besitzt einen eindeutigen Primärschlüssel."
+                },
+                {
+                  text: "Er speichert alle Fremdschlüssel einer Datenbank.",
+                  correct: false,
+                  feedback: "Ein Primärschlüssel identifiziert Datensätze innerhalb seiner eigenen Tabelle."
+                }
+              ],
+              explanation: "Durch den Primärschlüssel können wir jeden Datensatz eindeutig identifizieren."
+            },
+
+            {
+              type: "quiz",
+              title: "Frage 6: Beziehungen",
+              question: "Welche Aussage über Fremdschlüssel ist richtig?",
+              options: [
+                {
+                  text: "Ein Fremdschlüssel verweist auf einen Schlüssel einer anderen Tabelle.",
+                  correct: true,
+                  feedback: "Richtig! Dadurch können Tabellen miteinander verbunden werden."
+                },
+                {
+                  text: "Ein Fremdschlüssel löscht automatisch andere Tabellen.",
+                  correct: false,
+                  feedback: "Das ist nicht seine Aufgabe."
+                },
+                {
+                  text: "Ein Fremdschlüssel muss immer denselben Namen wie der Primärschlüssel besitzen.",
+                  correct: false,
+                  feedback: "Die Namen können unterschiedlich sein. Wichtig ist, dass die Datentypen und Werte zusammenpassen."
+                }
+              ],
+              explanation: "Ein Fremdschlüssel verweist normalerweise auf den Primärschlüssel einer anderen Tabelle."
+            },
+
+            {
+              type: "quiz",
+              title: "Frage 7: JOIN",
+              question: "Wofür wird JOIN verwendet?",
+              options: [
+                {
+                  text: "Um mehrere Datensätze zu löschen.",
+                  correct: false,
+                  feedback: "Dafür verwenden wir DELETE."
+                },
+                {
+                  text: "Um zusammengehörige Daten aus mehreren Tabellen abzufragen.",
+                  correct: true,
+                  feedback: "Richtig! JOIN verbindet passende Datensätze in einer Abfrage."
+                },
+                {
+                  text: "Um eine neue Tabelle zu erstellen.",
+                  correct: false,
+                  feedback: "Dafür verwenden wir CREATE TABLE."
+                }
+              ],
+              explanation: "JOIN führt Informationen aus mehreren Tabellen anhand einer Verknüpfungsbedingung zusammen."
+            },
+
+            {
+              type: "quiz",
+              title: "Frage 8: Anomalien",
+              question: "Was ist eine Änderungsanomalie?",
+              options: [
+                {
+                  text: "Ein Datensatz kann nicht eingefügt werden.",
+                  correct: false,
+                  feedback: "Das beschreibt eine Einfügeanomalie."
+                },
+                {
+                  text: "Eine Information muss an mehreren Stellen geändert werden und wird möglicherweise nicht überall aktualisiert.",
+                  correct: true,
+                  feedback: "Richtig! Dadurch können widersprüchliche Daten entstehen."
+                },
+                {
+                  text: "Beim Löschen gehen unbeabsichtigt weitere Informationen verloren.",
+                  correct: false,
+                  feedback: "Das beschreibt eine Löschanomalie."
+                }
+              ],
+              explanation: "Änderungsanomalien entstehen durch mehrfach gespeicherte Informationen, die nicht überall gleichzeitig aktualisiert werden."
+            },
+            {
+              type: "quiz",
+              title: "Frage 9: Datenbankstruktur",
+              question: "Warum teilen wir eine große Tabelle häufig in mehrere kleinere Tabellen auf?",
+              options: [
+                {
+                  text: "Damit möglichst viele Tabellen entstehen.",
+                  correct: false,
+                  feedback: "Die Anzahl der Tabellen ist nicht das Ziel."
+                },
+                {
+                  text: "Damit wir keine SQL-Abfragen mehr benötigen.",
+                  correct: false,
+                  feedback: "Auch bei mehreren Tabellen benötigen wir SQL."
+                },
+                {
+                  text: "Um Redundanzen zu reduzieren und Anomalien zu vermeiden.",
+                  correct: true,
+                  feedback: "Richtig! Eine sinnvolle Aufteilung verhindert unnötige Wiederholungen und erleichtert die Datenverwaltung."
+                }
+              ],
+              explanation: "Durch eine sinnvolle Aufteilung speichern wir Informationen möglichst nur an einer passenden Stelle und verbinden die Tabellen bei Bedarf über Schlüssel."
+            },
+
+            {
+              type: "summary",
+              title: "Geschafft!",
+              points: [
+                "Du hast die grundlegenden Bestandteile relationaler Datenbanken wiederholt.",
+                "Du kennst die wichtigsten SQL-Befehle.",
+                "Du verstehst Primär- und Fremdschlüssel sowie Beziehungen.",
+                "Du kannst JOIN-Abfragen nachvollziehen.",
+                "Du kannst Redundanzen und Anomalien erkennen."
+              ]
+            }
+
+          ]
+        },
+
+
+        // =====================================================
+        // 7.6 TIPPS ZUR PROBLEMLÖSUNG
+        // =====================================================
+
+        {
+          id: "k7.6",
+          title: "7.6 Tipps zur Problemlösung",
+          blocks: [
+
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du lernst eine systematische Vorgehensweise kennen, mit der du SQL-Aufgaben selbstständig lösen und Fehler finden kannst."
+            },
+
+            {
+              type: "theory",
+              title: "Schritt für Schritt vorgehen",
+              text: "Wenn du eine SQL-Aufgabe bekommst, solltest du nicht sofort anfangen, Code zu schreiben. Überlege zuerst genau, was erreicht werden soll.\n\n**1. Aufgabe verstehen:** Was soll passieren? Sollen Daten angezeigt, eingefügt, verändert oder gelöscht werden?\n\n**2. Tabellen bestimmen:** Welche Tabellen und Attribute benötigst du?\n\n**3. Bedingungen überlegen:** Müssen bestimmte Datensätze ausgewählt werden? Benötigst du WHERE?\n\n**4. Beziehungen prüfen:** Werden mehrere Tabellen benötigt? Falls ja, welche Schlüssel verbinden sie?\n\n**5. SQL schreiben:** Setze deine Überlegungen in eine SQL-Abfrage um.\n\n**6. Ergebnis kontrollieren:** Prüfe, ob die Abfrage das gewünschte Ergebnis liefert."
+            },
+            {
+              type: "deepen",
+              title: "Fehler systematisch finden",
+              text: "Wenn eine SQL-Abfrage nicht funktioniert, solltest du den Fehler Schritt für Schritt eingrenzen.\n\n- Überprüfe zuerst die Schreibweise der Befehle und Namen.\n- Kontrolliere anschließend die Klammern, Kommas und Anführungszeichen.\n- Prüfe, ob die verwendeten Attribute tatsächlich existieren.\n- Bei JOIN: Stimmen die verbundenen Schlüssel?\n- Bei UPDATE und DELETE: Ist die WHERE-Bedingung korrekt?\n\nVersuche, nicht die gesamte Abfrage gleichzeitig zu verändern. Arbeite dich Schritt für Schritt vor."
+            },
+
+            {
+              type: "tip",
+              title: "Ein guter Grundsatz",
+              text: "Wenn du bei einer Aufgabe nicht weiterkommst, übersetze die Aufgabenstellung zunächst in einfache Fragen:\n\n- Welche Daten brauche ich?\n- Wo stehen diese Daten?\n- Welche Bedingungen gelten?\n- Welche Tabellen gehören zusammen?\n\nWenn du diese Fragen beantworten kannst, ist der passende SQL-Befehl meistens nur noch der nächste Schritt."
+            },
+
+            {
+              type: "summary",
+              title: "Deine Vorgehensweise",
+              points: [
+                "Aufgabe genau lesen und verstehen.",
+                "Benötigte Tabellen und Attribute bestimmen.",
+                "Bedingungen und Verknüpfungen überlegen.",
+                "SQL-Abfrage schreiben.",
+                "Ergebnis überprüfen und Fehler gezielt suchen."
+              ]
+            }
+
+          ]
+        },
+
+
+        // =====================================================
+        // 7.7 ABSCHLUSS
+        // =====================================================
+
+        {
+          id: "k7.7",
+          title: "7.7 Abschluss",
+          blocks: [
+
+            {
+              type: "goal",
+              title: "Ziel",
+              text: "Du blickst auf den gesamten Kurs zurück und kannst einschätzen, welche Fähigkeiten du im Umgang mit relationalen Datenbanken erworben hast."
+            },
+
+            {
+              type: "theory",
+              title: "Was kannst du jetzt?",
+              text: "Du hast in diesem Kurs gelernt, wie relationale Datenbanken funktionieren und wie du sie mit SQL verwalten kannst.\n\nDu kannst Datenstrukturen planen, Tabellen erstellen und verändern, Datensätze einfügen und abfragen. Du kannst Tabellen über Schlüssel miteinander verbinden und mit JOIN Informationen aus mehreren Tabellen zusammenführen.\n\nAußerdem weißt du, warum eine durchdachte Datenbankstruktur wichtig ist und wie du Redundanzen und Anomalien vermeiden kannst.\n\nDamit besitzt du die Grundlagen, um eigene relationale Datenbanken zu planen, aufzubauen und mit SQL zu nutzen."
+            },
+            {
+              type: "text",
+              title: "Ein Blick nach vorne",
+              text: "SQL und relationale Datenbanken werden in vielen Bereichen eingesetzt: bei Onlineshops, sozialen Netzwerken, Apps, Buchungssystemen und in Unternehmen.\n\nDie Grundlagen aus diesem Kurs bilden die Basis für viele weitere Themen der Softwareentwicklung und Datenverarbeitung.\n\nDu kannst das Gelernte nun nutzen, um eigene Datenbanken zu entwerfen und mit ihnen zu arbeiten."
+            },
+
+            {
+              type: "summary",
+              title: "Herzlichen Glückwunsch!",
+              points: [
+                "Du hast die Grundlagen relationaler Datenbanken kennengelernt.",
+                "Du kannst Datenbanken mit SQL erstellen und verwalten.",
+                "Du kannst Daten abfragen und miteinander verknüpfen.",
+                "Du verstehst, warum eine gute Datenbankstruktur wichtig ist."
+              ]
+            }
+          ]
+        }
       ]
     }
   ]
