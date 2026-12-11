@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
 <title>SQL Selbstlernkurs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,13 +39,6 @@ svg{display:block;flex-shrink:0}
 .chap{margin-bottom:2px}
 .chap-head{display:flex;align-items:center;gap:4px}
 .chap-head .chapbtn{flex:1;min-width:0}
-.skipbtn{background:transparent;border:0;color:#6e7681;font:10px var(--mono);cursor:pointer;padding:5px 6px;border-radius:4px;white-space:nowrap}
-.skipbtn:hover{color:var(--gold);background:rgba(227,179,65,.08)}
-.subrow{display:flex;align-items:center;gap:2px}
-.subrow .subbtn{flex:1;min-width:0}
-.subrow .skipbtn{opacity:0}
-.subrow:hover .skipbtn,.subrow:focus-within .skipbtn{opacity:1}
-@media (hover:none){.subrow .skipbtn{opacity:1}}
 .chapbtn{width:100%;display:flex;align-items:center;gap:6px;background:transparent;border:0;color:var(--muted);
   padding:8px 10px;border-radius:6px;font:600 11px var(--mono);letter-spacing:.4px;
   cursor:pointer;text-align:left}
@@ -93,6 +84,9 @@ svg{display:block;flex-shrink:0}
   text-transform:uppercase;opacity:.85}
 .topbar h1{font-size:14px;margin:0;font-weight:600;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.topbar #skipSubBtn{flex-shrink:0}
+.topbar #skipSubBtn[hidden]{display:none}
+.topbar #skipSubBtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 /* Lektions-Fortschritt */
 .lesson-bar{flex-shrink:0;background:var(--panel);border-bottom:1px solid var(--line);
@@ -358,6 +352,7 @@ svg{display:block;flex-shrink:0}
         <div class="crumbs" id="crumbs"></div>
         <h1 id="stitle"></h1>
       </div>
+      <button class="btn btn-tip" id="skipSubBtn" type="button" hidden>Überspringen</button>
     </header>
     <div class="lesson-bar" id="lessonBar"></div>
     <div class="content" id="content"><div class="inner" id="inner"></div></div>
@@ -7156,21 +7151,13 @@ function renderCompletion(sub){
    FORTSCHRITT ÜBERSPRINGEN
    ========================================================================== */
 function skipSub(id){
+  if(id !== current) return;
   const sub = SUBS.find(s => s.id === id);
   if(!sub || isSubDone(sub)) return;
   if(!confirm(`„${sub.title}“ wirklich überspringen? Es wird als erledigt markiert.`)) return;
   progress[sub.id] = blockCount(sub);
   saveProgress();
   toast('Unterkapitel übersprungen');
-  render();
-}
-function skipChapter(ci){
-  const subs = SUBS.filter(s => s.ci === ci);
-  if(!subs.length || subs.every(isSubDone)) return;
-  if(!confirm(`„${COURSE.chapters[ci].title}“ wirklich vollständig überspringen? Alle Unterkapitel werden als erledigt markiert.`)) return;
-  subs.forEach(s => { progress[s.id] = blockCount(s); });
-  saveProgress();
-  toast('Kapitel übersprungen');
   render();
 }
 
@@ -7191,7 +7178,6 @@ function renderNav(){
           <span class="ctitle">${esc(ch.title)}</span>
           <span class="chapcount">${subs.filter(isSubDone).length}/${subs.length}</span>
         </button>
-        ${!chDone && subs.length ? `<button class="skipbtn" data-skip-chap="${ci}" type="button" title="Kapitel überspringen">Skip</button>` : ''}
       </div>
       <div class="sublist ${isOpen?'open':''}">
         ${subs.map(s => {
@@ -7203,14 +7189,11 @@ function renderNav(){
             : !unlocked
               ? `<span class="lockico">${icon('lock',11)}</span>`
               : '';
-          return `<div class="subrow">
-            <button class="subbtn ${isCur?'active':''} ${unlocked?'':'locked'}" data-sub="${esc(s.id)}" type="button">
-              <span class="num">${s.label}</span>
-              <span class="stitle">${esc(s.title.replace(/^\\d+(\\.\\d+)?\\s*/,''))}</span>
-              ${indicator}
-            </button>
-            ${!completed ? `<button class="skipbtn" data-skip-sub="${esc(s.id)}" type="button" title="Unterkapitel überspringen">Skip</button>` : ''}
-          </div>`;
+          return `<button class="subbtn ${isCur?'active':''} ${unlocked?'':'locked'}" data-sub="${esc(s.id)}" type="button">
+            <span class="num">${s.label}</span>
+            <span class="stitle">${esc(s.title.replace(/^\\d+(\\.\\d+)?\\s*/,''))}</span>
+            ${indicator}
+          </button>`;
         }).join('')}
       </div>
     </div>`;
@@ -7245,10 +7228,14 @@ function renderLessonBar(sub){
    ========================================================================== */
 function renderContent(){
   const sub = SUBS.find(s => s.id === current);
-  if(!sub){ $('#inner').innerHTML = ''; return; }
+  const skipBtn = $('#skipSubBtn');
+  if(!sub){ $('#inner').innerHTML = ''; skipBtn.hidden = true; return; }
 
   $('#crumbs').textContent = sub.chapter.title;
   $('#stitle').textContent = sub.title;
+  skipBtn.hidden = isSubDone(sub) || !isSubUnlocked(sub);
+  skipBtn.dataset.skipSub = sub.id;
+  skipBtn.setAttribute('aria-label', `Unterkapitel „${sub.title}“ überspringen`);
 
   renderLessonBar(sub);
 
@@ -7376,10 +7363,6 @@ function toggleTarget(id){
    EVENTS
    ========================================================================== */
 $('#nav').addEventListener('click', e => {
-  const skipChapBtn = e.target.closest('[data-skip-chap]');
-  if(skipChapBtn){ skipChapter(+skipChapBtn.dataset.skipChap); return; }
-  const skipSubBtn = e.target.closest('[data-skip-sub]');
-  if(skipSubBtn){ skipSub(skipSubBtn.dataset.skipSub); return; }
   const chap = e.target.closest('.chapbtn');
   if(chap){
     const ci = +chap.dataset.chap;
@@ -7393,6 +7376,8 @@ $('#nav').addEventListener('click', e => {
     if(s && isSubUnlocked(s)) go(s.id);
   }
 });
+
+$('#skipSubBtn').addEventListener('click', e => skipSub(e.currentTarget.dataset.skipSub));
 
 $('#inner').addEventListener('click', e => {
   const goBtn = e.target.closest('[data-go]');
