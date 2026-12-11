@@ -39,6 +39,15 @@ svg{display:block;flex-shrink:0}
 .course-sub{color:var(--muted);font-size:11.5px;margin-top:6px;padding-left:35px;line-height:1.45}
 .nav{flex:1;overflow-y:auto;padding:10px 8px;min-height:0;scrollbar-gutter:stable}
 .chap{margin-bottom:2px}
+.chap-head{display:flex;align-items:center;gap:4px}
+.chap-head .chapbtn{flex:1;min-width:0}
+.skipbtn{background:transparent;border:0;color:#6e7681;font:10px var(--mono);cursor:pointer;padding:5px 6px;border-radius:4px;white-space:nowrap}
+.skipbtn:hover{color:var(--gold);background:rgba(227,179,65,.08)}
+.subrow{display:flex;align-items:center;gap:2px}
+.subrow .subbtn{flex:1;min-width:0}
+.subrow .skipbtn{opacity:0}
+.subrow:hover .skipbtn,.subrow:focus-within .skipbtn{opacity:1}
+@media (hover:none){.subrow .skipbtn{opacity:1}}
 .chapbtn{width:100%;display:flex;align-items:center;gap:6px;background:transparent;border:0;color:var(--muted);
   padding:8px 10px;border-radius:6px;font:600 11px var(--mono);letter-spacing:.4px;
   cursor:pointer;text-align:left}
@@ -7144,6 +7153,28 @@ function renderCompletion(sub){
 }
 
 /* ==========================================================================
+   FORTSCHRITT ÜBERSPRINGEN
+   ========================================================================== */
+function skipSub(id){
+  const sub = SUBS.find(s => s.id === id);
+  if(!sub || isSubDone(sub)) return;
+  if(!confirm(`„${sub.title}“ wirklich überspringen? Es wird als erledigt markiert.`)) return;
+  progress[sub.id] = blockCount(sub);
+  saveProgress();
+  toast('Unterkapitel übersprungen');
+  render();
+}
+function skipChapter(ci){
+  const subs = SUBS.filter(s => s.ci === ci);
+  if(!subs.length || subs.every(isSubDone)) return;
+  if(!confirm(`„${COURSE.chapters[ci].title}“ wirklich vollständig überspringen? Alle Unterkapitel werden als erledigt markiert.`)) return;
+  subs.forEach(s => { progress[s.id] = blockCount(s); });
+  saveProgress();
+  toast('Kapitel übersprungen');
+  render();
+}
+
+/* ==========================================================================
    SIDEBAR
    ========================================================================== */
 function renderNav(){
@@ -7154,11 +7185,14 @@ function renderNav(){
     const chUnlocked = isChapterUnlocked(ci);
     const chDone = isChapterDone(ci);
     return `<div class="chap">
-      <button class="chapbtn ${isOpen?'open':''} ${chUnlocked?'':'locked'} ${chDone?'complete':''}" data-chap="${ci}" type="button">
-        <span class="chev">${icon('chevron',11)}</span>
-        <span class="ctitle">${esc(ch.title)}</span>
-        <span class="chapcount">${subs.filter(isSubDone).length}/${subs.length}</span>
-      </button>
+      <div class="chap-head">
+        <button class="chapbtn ${isOpen?'open':''} ${chUnlocked?'':'locked'} ${chDone?'complete':''}" data-chap="${ci}" type="button">
+          <span class="chev">${icon('chevron',11)}</span>
+          <span class="ctitle">${esc(ch.title)}</span>
+          <span class="chapcount">${subs.filter(isSubDone).length}/${subs.length}</span>
+        </button>
+        ${!chDone && subs.length ? `<button class="skipbtn" data-skip-chap="${ci}" type="button" title="Kapitel überspringen">Skip</button>` : ''}
+      </div>
       <div class="sublist ${isOpen?'open':''}">
         ${subs.map(s => {
           const unlocked = isSubUnlocked(s);
@@ -7169,11 +7203,14 @@ function renderNav(){
             : !unlocked
               ? `<span class="lockico">${icon('lock',11)}</span>`
               : '';
-          return `<button class="subbtn ${isCur?'active':''} ${unlocked?'':'locked'}" data-sub="${esc(s.id)}" type="button">
-            <span class="num">${s.label}</span>
-            <span class="stitle">${esc(s.title.replace(/^\d+(\.\d+)?\s*/,''))}</span>
-            ${indicator}
-          </button>`;
+          return `<div class="subrow">
+            <button class="subbtn ${isCur?'active':''} ${unlocked?'':'locked'}" data-sub="${esc(s.id)}" type="button">
+              <span class="num">${s.label}</span>
+              <span class="stitle">${esc(s.title.replace(/^\\d+(\\.\\d+)?\\s*/,''))}</span>
+              ${indicator}
+            </button>
+            ${!completed ? `<button class="skipbtn" data-skip-sub="${esc(s.id)}" type="button" title="Unterkapitel überspringen">Skip</button>` : ''}
+          </div>`;
         }).join('')}
       </div>
     </div>`;
@@ -7339,6 +7376,10 @@ function toggleTarget(id){
    EVENTS
    ========================================================================== */
 $('#nav').addEventListener('click', e => {
+  const skipChapBtn = e.target.closest('[data-skip-chap]');
+  if(skipChapBtn){ skipChapter(+skipChapBtn.dataset.skipChap); return; }
+  const skipSubBtn = e.target.closest('[data-skip-sub]');
+  if(skipSubBtn){ skipSub(skipSubBtn.dataset.skipSub); return; }
   const chap = e.target.closest('.chapbtn');
   if(chap){
     const ci = +chap.dataset.chap;
