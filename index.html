@@ -1666,7 +1666,7 @@ const COURSE = {
               text: "Ein Kunde sucht ein günstiges Buch.\n\n**Aufgabe:** Zeige alle Bücher an, deren Preis unter 10 Euro liegt.\n\nZeige dabei nur folgende Spalten:\n\n- titel\n- autor\n- preis\n\nFühre die Abfrage aus.\n\nKontrolliere anschließend:\n\n- Enthält die Ergebnistabelle nur Bücher unter 10 Euro?\n- Wie viele Datensätze werden angezeigt?\n- Wie viele Spalten besitzt die Ergebnistabelle?",
               hint: "Du benötigst SELECT für die drei Spalten und WHERE für die Preisbedingung.",
               solution: "SELECT titel, autor, preis\nFROM buecher\nWHERE preis < 10;",
-              explain: "Die Bedingung preis < 10 wird für jeden Datensatz geprüft. Nur Bücher, deren Preis tatsächlich kleiner als 5 ist, erscheinen im Ergebnis. \n\n Anzahl an Datensätzen der Ergebnistabelle: 6 \n\n Anzahl an Spalten der Ergebnistabelle: 3"
+              explain: "Die Bedingung preis < 10 wird für jeden Datensatz geprüft. Nur Bücher, deren Preis tatsächlich kleiner als 10 ist, erscheinen im Ergebnis. \n\n Anzahl an Datensätzen der Ergebnistabelle: 6 \n\n Anzahl an Spalten der Ergebnistabelle: 3"
             },
 
             // 15. AUFGABE
