@@ -398,10 +398,10 @@ const COURSE = {
           blocks: [
             { type:"goal", title:"Ziel",
               text:"\n" +
-                      "In diesem Kurs beschäftigst du dich mit **relationalen Datenbanken** und **SQL** (=Structured Query Language). " +
+                      "In diesem Kurs beschäftigst du dich mit **relationalen Datenbanken** und **SQL** (Structured Query Language, auf Deutsch: strukturierte Abfragesprache). " +
                       "\n\n Du lernst, wie Datenbanken aufgebaut sind, wie Tabellen miteinander zusammenhängen " +
                       "und wie du Daten mithilfe von SQL erstellen, verwalten und abfragen kannst. " +
-                      "\n\n Mit Erklärungen und praktischen Aufgaben, welche du direkt in der **SQL-IDE** bearbeitest, " +
+                      "\n\n Mit Erklärungen und praktischen Aufgaben, die du direkt in der **SQL-IDE** bearbeitest, " +
                       "kannst du dein Wissen direkt anwenden und dich Schritt für Schritt auf die Kurzarbeit vorbereiten."
             },
             { type:"theory", title:"Aufbau dieses Kurses",
@@ -421,30 +421,30 @@ const COURSE = {
             { type:"theory", title:"Bearbeitungsdauer",
               text:"Die Bearbeitungszeit kann je nach Unterkapitel und deinem **individuellen Lerntempo** variieren. " +
                       "\n\n Plane **ausreichend Zeit** ein, um die Erklärungen durchzugehen und die Aufgaben selbstständig zu bearbeiten. " +
-                      "\n\n Es empfiehlt sich, falls möglich, täglich ca. ein Kapitel innehalb von **0,5 - 2 Stunden** zu bearbeiten."
+                      "\n\n Es empfiehlt sich, falls möglich, täglich etwa ein Kapitel innerhalb von **0,5 bis 2 Stunden** zu bearbeiten."
             }
           ]
         },
         {
           id: "k1.2",
-          title: "1.2 Einführung in die SQL IDE",
+          title: "1.2 Einführung in die SQL-IDE",
           blocks: [
             { type:"theory", title:"Die SQL-IDE",
-              text:"Für die praktischen Aufgaben nutzt du die verlinkte online **SQL-IDE**. " +
+              text:"Für die praktischen Aufgaben nutzt du die verlinkte **Online-SQL-IDE**. " +
                       "\n\n Diese stellt dir eine **Entwicklungsumgebung** bereit, in der du **Datenbanken verwalten** und eigene SQL-Abfragen schreiben und ausführen kannst. " +
-                      "\n\n Stelle beim Verwenden der IDE sicher, dass du die **der Aufgabe entsprechende Datenbank** importiert hast. Wir werden hauptsächlich mit der Datenbank `schule.sqlite` arbeiten" +
+                      "\n\n Stelle bei der Verwendung der IDE sicher, dass du die **zur Aufgabe passende Datenbank** importiert hast. Wir werden hauptsächlich mit der Datenbank `schule.sqlite` arbeiten." +
                       "\n\n Die IDE erreichst du über folgenden Link: **https://paulmassmann.github.io/sql-playground/**"
             },
             { type:"theory", title:"Aufbau der SQL-IDE",
               text:"Auf den ersten Blick kann die SQL-IDE überwältigend aussehen, allerdings ist sie übersichtlich in mehrere Bereiche unterteilt:" +
-                      "\n\n- **Seitenleiste** (links): Hier siehst du die geöffnete Datenbank und ihre Tabellenschema und dessen Attribute. Außerdem kannst du hier eine Datenbank öffnen." +
+                      "\n\n- **Seitenleiste** (links): Hier siehst du die geöffnete Datenbank, ihre Tabellen und die jeweiligen Attribute. Außerdem kannst du hier eine Datenbank öffnen." +
                       "\n\n- **Menüleiste** (oben): Über die drei Ansichten **Editor, Tabellendaten und Beziehungen** kannst du zwischen den verschiedenen Arbeitsbereichen wechseln. Ganz rechts findest du außerdem die Möglichkeit, deine Datenbank zu exportieren." +
                       "\n\n- **Arbeitsbereich** (rechts): Hier befindet sich der eigentliche Arbeitsbereich. Im Editor schreibst du deine SQL-Abfragen und führst diese aus. Darunter werden die Ergebnisse angezeigt. Je nach ausgewählter Ansicht siehst du dort stattdessen Tabellendaten oder eine Visualisierung der Beziehungen zwischen Tabellen. " +
                       "\n\n Schau dir den Aufbau der IDE gerne in Ruhe an: **https://paulmassmann.github.io/sql-playground/**"
             },
             { type:"theory", title:"Fehlerbehebungen und sonstige Probleme",
               text:"Wenn du auf **Fehler** stößt, **nicht weiterkommst** oder etwas **nicht verstehst**, ist das kein Problem. " +
-                      "\n\n Lies dir die Erklärung noch einmal durch und **überprüfe deine Eingaben**. Versuche, den Fehler **selbst zu finden** oder nutze KI um dit Fehler zu erklären. " +
+                      "\n\n Lies dir die Erklärung noch einmal durch und **überprüfe deine Eingaben**. Versuche, den Fehler **selbst zu finden**, oder nutze KI, um dir die Fehlermeldung erklären zu lassen. " +
                       "\n\n Wenn du trotzdem nicht weiterkommst, kannst du **jederzeit nachfragen** oder dir Hilfe holen."
             },
             { type:"theory", title:"Viel Erfolg",
@@ -456,7 +456,7 @@ const COURSE = {
       ]
     },
     {
-      title: "2 Wdh. der Grundlagen",
+      title: "2 Wiederholung der Grundlagen",
       subs: [
         {
           id: "k2.1",
@@ -768,7 +768,7 @@ const COURSE = {
                   feedback: "Ein Gerät kann Daten speichern, ist aber selbst keine Datenbank."
                 }
               ],
-              explanation: "Entscheidend ist: Eine Datenbank bezeichnet die gespeicherten und organisierte Informationen – nicht die Software oder das Gerät."
+              explanation: "Entscheidend ist: Eine Datenbank bezeichnet die gespeicherten und organisierten Informationen – nicht die Software oder das Gerät."
             },
 
             // 4. AUFGABE
@@ -1432,7 +1432,7 @@ const COURSE = {
               level: "Transfer",
               text: "Du sollst eine Schulverwaltungssoftware konzipieren.\n\nDarin sollen Schüler verwaltet werden. Jeder Schüler besitzt einen Vor- und Nachnamen, ein Geburtsdatum und eine Klasse.\n\nBearbeite folgende Aufgaben:\n\n1. Wie könnte die passende Klasse heißen?\n2. Nenne vier passende Attribute.\n3. Beschreibe ein konkretes Objekt dieser Klasse mit seinen Attributwerten.\n4. Erkläre in eigenen Worten den Unterschied zwischen der Klasse und dem konkreten Objekt.\n5. In einer relationalen Datenbank gibt es eine Tabelle „Schüler“. Warum ist diese Tabelle nicht einfach dasselbe wie die Klasse „Schüler“?",
               hint: "Denke zuerst an die allgemeine Vorlage, dann an eine konkrete Person. Bei der letzten Frage musst du zwischen objektorientierter Modellierung und relationaler Speicherung unterscheiden.",
-              solution: "1. Klasse: Schüler\n2. Attribute: Vorname, Nachname, Geburtsdatum, Klasse\n3. Objekt: Mia Schneider mit den Attributwerten Mia, Schneider, 12.03.2010 und 10a.\n4. Klasse: allgemeine Beschreibung der Attribute. Objekt: Konkrete Entität\n5. Klasse: objektorientierten Modellierung. Tabelle: organisiert Informationen.",
+              solution: "1. Klasse: Schüler\n2. Attribute: Vorname, Nachname, Geburtsdatum und Klasse\n3. Objekt: Mia Schneider mit den Attributwerten Mia, Schneider, 12.03.2010 und 10a.\n4. Die Klasse beschreibt allgemein die möglichen Attribute. Das Objekt ist eine konkrete Person mit individuellen Attributwerten.\n5. Eine Klasse gehört zur objektorientierten Modellierung und beschreibt Objekte. Eine Tabelle speichert Datensätze nach einer festgelegten Spaltenstruktur. Die Konzepte ähneln sich, sind aber nicht identisch.",
               explain: "Die Aufgabe verbindet alle wichtigen Begriffe. Besonders wichtig ist die letzte Unterscheidung: Ähnliche Begriffe aus zwei unterschiedlichen Konzepten dürfen nicht einfach gleichgesetzt werden."
             },
 
@@ -1459,7 +1459,7 @@ const COURSE = {
             {
               type: "goal",
               title: "Datenbanken selbst abfragen",
-              text: "Bisher hast du gelernt, wie Datenbanken aufgebaut sind und wie Informationen darin gespeichert werden. Jetzt möchtest du diese Informationen gezielt abrufen.\n\nStell dir vor, du betreibst einen Buchladen und möchtest wissen, welche Bücher du auf Lager hast, welche Bücher besonders günstig sind oder welche Bücher nach dem Jahr 2000 erschienen sind.\n\nDafür verwendest du **SQL** (=Structured Query Language). In diesem Abschnitt schreibst du deine ersten **eigenen SQL-Abfragen** und probierst sie direkt in der **SQL IDE** aus."
+              text: "Bisher hast du gelernt, wie Datenbanken aufgebaut sind und wie Informationen darin gespeichert werden. Jetzt möchtest du diese Informationen gezielt abrufen.\n\nStell dir vor, du betreibst einen Buchladen und möchtest wissen, welche Bücher du auf Lager hast, welche Bücher besonders günstig sind oder welche Bücher nach dem Jahr 2000 erschienen sind.\n\nDafür verwendest du **SQL**, die Abfragesprache für relationale Datenbanken (englisch: Structured Query Language). In diesem Abschnitt schreibst du deine ersten **eigenen SQL-Abfragen** und probierst sie direkt in der **SQL-IDE** aus."
             },
 
             // 2. THEORIE
@@ -1473,7 +1473,7 @@ const COURSE = {
             {
               type: "theory",
               title: "Unsere Datenbank: buchladen.sqlite",
-              text: "Für die folgenden Aufgaben verwenden wir die Datenbank `**buchladen.sqlite**`.\n\n Du findest sie im Ordner `**Datenbanken**` und kannst sie direkt in die **SQL IDE** importieren: **https://paulmassmann.github.io/sql-playground/** \n\n  Sie enthält Informationen über Bücher und Bestellungen eines fiktiven Buchladens.\n\nEs gibt zwei Tabellen:\n\n**buecher**\n\n- buch_id: eindeutige Buchnummer\n- titel: Titel des Buches\n- autor: Name des Autors\n- genre: Genre des Buches\n- erscheinungsjahr: Jahr der Veröffentlichung\n- preis: Preis des Buches\n- lagerbestand: Anzahl der aktuell verfügbaren Exemplare\n\n**bestellungen**\n\n- bestell_id: eindeutige Bestellnummer\n- buch_id: Buchnummer des bestellten Buches\n- kundenname: Name des Kunden\n- bestelldatum: Datum der Bestellung\n- status: aktueller Bestellstatus\n\nWir beginnen mit der Tabelle `buecher`. Die Tabelle `bestellungen` wird später ebenfalls noch wichtig."
+              text: "Für die folgenden Aufgaben verwenden wir die Datenbank **`buchladen.sqlite`**.\n\nDu findest sie im Ordner **`Datenbanken`** und kannst sie direkt in die **SQL-IDE** importieren: **https://paulmassmann.github.io/sql-playground/**\n\nSie enthält Informationen über Bücher und Bestellungen eines fiktiven Buchladens.\n\nEs gibt zwei Tabellen:\n\n**`buecher`**\n\n- `buch_id`: eindeutige Buchnummer\n- `titel`: Titel des Buches\n- `autor`: Name des Autors\n- `genre`: Genre des Buches\n- `erscheinungsjahr`: Jahr der Veröffentlichung\n- `preis`: Preis des Buches\n- `lagerbestand`: Anzahl der aktuell verfügbaren Exemplare\n\n**`bestellungen`**\n\n- `bestell_id`: eindeutige Bestellnummer\n- `buch_id`: Buchnummer des bestellten Buches\n- `kundenname`: Name des Kunden\n- `bestelldatum`: Datum der Bestellung\n- `status`: aktueller Bestellstatus\n\nWir beginnen mit der Tabelle `buecher`. Die Tabelle `bestellungen` wird später ebenfalls wichtig."
             },
 
             // 4. AUFGABE
@@ -1481,7 +1481,7 @@ const COURSE = {
               type: "task",
               title: "Vorbereitung: Datenbank öffnen",
               level: "Einstieg",
-              text: "Öffne jetzt die Online-SQL-IDE:\n\n**https://paulmassmann.github.io/sql-playground/**\n\nImportiere dort die Datenbank `buchladen.sqlite`, welche du im Ordner `**Datenbanken**` finden kannst und verschaffe dir in Ruhe einen Überblick über die verfügbaren Tabellen.\n\n1. Navigiere zum Tab `**Tabellendaten**`.\n2. Sieh dir die Spalten und einige gespeicherte Datensätze der Tabelle `buecher an.\n3. Öffne anschließend auch `bestellungen`.\n4. Überlege: Welche Informationen findest du in welcher Tabelle?\n\nDu musst noch keine SQL-Abfrage schreiben.",
+              text: "Öffne jetzt die Online-SQL-IDE:\n\n**https://paulmassmann.github.io/sql-playground/**\n\nImportiere dort die Datenbank `buchladen.sqlite` aus dem Ordner `Datenbanken` und verschaffe dir in Ruhe einen Überblick über die verfügbaren Tabellen.\n\n1. Öffne den Tab `Tabellendaten`.\n2. Sieh dir die Spalten und einige gespeicherte Datensätze der Tabelle `buecher` an.\n3. Öffne anschließend auch die Tabelle `bestellungen`.\n4. Überlege: Welche Informationen findest du in welcher Tabelle?\n\nDu musst noch keine SQL-Abfrage schreiben.",
               hint: "Achte besonders auf die Spaltennamen. Du wirst sie in den nächsten Aufgaben für deine SQL-Abfragen benötigen.",
               solution: "Die Datenbank enthält die Tabellen `buecher` und `bestellungen`.\n\nDie Tabelle buecher enthält Informationen über die Bücher. \n\nDie Tabelle bestellungen enthält Informationen über die Bestellungen.",
               explain: "Bevor du eine Datenbank abfragen kannst, solltest du wissen, welche Tabellen und Spalten überhaupt vorhanden sind. SQL kann nur auf tatsächlich vorhandene Tabellen und Spalten zugreifen."
@@ -1537,7 +1537,7 @@ const COURSE = {
               type: "task",
               title: "Aufgabe 1: SELECT und FROM Abfrage",
               level: "Einstieg",
-              text: "Wechsle in die SQL IDE und schreibe eine Abfrage.\n\n**Aufgabe:** Zeige alle Spalten und alle Datensätze aus der Tabelle `buecher` an.\n\nFühre deine Abfrage aus und überprüfe, ob die Ergebnistabelle erscheint.\n\nÜberlege anschließend: Wie viele Datensätze werden angezeigt? Notiere dir die Anzahl.",
+              text: "Wechsle in die SQL-IDE und schreibe eine Abfrage.\n\n**Aufgabe:** Zeige alle Spalten und alle Datensätze aus der Tabelle `buecher` an.\n\nFühre deine Abfrage aus und überprüfe, ob die Ergebnistabelle erscheint.\n\nÜberlege anschließend: Wie viele Datensätze werden angezeigt? Notiere dir die Anzahl.",
               hint: "Du möchtest alle Spalten auswählen. Verwende dafür das Sternchen.",
               solution: "SELECT *\nFROM buecher;",
               explain: "SELECT * wählt alle Spalten aus. FROM buecher legt fest, dass die Daten aus der Tabelle buecher stammen. Jeder angezeigte Eintrag entspricht einem Datensatz. \n\n Anzahl an Datensätzen der Ergebnistabelle: 30"
@@ -1599,7 +1599,7 @@ const COURSE = {
             {
               type: "theory",
               title: "Vergleichsoperatoren in WHERE",
-              text: "Um Bedingungen zu formulieren, verwendest du Vergleichsoperatoren:\n\n- `=` gleich \n\n- `!=` ungleich \n\n- `>` größer als \n\n- `<` kleiner als \n\n- `>=` größer oder gleich \n\n- `<=` kleiner oder gleich `lagerbestand \n\nBei Textwerten verwendest du einfache Anführungszeichen:\n\n`WHERE genre = 'Fantasy'`\n\nBei Zahlen brauchst du keine Anführungszeichen:\n\n`WHERE preis < 15\n`\n\nAchte darauf, dass du den Spaltennamen exakt so schreibst, wie er in der Tabelle vorkommt."
+              text: "Um Bedingungen zu formulieren, verwendest du Vergleichsoperatoren:\n\n- `=` gleich\n- `!=` ungleich\n- `>` größer als\n- `<` kleiner als\n- `>=` größer oder gleich\n- `<=` kleiner oder gleich\n\nBei Textwerten verwendest du einfache Anführungszeichen:\n\n`WHERE genre = 'Fantasy'`\n\nBei Zahlen brauchst du keine Anführungszeichen:\n\n`WHERE preis < 15`\n\nAchte darauf, dass du den Spaltennamen exakt so schreibst, wie er in der Tabelle vorkommt."
             },
             {
               type: "syntax",
@@ -1729,7 +1729,7 @@ const COURSE = {
               title: "ASC aufsteigend sortieren",
               text: "Du kannst die Sortierreihenfolge ausdrücklich festlegen:\n\n- `ASC` bedeutet **ascending**: aufsteigend.\n\n**Beispiel:** Günstigste Bücher zuerst ausgeben:",
               code: "SELECT titel, preis \nFROM buecher \nORDER BY preis ASC;",
-              note: "Bei Zahlen bedeutet ASC: 1, 2, 3, ...\n\nBei Texten wird mit ASC alphabetisch sortiert: a, b, c, ... \n\n Probiere die Abfrage gerne in der SQL IDE selber aus und analysiere die Ergebnistabelle."
+              note: "Bei Zahlen bedeutet ASC: 1, 2, 3, ...\n\nBei Texten wird mit ASC alphabetisch sortiert: a, b, c, ...\n\nProbiere die Abfrage gerne selbst in der SQL-IDE aus und analysiere die Ergebnistabelle."
             },
             {
               type: "syntax",
@@ -1825,7 +1825,7 @@ const COURSE = {
               type: "task",
               title: "Aufgabe 8: Eine kombinierte Abfrage",
               level: "Vertiefung",
-              text: "Der Buchladen möchte eine Übersicht über günstige Fantasy-Bücher erstellen.\n\n**Aufgabe:**\n\n- Zeige titel, autor und preis an.\n- Berücksichtige nur Bücher aus dem Genre „Fantasy“.\n- Der Preis muss unter 20 Euro liegen.\n- Sortiere die Ergebnisse vom günstigsten zum teuersten Buch.\n\nFühre die Abfrage in der SQL IDE aus.\n\nKontrolliere anschließend jede Bedingung einzeln anhand der Ergebnistabelle.",
+              text: "Der Buchladen möchte eine Übersicht über günstige Fantasy-Bücher erstellen.\n\n**Aufgabe:**\n\n- Zeige Titel, Autor und Preis an.\n- Berücksichtige nur Bücher aus dem Genre „Fantasy“.\n- Der Preis muss unter 20 Euro liegen.\n- Sortiere die Ergebnisse vom günstigsten zum teuersten Buch.\n\nFühre die Abfrage in der SQL-IDE aus.\n\nKontrolliere anschließend jede Bedingung einzeln anhand der Ergebnistabelle.",
               hint: "Du benötigst zwei Bedingungen in WHERE. Verbinde sie mit AND. Die Sortierung erfolgt anschließend mit ORDER BY.",
               solution: "SELECT titel, autor, preis\nFROM buecher\nWHERE genre = 'Fantasy' AND preis < 20\nORDER BY preis ASC;",
               explain: "AND bedeutet, dass beide Bedingungen erfüllt sein müssen. Ein Buch wird also nur angezeigt, wenn es sowohl zum Genre Fantasy gehört als auch weniger als 20 Euro kostet."
@@ -1936,7 +1936,7 @@ const COURSE = {
             {
               "type": "theory",
               "title": "Unsere Datenbank: schule.sqlite",
-              "text": "Für unser Praxisprojekt werden wir die SQLite-Datenbank `schule.sqlite` in den kommenden Kapiteln `**3. Klassen und Tabellen**`, `**4. Objekte und Datensätze**` und `**5. Beziehungen**` erstellen. \n\nUnsere Datenbank wird folgende Struktur haben und aus insgesamt zehn Tabellen bestehen. Jede Tabelle speichert Informationen zu einem bestimmten Bereich des Schulalltags.\n\nDie Tabellen lassen sich in drei Gruppen einteilen:\n\n**Personen und Organisation:**\n\n- `schueler`: Informationen über die Schüler\n- `lehrer`: Informationen über die Lehrkräfte\n- `klassen`: Informationen über die Schulklassen\n- `faecher`: Informationen über die Unterrichtsfächer\n\n**Schulalltag und Verwaltung:**\n\n- `noten`: Informationen über die Noten der Schüler\n- `fehlzeiten`: Informationen über Fehlzeiten\n- `ags`: Informationen über die Arbeitsgemeinschaften\n- `schuelerausweis`: Informationen über die Schülerausweise\n\n**Beziehungstabellen:**\n\n- `lehrer_fächer`: Verknüpft Lehrkräfte mit den Fächern, die sie unterrichten.\n- `schueler_ag`: Verknüpft Schüler mit den Arbeitsgemeinschaften, an denen sie teilnehmen.\n\nZusammen werden diese zehn Tabellen unsere Schuldatenbank bilden."
+              "text": "Für unser Praxisprojekt werden wir die SQLite-Datenbank `schule.sqlite` in den kommenden Kapiteln `**3. Klassen und Tabellen**`, `**4. Objekte und Datensätze**` und `**5. Beziehungen**` erstellen. \n\nUnsere Datenbank wird folgende Struktur haben und aus insgesamt zehn Tabellen bestehen. Jede Tabelle speichert Informationen zu einem bestimmten Bereich des Schulalltags.\n\nDie Tabellen lassen sich in drei Gruppen einteilen:\n\n**Personen und Organisation:**\n\n- `schueler`: Informationen über die Schüler\n- `lehrer`: Informationen über die Lehrkräfte\n- `klassen`: Informationen über die Schulklassen\n- `faecher`: Informationen über die Unterrichtsfächer\n\n**Schulalltag und Verwaltung:**\n\n- `noten`: Informationen über die Noten der Schüler\n- `fehlzeiten`: Informationen über Fehlzeiten\n- `ags`: Informationen über die Arbeitsgemeinschaften\n- `schuelerausweise`: Informationen über die Schülerausweise\n\n**Beziehungstabellen:**\n\n- `lehrer_faecher`: Verknüpft Lehrkräfte mit den Fächern, die sie unterrichten.\n- `schueler_ag`: Verknüpft Schüler mit den Arbeitsgemeinschaften, an denen sie teilnehmen.\n\nZusammen werden diese zehn Tabellen unsere Schuldatenbank bilden."
             },
             {
               "type": "theory",
@@ -2001,7 +2001,7 @@ const COURSE = {
             {
               type: "theory",
               title: "2.6 – Einführung in unser Szenario",
-              text: "Für die praktische Arbeit entwickeln wir eine relationale Datenbank für eine fiktive Schule. Sie trägt den Namen `schule.sqlite`.\n\nUnser Ziel ist es, wichtige Informationen des Schulalltags strukturiert zu speichern und zu verwalten.\n\nDafür planen wir folgende zehn Tabellen:\n\n**Personen und Organisation:**\n- `schueler`\n- `lehrer`\n- `klassen`\n- `faecher`\n\n**Schulalltag und Verwaltung:**\n- `noten`\n- `fehlzeiten`\n- `ags`\n- `schuelerausweis`\n\n**Zuordnungen:**\n- `lehrer_fächer`\n- `schueler_ag`\n\nIn den folgenden Kapiteln werden wir diese Tabellen selbst erstellen, mit Daten füllen und miteinander verbinden.\n\nDie bisher behandelten Grundlagen helfen uns dabei, die Struktur unserer Datenbank zu verstehen und die notwendigen SQL-Befehle richtig anzuwenden."
+              text: "Für die praktische Arbeit entwickeln wir eine relationale Datenbank für eine fiktive Schule. Sie trägt den Namen `schule.sqlite`.\n\nUnser Ziel ist es, wichtige Informationen des Schulalltags strukturiert zu speichern und zu verwalten.\n\nDafür planen wir folgende zehn Tabellen:\n\n**Personen und Organisation:**\n- `schueler`\n- `lehrer`\n- `klassen`\n- `faecher`\n\n**Schulalltag und Verwaltung:**\n- `noten`\n- `fehlzeiten`\n- `ags`\n- `schuelerausweise`\n\n**Zuordnungen:**\n- `lehrer_faecher`\n- `schueler_ag`\n\nIn den folgenden Kapiteln werden wir diese Tabellen selbst erstellen, mit Daten füllen und miteinander verbinden.\n\nDie bisher behandelten Grundlagen helfen uns dabei, die Struktur unserer Datenbank zu verstehen und die notwendigen SQL-Befehle richtig anzuwenden."
             },
             {
               type: "note",
@@ -2266,15 +2266,15 @@ const COURSE = {
             },
             {
               type: "text",
-              text: "**Die wichtigsten Bereiche unserer Schule:**\n\n**`schueler`:** \n\nEnthält die grundlegenden Informationen über die Schüler, beispielsweise Name, Vorname und Geburtsdatum.\n\n**`lehrer`:** \n\nSpeichert persönliche und schulbezogene Informationen über die Lehrer.\n\n**`klassen`:** \n\nEnthält Informationen über die einzelnen Schulklassen, beispielsweise die Klassenbezeichnung und die Jahrgangsstufe.\n\n**`faecher`:** \n\nSpeichert die Fächer, die an unserer Schule unterrichtet werden.\n\n**`noten`:** \n\nDient zur Dokumentation der schulischen Leistungen der Schüler.\n\n**`fehlzeiten`** \n\nEnthält Informationen über Fehlzeiten und dessen Gründe.\n\n**`ags`** \n\nSpeichert Informationen über verschiedene Wahlfächer an unserer Schule.\n\n**`schuelerausweis`:** \n\nEnthält Ausweis-Nummer, Ausstellungsdatum und Gültigkeitsdatum der Schülerausweise."
+              text: "**Die wichtigsten Bereiche unserer Schule:**\n\n**`schueler`:** \n\nEnthält die grundlegenden Informationen über die Schüler, beispielsweise Name, Vorname und Geburtsdatum.\n\n**`lehrer`:** \n\nSpeichert persönliche und schulbezogene Informationen über die Lehrkräfte.\n\n**`klassen`:** \n\nEnthält Informationen über die einzelnen Schulklassen, beispielsweise die Klassenbezeichnung und die Jahrgangsstufe.\n\n**`faecher`:** \n\nSpeichert die Fächer, die an unserer Schule unterrichtet werden.\n\n**`noten`:** \n\nDient zur Dokumentation der schulischen Leistungen der Schüler.\n\n**`fehlzeiten`:** \n\nEnthält Informationen über Fehlzeiten und deren Gründe.\n\n**`ags`:** \n\nSpeichert Informationen über verschiedene Wahlfächer an unserer Schule.\n\n**`schuelerausweise`:** \n\nEnthält Ausweisnummer, Ausstellungsdatum und Gültigkeitsdatum der Schülerausweise."
             },
             {
               type: "text",
-              text: "**Weitere Bereiche unserer Schule:**\n\n**`lehrer_fächer`:** \n\nHält fest, welche Lehrer welche Fächer unterrichten.\n\n**`schueler_ag`:** \n\nHält fest, welche Schüler an welchen Wahlfächern teilnehmen."
+              text: "**Weitere Bereiche unserer Schule:**\n\n**`lehrer_faecher`:** \n\nHält fest, welche Lehrkräfte welche Fächer unterrichten.\n\n**`schueler_ag`:** \n\nHält fest, welche Schüler an welchen Wahlfächern teilnehmen."
             },
             {
               type: "note",
-              text: "Die Tabellen `lehrer_fächer` und `schueler_ag` haben eine besondere Aufgabe: Sie dokumentieren jeweils die **Zuordnung und Beziehung** zwischen zwei Bereichen. Warum wir solche Tabellen benötigen und wie sie funktionieren, betrachten wir später genauer. Für unsere Planung reicht zunächst die Erkenntnis, dass auch solche **Beziehungstabellen** Informationen enthalten, die wir speichern möchten."
+              text: "Die Tabellen `lehrer_faecher` und `schueler_ag` haben eine besondere Aufgabe: Sie dokumentieren jeweils die **Zuordnung und Beziehung** zwischen zwei Bereichen. Warum wir solche Tabellen benötigen und wie sie funktionieren, betrachten wir später genauer. Für unsere Planung reicht zunächst die Erkenntnis, dass auch solche **Beziehungstabellen** Informationen enthalten, die wir speichern möchten."
             },
             {
               type: "quiz",
@@ -2444,7 +2444,7 @@ const COURSE = {
               points: [
                 "Wir teilen Informationen auf mehrere Tabellen auf, damit unsere Datenbank übersichtlich und strukturiert bleibt.",
                 "Jede Tabelle behandelt einen bestimmten Themenbereich.",
-                "Für unser Schul-Szenario planen wir zehn Tabellen: ags, faecher, fehlzeiten, klassen, lehrer, lehrer_fächer, noten, schueler, schueler_ag und schuelerausweis.",
+                "Für unser Schul-Szenario planen wir zehn Tabellen: `ags`, `faecher`, `fehlzeiten`, `klassen`, `lehrer`, `lehrer_faecher`, `noten`, `schueler`, `schueler_ag` und `schuelerausweise`.",
                 "Attribute beschreiben die Eigenschaften, die wir innerhalb einer Tabelle speichern möchten.",
                 "Gute Attribute sind sinnvoll, eindeutig und passen zum Themenbereich ihrer Tabelle.",
                 "Bei der Planung überlegen wir zuerst, welche Informationen wir benötigen – erst danach beschäftigen wir uns mit der technischen Umsetzung."
@@ -2501,21 +2501,21 @@ const COURSE = {
             {
               type: "theory",
               title: "Die wichtigsten Datentypen",
-              text: "**INTEGER: Ganze Zahlen**\n\nFür Zahlen ohne Nachkommastellen, beispielsweise Alter, Anzahl oder IDs.\n\n**DOUBLE: Kommazahlen**\n\nFür Zahlen mit Nachkommastellen, beispielsweise Körpergröße oder Durchschnittswerte.\n\n**TEXT: Text**\n\nFür Zeichenketten wie Namen, Adressen oder E-Mail-Adressen.\n\n**BOOLEAN: Wahrheitswerte**\n\nFür Daten, die wahr (true) oder falsch (false) sein können.\n\n**NULL: Kein vorhandener Wert**\n\nKennzeichnet, dass für ein Attribut aktuell kein Wert vorhanden ist. NULL ist dabei **kein gewöhnlicher Datentyp**, sondern ein **besonderer Wert**."
+              text: "SQLite verwendet die Speicherklassen **INTEGER**, **REAL**, **TEXT**, **BLOB** und **NULL**. Die in einer Tabellendefinition angegebenen Typnamen bestimmen vor allem die **Typaffinität** einer Spalte; SQLite erzwingt den Typ der gespeicherten Werte grundsätzlich nicht starr.\n\n**INTEGER: Ganze Zahlen**\n\nFür Zahlen ohne Nachkommastellen, beispielsweise Alter, Anzahl oder IDs.\n\n**REAL: Kommazahlen**\n\nFür Zahlen mit Nachkommastellen, beispielsweise Körpergröße oder Durchschnittswerte.\n\n**TEXT: Text**\n\nFür Zeichenketten wie Namen, Adressen, E-Mail-Adressen und Datumsangaben im Format `YYYY-MM-DD`.\n\n**Wahrheitswerte**\n\nSQLite besitzt keine eigene BOOLEAN-Speicherklasse. Üblicherweise werden Wahrheitswerte als `INTEGER` mit `0` für falsch und `1` für wahr gespeichert.\n\n**NULL: Kein vorhandener Wert**\n\nKennzeichnet, dass für ein Attribut aktuell kein Wert vorhanden ist. NULL ist dabei **kein gewöhnlicher Datentyp**, sondern ein **besonderer Wert**."
             },
             {
               type: "task",
               title: "Passende Datentypen zuordnen",
               level: "Leicht",
-              text: "Du möchtest Informationen über Schüler speichern. Ordne **folgenden Attributen** den **sinnvollsten Datentyp** zu: \n\n- schuelerID \n- vorname \n- nachname \n- schueleralter \n- körpergrösse \n- geburtsdatum \n\nÜberlege, welche **Art von Information** jeweils gespeichert werden soll.",
+              text: "Du möchtest Informationen über Schüler speichern. Ordne **folgenden Attributen** den **sinnvollsten Datentyp** zu: \n\n- id \n- vorname \n- nachname \n- schueleralter \n- koerpergroesse \n- geburtsdatum \n\nÜberlege, welche **Art von Information** jeweils gespeichert werden soll.",
               hint: "Namen bestehen aus Zeichen, Alter aus ganzen Zahlen und Körpergrößen können Nachkommastellen enthalten.",
-              solution: "schuelerID → INTEGER\nvorname → TEXT\nnachname → TEXT\nschueleralter → INTEGER\nkoerpergroesse → DOUBLE\ngeburtsdatum → TEXT",
-              explain: "Der Datentyp richtet sich nach der Art der gespeicherten Information: \n\n Namen benötigen `TEXT`, ganze Zahlen `INTEGER` und Zahlen mit Nachkommastellen `DOUBLE`. Das Geburtsdatum kann in SQL beispielsweise als `TEXT` gespeichert werden."
+              solution: "id → INTEGER\nvorname → TEXT\nnachname → TEXT\nschueleralter → INTEGER\nkoerpergroesse → REAL\ngeburtsdatum → TEXT",
+              explain: "Der Datentyp richtet sich nach der Art der gespeicherten Information: Namen benötigen `TEXT`, ganze Zahlen `INTEGER` und Zahlen mit Nachkommastellen `REAL`. In SQLite speichern wir ein Geburtsdatum hier als `TEXT`, am besten im Format `YYYY-MM-DD`."
             },
             {
               type: "theory",
               title: "Die besondere Rolle des Primärschlüssels",
-              text: "Jeder Datensatz einer Tabelle sollte eindeutig identifizierbar sein. \n\nDafür verwendet man einen **Primärschlüssel (Primary Key)**.\n\nDer Primärschlüssel ist ein Attribut oder eine Kombination mehrerer Attribute, deren Wert jeden Datensatz **eindeutig** kennzeichnet.\n\n**Beispiel:**\n\nDas Attribut `schueler_id` identifieziert jeden einzelnen Schüler **eindeutig**. So können Schüler desselben Namens unterschieden werden."
+              text: "Jeder Datensatz einer Tabelle sollte eindeutig identifizierbar sein. \n\nDafür verwendet man einen **Primärschlüssel (Primary Key)**.\n\nDer Primärschlüssel ist ein Attribut oder eine Kombination mehrerer Attribute, deren Wert jeden Datensatz **eindeutig** kennzeichnet.\n\n**Beispiel:**\n\nDas Attribut `schueler_id` identifiziert jeden einzelnen Schüler **eindeutig**. So können Schüler desselben Namens unterschieden werden."
             },
             {
               type: "tip",
@@ -2621,9 +2621,9 @@ const COURSE = {
                 "**Attribute** beschreiben die Eigenschaften eines Objekts und entsprechen den Spalten einer Tabelle.",
                 "Jedes Attribut besitzt einen **Datentyp**, der die Art der gespeicherten Informationen festlegt:",
                 "**INTEGER:** Ganze Zahlen",
-                "**DOUBLE:** Kommazahlen",
+                "**REAL:** Kommazahlen",
                 "**TEXT:** Zeichenketten und Text",
-                "**BOOLEAN:** Wahrheitswerte",
+                "**Wahrheitswerte:** In SQLite üblicherweise als INTEGER `0` (falsch) oder `1` (wahr) gespeichert.",
                 "**Primärschlüssel (Primary Key):** Identifiziert jeden Datensatz eindeutig und darf nicht NULL sein.",
                 "**NULL:** Kennzeichnet, dass kein konkreter Wert vorhanden ist. NULL ist nicht dasselbe wie 0 oder leerer Text.",
                 "Pflichtangaben müssen einen Wert enthalten, optionale Angaben dürfen NULL sein."
@@ -2642,7 +2642,7 @@ const COURSE = {
             },
             {
               type: "theory",
-              title: "Wie funktionniert CREATE TABLE?",
+              title: "Wie funktioniert CREATE TABLE?",
               text: "Mit dem SQL-Befehl `CREATE TABLE` kannst du eine neue Tabelle in einer Datenbank erstellen.\n" +
                       "\n" +
                       "`CREATE TABLE` teilt der Datenbank mit, dass du einen neuen Speicherort für eine bestimmte Art von Daten anlegen möchtest.\n" +
@@ -2769,8 +2769,8 @@ const COURSE = {
               type: "task",
               title: "Erstellen einer Fächer-Tabelle",
               level: "Leicht",
-              text: "Erstelle eine Tabelle mit dem Namen `faecher` in der online SQL IDE: `https://paulmassmann.github.io/sql-playground/`\n\n Du musst dafür keine neue Datenbank importieren, sondern kannst direkt im Editor anfangen. \n\nDie Tabelle soll folgende Attribute besitzen:\n\n- `name` mit dem Datentyp `TEXT`\n- `kuerzel` mit dem Datentyp `TEXT`\n\nVerwende dafür den gelernten Befehl.",
-              hint: "Nutze für das Erstellen einer Tabelle immer die Struktur \n\n`CREATE TABLE tabellenname(attribut datentyp, [...]);`",
+              text: "Erstelle in der SQL-IDE (`https://paulmassmann.github.io/sql-playground/`) eine Tabelle mit dem Namen `faecher`.\n\nDu musst dafür keine neue Datenbank importieren, sondern kannst direkt im Editor anfangen.\n\nDie Tabelle soll folgende Attribute besitzen:\n\n- `name` mit dem Datentyp `TEXT`\n- `kuerzel` mit dem Datentyp `TEXT`\n\nVerwende dafür den gelernten Befehl.",
+              hint: "Verwende als vereinfachte Platzhalter-Notation (nicht direkt ausführbares SQL):\n\n`CREATE TABLE tabellenname (attribut datentyp, weitere_attributdefinitionen);`\n\nErsetze `weitere_attributdefinitionen` durch die übrigen Spalten.",
               solution: "CREATE TABLE faecher (\n  name TEXT,\n  kuerzel TEXT\n);",
               explain: "Mit `CREATE TABLE faecher` wird die neue Tabelle erstellt. \n\nInnerhalb der Klammern werden anschließend die beiden Attribute `name` und `kuerzel` definiert. \n\nBeide erhalten den Datentyp `TEXT`, da sie Textinformationen speichern."
             },
@@ -2790,23 +2790,23 @@ const COURSE = {
             {
               type: "deepen",
               title: "PRIMARY KEY: Der Primärschlüssel",
-              text: "Ein **Primärschlüssel (PRIMARY KEY)** kennzeichnet ein Attribut, das jeden Datensatz einer Tabelle eindeutig identifiziert.\n\nDabei gelten zwei wichtige Regeln:\n\n- Jeder Wert muss **eindeutig** sein. Zwei Datensätze dürfen also nicht denselben Primärschlüssel besitzen.\n- Ein Primärschlüssel darf niemals **NULL** sein.\n\nHäufig verwendet man dafür eine ID, beispielsweise `SchuelerID` oder `FachID`.\n\n**Beispiel:**",
-              code: "CREATE TABLE faecher (\n  FachID INTEGER PRIMARY KEY,\n  name TEXT,\n  kuerzel TEXT\n);",
+              text: "Ein **Primärschlüssel (PRIMARY KEY)** kennzeichnet ein Attribut, das jeden Datensatz einer Tabelle eindeutig identifiziert.\n\nDabei gelten zwei wichtige Regeln:\n\n- Jeder Wert muss **eindeutig** sein. Zwei Datensätze dürfen also nicht denselben Primärschlüssel besitzen.\n- Ein Primärschlüssel darf niemals **NULL** sein.\n\nHäufig verwendet man dafür eine ID, zum Beispiel die Spalte `id`.\n\n**Beispiel:**",
+              code: "CREATE TABLE faecher (\n  id INTEGER PRIMARY KEY,\n  name TEXT,\n  kuerzel TEXT\n);",
               note: "In SQLite wird ein Attribut mit `INTEGER PRIMARY KEY` automatisch als Primärschlüssel definiert. Die Datenbank sorgt dafür, dass jeder Datensatz eine eindeutige ID erhält."
             },
             {
               type: "deepen",
               title: "UNIQUE: Einzigartige Werte",
               text: "Mit der Einschränkung **UNIQUE** legst du fest, dass ein Attribut keine doppelten Werte enthalten darf.\n\nDas ist besonders sinnvoll, wenn bestimmte Informationen innerhalb einer Tabelle nur einmal vorkommen sollen.\n\n**Beispiel:** Das Kürzel eines Schulfachs soll eindeutig sein. Es darf also nicht zwei Fächer mit dem Kürzel `M` geben.",
-              code: "CREATE TABLE faecher (\n  FachID INTEGER PRIMARY KEY,\n  name TEXT,\n  kuerzel TEXT UNIQUE\n);",
+              code: "CREATE TABLE faecher (\n  id INTEGER PRIMARY KEY,\n  name TEXT,\n  kuerzel TEXT UNIQUE\n);",
               note: "`UNIQUE` und `PRIMARY KEY` haben eine Gemeinsamkeit: Beide verhindern doppelte Werte. Ein Primärschlüssel darf zusätzlich niemals NULL sein. Eine UNIQUE-Spalte kann in SQLite dagegen grundsätzlich NULL enthalten."
             },
             {
               type: "deepen",
               title: "NOT NULL: Pflichtangaben festlegen",
               text: "Mit **NOT NULL** legst du fest, dass ein Attribut zwingend einen Wert enthalten muss.\n\nEin Datensatz darf bei diesem Attribut also nicht einfach NULL enthalten.\n\n**Beispiel:** Jedes Fach benötigt einen Namen. Deshalb soll das Attribut `name` verpflichtend sein.",
-              code: "CREATE TABLE faecher (\n  FachID INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  kuerzel TEXT UNIQUE\n);",
-              note: "`NOT NULL` verhindert fehlende Werte, aber keine doppelten Werte."
+              code: "CREATE TABLE faecher (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  kuerzel TEXT UNIQUE\n);",
+              note: "`NOT NULL` verhindert `NULL`-Werte, aber keine doppelten Werte und keine leeren Texte wie `''`. Wenn leere Texte ebenfalls ausgeschlossen werden sollen, ist eine zusätzliche `CHECK`-Einschränkung nötig."
             },
             {
               type: "quiz",
@@ -2845,17 +2845,17 @@ const COURSE = {
               type: "task",
               title: "Erstellen einer Schüler-Tabelle",
               level: "Mittel",
-              text: "Erstelle eine Tabelle mit dem Namen `schueler` in der online SQL IDE: `https://paulmassmann.github.io/sql-playground/`\n\n Du musst dafür keine neue Datenbank importieren, sondern kannst direkt im Editor weiterarbeiten. \n\nDie Tabelle soll folgende Attribute besitzen:\n\n- `schueler_id` stellt den Primärschlüssel mit dem Datentyp `INTEGER` dar\n- `vorname` mit dem Datentyp `TEXT`. Dieses Attribut soll keine leeren Werte enthalten\n- `nachname` mit dem Datentyp `TEXT`. Dieses Attribut soll keine leeren Werte enthalten\n- `geburtsdatum` mit dem Datentyp `INTEGER`\n- `wohnort` mit dem Datentyp `TEXT`\n- `email` als einzigartiges Atttribut mit dem Datentyp `TEXT`\n\nVerwende dafür den gelernten Befehl und die gelernten Einschränkungen.",
-              hint: "Nutze für das Erstellen einer Tabelle immer die Struktur \n\n`CREATE TABLE tabellenname(attribut datentyp, [...]);` \n\n Nutze die Einschränkungen `PRIMARY KEY`, `NOT NULL` und `UNIQUE`",
+              text: "Erstelle eine Tabelle mit dem Namen `schueler` in der SQL-IDE: `https://paulmassmann.github.io/sql-playground/`\n\nDu musst dafür keine neue Datenbank importieren, sondern kannst direkt im Editor weiterarbeiten.\n\nDie Tabelle soll folgende Attribute besitzen:\n\n- `id` als Primärschlüssel mit dem Datentyp `INTEGER`\n- `vorname` mit dem Datentyp `TEXT`; der Wert darf nicht `NULL` sein\n- `nachname` mit dem Datentyp `TEXT`; der Wert darf nicht `NULL` sein\n- `geburtsdatum` mit dem Datentyp `TEXT` (Format `YYYY-MM-DD`)\n- `wohnort` mit dem Datentyp `TEXT`\n- `email` mit dem Datentyp `TEXT`; falls angegeben, muss die E-Mail-Adresse eindeutig sein\n\nVerwende dafür den gelernten Befehl und die gelernten Einschränkungen.",
+              hint: "Verwende als vereinfachte Platzhalter-Notation (nicht direkt ausführbares SQL):\n\n`CREATE TABLE tabellenname (attribut datentyp, weitere_attributdefinitionen);`\n\nErsetze `weitere_attributdefinitionen` durch die übrigen Spalten. Nutze die Einschränkungen `PRIMARY KEY`, `NOT NULL` und `UNIQUE`.",
               solution: "CREATE TABLE schueler(\n" +
-                      "  schueler_id INTEGER PRIMARY KEY,\n" +
+                      "  id INTEGER PRIMARY KEY,\n" +
                       "  vorname TEXT NOT NULL,\n" +
                       "  nachname TEXT NOT NULL,\n" +
-                      "  geburtsdatum INTEGER,\n" +
+                      "  geburtsdatum TEXT,\n" +
                       "  wohnort TEXT,\n" +
                       "  email TEXT UNIQUE\n" +
                       ");",
-              explain: "Mit `CREATE TABLE schueler` wird die neue Tabelle erstellt. \n\nInnerhalb der Klammern werden anschließend die Attribute definiert. \n\nMit `PRIMARY KEY`legen wir fest das `schueler_id` der Primärschlüssel der Tabelle ist. \n\n`NOT NULL` legt fest, dass jeder Datensatz einen nicht leeren Wert für `vorname` und `nachname` enthalten muss. \n\n`UNIQUE` legt fest, dass jeder Schüler eine einzigartige Email besitzen kann, welche sich niemals doppelt."
+              explain: "Mit `CREATE TABLE schueler` wird die neue Tabelle erstellt. Innerhalb der Klammern werden anschließend die Attribute definiert.\n\nMit `PRIMARY KEY` legen wir fest, dass `id` der Primärschlüssel der Tabelle ist.\n\n`NOT NULL` verhindert bei `vorname` und `nachname`, dass der Wert `NULL` ist. Leere Texte wie `''` sind damit weiterhin möglich.\n\n`UNIQUE` stellt sicher, dass angegebene E-Mail-Adressen nicht doppelt vorkommen. Da `email` nicht `NOT NULL` ist, darf der Wert fehlen."
             },
             {
               type: "summary",
@@ -3077,7 +3077,7 @@ const COURSE = {
               type: "task",
               title: "Die Schüler-Tabelle erweitern",
               level: "Leicht",
-              text: "Öffne die online SQL IDE: `https://paulmassmann.github.io/sql-playground/`\n\nVerwende deine bereits erstellte Tabelle `schueler`.\n\nFüge der Tabelle eine neue Spalte mit folgenden Eigenschaften hinzu:\n\n- Name: `telefonnummer`\n- Datentyp: `TEXT`\n\nVerwende dafür `ALTER TABLE`.",
+              text: "Öffne die SQL-IDE (`https://paulmassmann.github.io/sql-playground/`).\n\nVerwende deine bereits erstellte Tabelle `schueler`.\n\nFüge der Tabelle eine neue Spalte mit folgenden Eigenschaften hinzu:\n\n- Name: `telefonnummer`\n- Datentyp: `TEXT`\n\nVerwende dafür `ALTER TABLE`.",
               hint: "Verwende die Struktur:\n\n`ALTER TABLE tabellenname ADD COLUMN attribut DATENTYP;`",
               solution: "ALTER TABLE schueler\nADD COLUMN telefonnummer TEXT;",
               explain: "Mit `ALTER TABLE schueler` wählen wir die bestehende Tabelle aus.\n\n`ADD COLUMN telefonnummer TEXT` fügt anschließend die neue Spalte hinzu."
@@ -3279,7 +3279,7 @@ const COURSE = {
               type: "task",
               title: "Eine Test-Tabelle löschen",
               level: "Leicht",
-              text: "Öffne die online SQL IDE: `https://paulmassmann.github.io/sql-playground/`\n\nErstelle zunächst eine kleine Test-Tabelle:\n\n`CREATE TABLE test (name TEXT);`\n\nLösche diese Tabelle anschließend mit dem gelernten Befehl.",
+              text: "Öffne die SQL-IDE (`https://paulmassmann.github.io/sql-playground/`).\n\nErstelle zunächst eine kleine Test-Tabelle:\n\n`CREATE TABLE test (name TEXT);`\n\nLösche diese Tabelle anschließend mit dem gelernten Befehl.",
               hint: "Die Grundstruktur lautet:\n\n`DROP TABLE tabellenname;`",
               solution: "DROP TABLE test;",
               explain: "Mit `DROP TABLE test` wird die vollständige Tabelle `test` gelöscht. \n\nIhre Struktur und alle möglicherweise gespeicherten Datensätze werden entfernt."
@@ -3382,9 +3382,9 @@ const COURSE = {
                   feedback: "INTEGER wird für ganze Zahlen verwendet."
                 },
                 {
-                  text: "DOUBLE",
+                  text: "REAL",
                   correct: false,
-                  feedback: "DOUBLE eignet sich für Zahlen mit Nachkommastellen."
+                  feedback: "REAL eignet sich in SQLite für Zahlen mit Nachkommastellen."
                 },
                 {
                   text: "TEXT",
@@ -3394,7 +3394,7 @@ const COURSE = {
                 {
                   text: "BOOLEAN",
                   correct: false,
-                  feedback: "BOOLEAN wird für Wahrheitswerte verwendet."
+                  feedback: "SQLite akzeptiert BOOLEAN als Typnamen, besitzt aber keine eigene BOOLEAN-Speicherklasse. Wahrheitswerte werden üblicherweise als INTEGER 0 (falsch) oder 1 (wahr) gespeichert."
                 }
               ],
               explanation: "Der Datentyp muss immer zur Art der Information passen, die gespeichert werden soll."
@@ -3477,7 +3477,7 @@ const COURSE = {
               type: "task",
               title: "Eine Tabelle erstellen",
               level: "Leicht",
-              text: "Erstelle in der SQL IDE (`https://paulmassmann.github.io/sql-playground/`) eine Tabelle mit dem Namen `lehrer`.\n\nSie soll folgende Attribute besitzen:\n\n- `lehrer_id`: INTEGER, Primärschlüssel\n- `vorname`: TEXT, darf nicht NULL sein\n- `nachname`: TEXT, darf nicht NULL sein\n- `email`: TEXT, muss eindeutig sein\n\nVerwende `CREATE TABLE` und die passenden Einschränkungen.",
+              text: "Erstelle in der SQL-IDE (`https://paulmassmann.github.io/sql-playground/`) eine Tabelle mit dem Namen `lehrer`.\n\nSie soll folgende Attribute besitzen:\n\n- `lehrer_id`: INTEGER, Primärschlüssel\n- `vorname`: TEXT, darf nicht `NULL` sein\n- `nachname`: TEXT, darf nicht `NULL` sein\n- `email`: TEXT, muss eindeutig sein, falls sie angegeben wird\n\nVerwende `CREATE TABLE` und die passenden Einschränkungen.",
               hint: "Beginne mit `CREATE TABLE lehrer (` und definiere anschließend die vier Attribute mit ihren Datentypen und Einschränkungen.",
               solution: "CREATE TABLE lehrer (\n  lehrer_id INTEGER PRIMARY KEY,\n  vorname TEXT NOT NULL,\n  nachname TEXT NOT NULL,\n  email TEXT UNIQUE\n);",
               explain: "Mit `CREATE TABLE` wird die Tabelle `lehrer` angelegt. \n\nDie `lehrer_id` identifiziert jeden Datensatz eindeutig. \n\n`NOT NULL` macht Vorname und Nachname zu Pflichtangaben. \n\n`UNIQUE` verhindert doppelte E-Mail-Adressen."
@@ -3615,7 +3615,7 @@ const COURSE = {
               type: "task",
               title: "Abschlussaufgabe: Eine Tabelle verwalten",
               level: "Schwer",
-              text: "Du sollst eine neue Tabelle für die Wahlfächer deiner Schule erstellen und anschließend ihre Struktur verändern. Nutze für die folgenden Aufgaben die online SQL IDE: \n\n`**https://paulmassmann.github.io/sql-playground/**`\n\n**Aufgabe 1:**\n\nErstelle eine Tabelle `ags` mit folgenden Attributen:\n\n- `ag_id`: INTEGER, Primärschlüssel\n- `name`: TEXT, Pflichtangabe\n- `beschreibung`: TEXT\n\n \n\n**Aufgabe 2:**\n\n- Füge eine Spalte `treffpunkt` mit dem Datentyp TEXT hinzu.\n- Benenne `beschreibung` in `details` um.\n- Entferne die Spalte `treffpunkt` wieder.\n\n \n\n**Aufgabe 3:**\n\n- Lösche die Tabelle `ags` vollständig, jedoch nur, falls diese existiert.\n\n \n\nFormuliere alle benötigten SQL-Anweisungen in der richtigen Reihenfolge.",
+              text: "Du sollst eine neue Tabelle für die Wahlfächer deiner Schule erstellen und anschließend ihre Struktur verändern. Nutze dafür die SQL-IDE: https://paulmassmann.github.io/sql-playground/\n\n**Aufgabe 1:**\n\nErstelle eine Tabelle `ags` mit folgenden Attributen:\n\n- `ag_id`: INTEGER, Primärschlüssel\n- `name`: TEXT, Pflichtangabe\n- `beschreibung`: TEXT\n\n**Aufgabe 2:**\n\n- Füge eine Spalte `treffpunkt` mit dem Datentyp TEXT hinzu.\n- Benenne `beschreibung` in `details` um.\n- Entferne die Spalte `treffpunkt` wieder.\n\n**Aufgabe 3:**\n\n- Lösche die Tabelle `ags` vollständig, jedoch nur, falls sie existiert.\n\nFormuliere alle benötigten SQL-Anweisungen in der richtigen Reihenfolge.",
               hint: "Du benötigst insgesamt fünf SQL-Anweisungen:\n\n1. CREATE TABLE\n2. ALTER TABLE mit ADD COLUMN\n3. ALTER TABLE mit RENAME COLUMN\n4. ALTER TABLE mit DROP COLUMN\n5. DROP TABLE IF EXISTS",
               solution: "CREATE TABLE ags (\n  ag_id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  beschreibung TEXT\n);\n\nALTER TABLE ags\nADD COLUMN treffpunkt TEXT;\n\nALTER TABLE ags\nRENAME COLUMN beschreibung TO details;\n\nALTER TABLE ags\nDROP COLUMN treffpunkt;\n\nDROP TABLE IF EXISTS ags;",
               explain: "Zunächst wird die Tabelle `ags` mit ihren drei Attributen erstellt. \n\nAnschließend wird sie um die Spalte `treffpunkt` erweitert. \n\nDanach wird `beschreibung` in `details` umbenannt und `treffpunkt` wieder entfernt. \n\nZum Schluss wird die gesamte Tabelle mit DROP TABLE IF EXISTS gelöscht.\n\nDamit hast du alle drei zentralen Bereiche der Tabellenverwaltung angewendet: Erstellen, Verändern und Löschen."
@@ -3810,7 +3810,7 @@ const COURSE = {
               type: "task",
               title: "Ein neues Fach einfügen",
               level: "Leicht",
-              text: "Öffne die bereitgestellte Datenbank `schule.sqlite` aus dem Ordner `**datenbanken**` in der online SQL IDE: `**https://paulmassmann.github.io/sql-playground/**`.\n\nFüge der Tabelle `faecher` einen neuen Datensatz hinzu:\n\n- name: Französisch\n- kuerzel: FR\n\nVerwende den gelernten Befehl.",
+              text: "Öffne die bereitgestellte Datenbank `schule.sqlite` aus dem Ordner **`Datenbanken`** in der SQL-IDE (https://paulmassmann.github.io/sql-playground/).\n\nFüge der Tabelle `faecher` einen neuen Datensatz hinzu:\n\n- Name: Französisch\n- Kürzel: FR\n\nVerwende den gelernten Befehl.",
               hint: "Nutze die Struktur `INSERT INTO` mit den beiden Attributen name und kuerzel.",
               solution: "INSERT INTO faecher (name, kuerzel)\nVALUES ('Französisch', 'FR');",
               explain: "Die Anweisung fügt einen neuen Datensatz in die Tabelle `faecher` ein. Die beiden Werte werden den entsprechenden Attributen zugeordnet."
@@ -3821,7 +3821,7 @@ const COURSE = {
               level: "Mittel",
               text: "Füge mit einer einzigen SQL-Anweisung folgende drei Fächer in die Tabelle `faecher` ein:\n\n1. Wirtschaft und Recht, WR\n2. Politik und Gesellschaft, PuG\n3. Latein, LAT\n\nVerwende dafür den gelernten Befehl.",
               hint: "Du benötigst nur ein INSERT INTO und mehrere durch Kommas getrennte Wertgruppen.",
-              solution: "INSERT INTO faecher (name, kuerzel)\nVALUES\n  ('Wirschaft und Recht', 'WR'),\n  ('Politik und Gesellschaft', 'PuG'),\n  ('Latein', 'LAT');",
+              solution: "INSERT INTO faecher (name, kuerzel)\nVALUES\n  ('Wirtschaft und Recht', 'WR'),\n  ('Politik und Gesellschaft', 'PuG'),\n  ('Latein', 'LAT');",
               explain: "Alle drei Datensätze werden mit einer einzigen Anweisung eingefügt. Jede Wertgruppe entspricht einer neuen Tabellenzeile."
             },
             {
@@ -3913,10 +3913,10 @@ const COURSE = {
               type: "task",
               title: "Ein Fach aktualisieren",
               level: "Leicht",
-              text: "Wir möchten das Fach Informatik in der Tabelle `faecher` umbenennen.\n\nÄndere den Namen des Fachs mit dem Kürzel `INF` zu `Informatik und Technik`.",
+              text: "Wir möchten das Fach Informatik in der Tabelle `faecher` umbenennen.\n\nÄndere den Namen des Fachs mit dem Kürzel `IF` zu `Informatik und Technik`.",
               hint: "Verwende UPDATE, SET und eine WHERE-Bedingung mit dem Kürzel.",
               solution: "UPDATE faecher\nSET name = 'Informatik und Technik'\nWHERE kuerzel = 'IF';",
-              explain: "Durch die Bedingung wird gezielt das Fach mit dem Kürzel IF ausgewählt. Nur dessen Name wird verändert."
+              explain: "Durch die Bedingung wird gezielt das Fach mit dem Kürzel `IF` ausgewählt. Nur dessen Name wird verändert."
             },
             {
               type: "task",
@@ -3925,7 +3925,7 @@ const COURSE = {
               text: "Das Wahlfach Schach soll künftig am Donnerstag um 16:00 Uhr stattfinden.\n\nAktualisiere in der Tabelle `ags` die beiden Attribute:\n\n- wochentag: Donnerstag\n- uhrzeit: 16:00\n\nWähle die AG über ihren Namen aus.",
               hint: "Verwende zwei Zuweisungen innerhalb von SET und eine WHERE-Bedingung.",
               solution: "UPDATE ags\nSET wochentag = 'Donnerstag',\n    uhrzeit = '16:00'\nWHERE name = 'Schach-AG';",
-              explain: "Mit SET werden beide Attribute verändert. WHERE stellt sicher, dass nur das Wahfach Schach betroffen ist."
+              explain: "Mit `SET` werden beide Attribute verändert. `WHERE` stellt sicher, dass nur die Schach-AG betroffen ist."
             },
             {
               type: "note",
@@ -4063,7 +4063,7 @@ const COURSE = {
               type: "task",
               title: "Schülerinformationen abrufen",
               level: "Leicht",
-              text: "Öffne die Datenbank `schule.sqlite` aus dem Ordner `**datenbanken**` in der online SQL IDE: `https://paulmassmann.github.io/sql-playground/`\n\nFormuliere eine SQL-Abfrage, die alle Datensätze der Tabelle `schueler` anzeigt.",
+              text: "Öffne die Datenbank `schule.sqlite` aus dem Ordner **`Datenbanken`** in der SQL-IDE (https://paulmassmann.github.io/sql-playground/).\n\nFormuliere eine SQL-Abfrage, die alle Datensätze der Tabelle `schueler` anzeigt.",
               hint: "Verwende `SELECT` mit `*` und `FROM`",
               solution: "SELECT *\nFROM schueler;",
               explain: "Mit `SELECT *` werden alle Attribute ausgewählt. \n\n`FROM schueler` bestimmt die Tabelle."
@@ -4086,7 +4086,7 @@ const COURSE = {
               type: "syntax",
               title: "SELECT DISTINCT",
               code: "SELECT DISTINCT attribut\nFROM tabellenname;",
-              note: "`DISTINCT` wird direkt hinter `SELECT geschrieben und entfernt doppelte Ergebniswerte."
+              note: "`DISTINCT` wird direkt hinter `SELECT` geschrieben und entfernt doppelte Ergebniswerte."
             },
             {
               type: "deepen",
@@ -4122,7 +4122,7 @@ const COURSE = {
               type: "task",
               title: "Unterschiedliche Jahrgangsstufen",
               level: "Mittel",
-              text: "Die Schulleitung möchte wissen, welche unterschiedlichen Jahrgangsstufen in der Datenbank gespeichert sind.\n\nGib alle verschiedenen Werte des Attributs `jahrgangsstufe` aus der Tabelle `klassen` aus. \n\nArbeite mit der online **SQL IDE** und der Datenbank `schule.sqlite`",
+              text: "Die Schulleitung möchte wissen, welche unterschiedlichen Jahrgangsstufen in der Datenbank gespeichert sind.\n\nGib alle verschiedenen Werte des Attributs `jahrgangsstufe` aus der Tabelle `klassen` aus.\n\nArbeite mit der SQL-IDE und der Datenbank `schule.sqlite`.",
               hint: "Verwende `DISTINCT` direkt hinter `SELECT`.",
               solution: "SELECT DISTINCT jahrgangsstufe\nFROM klassen;",
               explain: "DISTINCT sorgt dafür, dass jede vorhandene Jahrgangsstufe nur einmal im Ergebnis erscheint."
@@ -4272,7 +4272,7 @@ const COURSE = {
               type: "task",
               title: "Schüler nach Wohnort filtern",
               level: "Einfach",
-              text: "Gib alle Schüler aus, die in München wohnen.\n\nZeige sämtliche Attribute der entsprechenden Datensätze an. \n\nArbeite mit der **SQL IDE** (`https://paulmassmann.github.io/sql-playground/`) und der Datenbank `schule.sqlite`aus dem Ordner `**datenbanken**`",
+              text: "Gib alle Schüler aus, die in München wohnen.\n\nZeige sämtliche Attribute der entsprechenden Datensätze an.\n\nArbeite mit der SQL-IDE (https://paulmassmann.github.io/sql-playground/) und der Datenbank `schule.sqlite` aus dem Ordner **`Datenbanken`**.",
               hint: "Verwende `SELECT *`, `FROM` und eine `WHERE`-Bedingung.",
               solution: "SELECT *\nFROM schueler\nWHERE wohnort = 'München';",
               explain: "`WHERE` filtert die Datensätze anhand des Wohnorts."
@@ -4281,7 +4281,7 @@ const COURSE = {
               type: "task",
               title: "Mehrere Bedingungen kombinieren",
               level: "Mittel",
-              text: "Formuliere folgende Abfragen in der SQL IDE:\n\n1. Alle Schüler aus München, die zur Klasse mit der ID 1 gehören.\n2. Alle Schüler, die in München oder Ismaning wohnen.\n3. Alle Lehrkräfte, deren Anrede nicht 'Herr' ist.",
+              text: "Formuliere in der SQL-IDE folgende Abfragen:\n\n1. Alle Schüler aus München, die zur Klasse mit der ID 1 gehören.\n2. Alle Schüler, die in München oder Ismaning wohnen.\n3. Alle Lehrkräfte, deren Anrede nicht 'Herr' ist.",
               hint: "Du benötigst `AND`, `OR` und `NOT` jeweils mindestens einmal.",
               solution: "1.\nSELECT *\nFROM schueler\nWHERE wohnort = 'München' AND klasse_id = 1;\n\n2.\nSELECT *\nFROM schueler\nWHERE wohnort = 'München' OR wohnort = 'Ismaning';\n\n3.\nSELECT *\nFROM lehrer\nWHERE NOT anrede = 'Herr';",
               explain: "`AND` verbindet zwei notwendige Bedingungen. \n\n`OR` ermöglicht alternative Bedingungen. \n\n`NOT` kehrt eine Bedingung um."
@@ -4394,7 +4394,7 @@ const COURSE = {
               type: "task",
               title: "Schüler sortieren",
               level: "Einfach",
-              text: "Arbeite in der SQL IDE (`https://paulmassmann.github.io/sql-playground/`) mit der DB `schueler.sqlite` aus dem Ordner `**datenbanken**`: \n\nGib alle Schüler aus und sortiere sie alphabetisch nach ihrem Nachnamen.\n\nVerwende dafür ORDER BY und ASC.",
+              text: "Arbeite in der SQL-IDE (https://paulmassmann.github.io/sql-playground/) mit der Datenbank `schule.sqlite` aus dem Ordner **`Datenbanken`**.\n\nGib alle Schüler aus und sortiere sie alphabetisch nach ihrem Nachnamen.\n\nVerwende dafür `ORDER BY` und `ASC`.",
               hint: "Die Sortierung erfolgt nach dem Attribut nachname.",
               solution: "SELECT *\nFROM schueler\nORDER BY nachname ASC;",
               explain: "Die Schüler werden alphabetisch nach ihrem Nachnamen sortiert."
@@ -4681,11 +4681,11 @@ const COURSE = {
             {
               type: "theory",
               title: "Eine Beziehung beschreibt eine Verbindung",
-              text: "Eine Beziehung beschreibt, wie Datensätze aus unterschiedlichen Tabellen miteinander zusammenhängen.\n\nBetrachten wir unsere Schuldatenbank: Ein Schüler gehört zu einer bestimmten Klasse. Ein Lehrer unterrichtet bestimmte Fächer. Ein Schüler besitzt einen Schülerausweis.\n\nDiese Zusammenhänge können wir als Beziehungen zwischen Tabellen darstellen.\n\nDabei werden die Tabellen nicht zu einer einzigen Tabelle zusammengefügt. Sie bleiben eigenständig und werden über bestimmte Attribute miteinander verbunden."
+              text: "Eine Beziehung beschreibt, wie Datensätze aus unterschiedlichen Tabellen miteinander zusammenhängen.\n\nBetrachten wir unsere Schuldatenbank: Ein Schüler gehört zu einer bestimmten Klasse. Eine Lehrkraft unterrichtet bestimmte Fächer. Ein Schüler kann einen Schülerausweis besitzen.\n\nDiese Zusammenhänge können wir als Beziehungen zwischen Tabellen darstellen.\n\nDabei werden die Tabellen nicht zu einer einzigen Tabelle zusammengefügt. Sie bleiben eigenständig und werden über bestimmte Attribute miteinander verbunden."
             },
             {
               type: "text",
-              text: "**Beispiele aus unserer Schuldatenbank:**\n\n- `schueler` ↔ `schuelerausweise`: Ein Schüler besitzt einen Schülerausweis.\n- `schueler` ↔ `klassen`: Ein Schüler gehört zu einer Klasse.\n- `lehrer` ↔ `faecher`: Ein Lehrer unterrichtet Fächer."
+              text: "**Beispiele aus unserer Schuldatenbank:**\n\n- `schueler` ↔ `schuelerausweise`: Ein Schüler kann einen Schülerausweis besitzen.\n- `schueler` ↔ `klassen`: Ein Schüler gehört zu einer Klasse.\n- `lehrer` ↔ `faecher`: Eine Lehrkraft unterrichtet Fächer."
             },
             {
               type: "theory",
@@ -4803,7 +4803,7 @@ const COURSE = {
                 "Kardinalitäten beschreiben, wie viele Verbindungen zwischen Datensätzen mindestens und höchstens möglich sind.",
                 "**`0..1`:** Kein oder genau ein Datensatz.",
                 "**`1`:** Genau ein Datensatz.",
-                "**`0..`*:** Kein oder beliebig viele Datensätze.",
+                "**`0..*`:** Kein oder beliebig viele Datensätze.",
                 "**`1..*`:** Mindestens ein Datensatz, möglicherweise viele.",
                 "Die erste Zahl beschreibt die Mindestanzahl, die zweite die Höchstanzahl.",
                 "Das Sternchen `*` steht für beliebig viele mögliche Verbindungen."
@@ -4823,11 +4823,11 @@ const COURSE = {
             {
               type: "theory",
               title: "1:1 Beziehungen: Eins zu eins",
-              text: "Bei einer **1:1-Beziehung** gehört jeder Datensatz der ersten Tabelle zu genau einem Datensatz der zweiten Tabelle.\n\nAuch umgekehrt darf jeder Datensatz der zweiten Tabelle nur einem Datensatz der ersten Tabelle zugeordnet sein.\n\n**Beispiel:** Ein Schüler besitzt einen Schülerausweis. Jeder Schülerausweis gehört wiederum zu genau einem Schüler."
+              text: "Bei einer **1:1-Beziehung** kann jeder Datensatz höchstens einem Datensatz der anderen Tabelle zugeordnet sein. Ob die Zuordnung verpflichtend oder optional ist, hängt vom jeweiligen Modell ab.\n\n**Beispiel:** Ein Schüler kann keinen oder einen Schülerausweis besitzen. Jeder vorhandene Schülerausweis gehört genau zu einem Schüler."
             },
             {
               type: "text",
-              text: "**Vereinfachte Darstellung:**\n\n`schueler` 1 ───── 1 `schuelerausweise`"
+              text: "**Vereinfachte Darstellung:**\n\n`schueler` 0..1 ───── 1 `schuelerausweise`"
             },
             {
               type: "theory",
@@ -4874,16 +4874,16 @@ const COURSE = {
               type: "task",
               title: "Beziehungstypen zuordnen",
               level: "Leicht",
-              text: "Ordne den folgenden Situationen den passenden Beziehungstyp zu:\n\n1. Ein Schüler besitzt genau einen Schülerausweis.\n2. Eine Klasse besteht aus mehreren Schülern.\n3. Ein Lehrer unterrichtet mehrere Fächer und ein Fach wird von mehreren Lehrern unterrichtet.\n\nVerwende die Schreibweisen `1:1`, `1:n` und `n:m`.",
+              text: "Ordne den folgenden Situationen den passenden Beziehungstyp zu:\n\n1. Ein Schüler kann keinen oder einen Schülerausweis besitzen.\n2. Eine Klasse besteht aus mehreren Schülern.\n3. Ein Lehrer unterrichtet mehrere Fächer und ein Fach wird von mehreren Lehrern unterrichtet.\n\nVerwende die Schreibweisen `1:1`, `1:n` und `n:m`.",
               hint: "Überlege bei jeder Situation, ob eine oder beide Seiten mehrere Verbindungen besitzen können.",
-              solution: "1. schueler 1 ───── 1 schuelerausweis\n2. klasse 1 ───── n schueler\n3. lehrer n ───── m feacher",
+              solution: "1. schueler 0..1 ───── 1 schuelerausweise\n2. klasse 1 ───── n schueler\n3. lehrer n ───── m faecher",
               explain: "Die Zuordnung hängt davon ab, wie viele Datensätze auf beiden Seiten miteinander verbunden sein können."
             },
             {
               type: "summary",
               title: "Zusammenfassung",
               points: [
-                "**1:1:** Beide Seiten können jeweils nur einem Datensatz zugeordnet sein.",
+                "**1:1:** Jeder Datensatz ist höchstens einem Datensatz der anderen Tabelle zugeordnet; die Zuordnung kann je nach Modell verpflichtend oder optional sein.",
                 "**1:n:** Ein Datensatz auf einer Seite kann mehreren Datensätzen auf der anderen Seite zugeordnet sein.",
                 "**n:m:** Auf beiden Seiten sind mehrere Zuordnungen möglich.",
                 "Der Beziehungstyp hängt davon ab, wie die Datensätze fachlich miteinander zusammenhängen."
@@ -5101,11 +5101,11 @@ const COURSE = {
             {
               type: "theory",
               title: "Unsere Beziehung: Schüler und Schülerausweise",
-              text: "Wir möchten in unserer Schuldatenbank speichern, welcher Schüler welchen Schülerausweis besitzt.\n\nDafür verwenden wir zwei Tabellen:\n\n- `schueler`: Enthält die Informationen über die Schüler.\n- `schuelerausweise`: Enthält Ausweisnummer, Ausstellungsdatum und Gültigkeitsdatum.\n\nJeder Schüler besitzt genau einen Schülerausweis. Jeder Schülerausweis gehört genau einem Schüler.\n\nEs handelt sich also um eine 1:1-Beziehung."
+              text: "Wir möchten in unserer Schuldatenbank speichern, welcher Schüler welchem Schülerausweis zugeordnet ist.\n\nDafür verwenden wir zwei Tabellen:\n\n- `schueler`: Enthält die Informationen über die Schüler.\n- `schuelerausweise`: Enthält Ausweisnummer, Ausstellungsdatum und Gültigkeitsdatum.\n\nEin Schüler kann keinen oder höchstens einen Schülerausweis besitzen. Jeder vorhandene Schülerausweis gehört genau einem Schüler.\n\nEs handelt sich also um eine 1:1-Beziehung mit optionaler Zuordnung auf der Schülerseite."
             },
             {
               type: "text",
-              text: "**Beziehung:**\n\n`schueler` 1 ───── 1 `schuelerausweise`\n\nDie Tabelle `schuelerausweise` benötigt einen Fremdschlüssel, der auf einen Schüler verweist."
+              text: "**Beziehung:**\n\n`schueler` 0..1 ───── 1 `schuelerausweise`\n\nDie Tabelle `schuelerausweise` benötigt einen Fremdschlüssel, der auf einen Schüler verweist."
             },
             {
               type: "theory",
@@ -5121,13 +5121,13 @@ const COURSE = {
             },
             {
               type: "text",
-              text: "**Merke: **\n\nDadurch, dass jeder Schülerausweis mithilfe des **Fremdschlüssels** auf eine einzigartige Eigenschaft (Primärschlüssel) eines Schülers **verweist**, wissen wir, **welcher Schülerausweis zu welchem Schüler** gehört."
+              text: "**Merke:**\n\nDer Fremdschlüssel verweist auf den Primärschlüssel eines Schülers. So lässt sich jeder Schülerausweis dem zugehörigen Schüler zuordnen."
             },
             {
               type: "task",
               title: "Unsere 1:1-Beziehung erstellen",
               level: "Mittel",
-              text: "Erstelle selbstständig die Tabelle `schueler` und `schuelerausweise` und verknüpfe die Tabelle `schuelerausweise` beim Erstellen mit der Tabelle `schueler`, indem du den Primärschlüssel der Tabelle `schueler` als Fremdschlüssel der Tabelle `schuelerausweise` erstellst.\n\nArbeite in der online SQL IDE: `https://paulmassmann.github.io/sql-playground/` \n\nVerwende folgende Attribute für die Tabelle `schueler`:\n\n- `id`: INTEGER, Primärschlüssel\n- `vorname`: TEXT\n- `nachname`: TEXT\n- `geburtsdatum`: TEXT \n\nVerwende folgende Attribute für die Tabelle `schuelerausweise`:\n\n- `id`: INTEGER, Primärschlüssel\n- `schueler_id`: INTEGER, Fremdschlüssel, eindeutig und Pflichtangabe\n- `ausweisnummer`: TEXT, eindeutig\n- `ausgestellt_am`: TEXT\n- `gueltig_bis`: TEXT\n\nAchte darauf, dass jeder Schüler höchstens einen Schülerausweis besitzen kann.",
+              text: "Erstelle selbstständig die Tabellen `schueler` und `schuelerausweise`. Verknüpfe sie, indem du in `schuelerausweise` einen Fremdschlüssel auf den Primärschlüssel von `schueler` definierst.\n\nArbeite in der SQL-IDE (https://paulmassmann.github.io/sql-playground/).\n\nVerwende folgende Attribute für die Tabelle `schueler`:\n\n- `id`: INTEGER, Primärschlüssel\n- `vorname`: TEXT\n- `nachname`: TEXT\n- `geburtsdatum`: TEXT im Format `YYYY-MM-DD`\n\nVerwende folgende Attribute für die Tabelle `schuelerausweise`:\n\n- `id`: INTEGER, Primärschlüssel\n- `schueler_id`: INTEGER, Fremdschlüssel, eindeutig und Pflichtangabe\n- `ausweisnummer`: TEXT, eindeutig\n- `ausgestellt_am`: TEXT im Format `YYYY-MM-DD`\n- `gueltig_bis`: TEXT im Format `YYYY-MM-DD`\n\nEin Schüler kann keinen oder höchstens einen Schülerausweis besitzen.",
               hint: "Du benötigst `PRIMARY KEY`, `FOREIGN KEY`, `REFERENCES`, `UNIQUE` und `NOT NULL`.",
               solution: "CREATE TABLE schueler (\n" +
                       "  id INTEGER PRIMARY KEY,\n" +
@@ -5190,7 +5190,7 @@ const COURSE = {
               type: "summary",
               title: "Zusammenfassung",
               points: [
-                "Eine 1:1-Beziehung verbindet jeweils einen Datensatz mit genau einem anderen.",
+                "Bei einer 1:1-Beziehung ist jeder Datensatz höchstens einem Datensatz der anderen Tabelle zugeordnet; ob die Zuordnung verpflichtend ist, hängt vom Modell ab.",
                 "Wir setzen sie mithilfe eines Fremdschlüssels um.",
                 "Bei einer 1:1-Beziehung kann der Fremdschlüssel grundsätzlich in **einer der beiden** Tabellen stehen.",
                 "Der Fremdschlüssel muss auf eindeutige Zuordnungen beschränkt sein (`UNIQUE`).",
@@ -5226,19 +5226,19 @@ const COURSE = {
               type: "syntax",
               title: "Eine 1:n-Beziehung erstellen",
               text: "Die folgende vereinfachte Struktur zeigt, wie die Tabellen miteinander verbunden werden.",
-              code: "CREATE TABLE klassen (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL\n);\n\nCREATE TABLE schueler (\n  id INTEGER PRIMARY KEY,\n  vorname TEXT NOT NULL,\n  nachname TEXT NOT NULL,\n  klasse_id INTEGER,\n  FOREIGN KEY (klasse_id)\n    REFERENCES klassen(id)\n);",
-              note: "Der Fremdschlüssel `klasse_id` befindet sich in der Tabelle `schueler`, also auf der n-Seite der Beziehung."
+              code: "CREATE TABLE klassen (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL\n);\n\nCREATE TABLE schueler (\n  id INTEGER PRIMARY KEY,\n  vorname TEXT NOT NULL,\n  nachname TEXT NOT NULL,\n  klasse_id INTEGER NOT NULL,\n  FOREIGN KEY (klasse_id)\n    REFERENCES klassen(id)\n);",
+              note: "Der Fremdschlüssel `klasse_id` befindet sich in der Tabelle `schueler`, also auf der n-Seite der Beziehung. `NOT NULL` macht die Klassenzuordnung verpflichtend."
             },
             {
               type: "task",
               title: "Unsere 1:n-Beziehung erstellen",
               level: "Mittel",
-              text: "Arbeite in der online SQL IDE: `https://paulmassmann.github.io/sql-playground/`. \n\nDu musst keine Datenbank importieren. \n\nErstelle zwei Tabellen für ein vereinfachtes Schulbeispiel:\n\n**Tabelle `klassen`:**\n\n- `id`: INTEGER, Primärschlüssel\n- `name`: TEXT\n\n**Tabelle `schueler`:**\n\n- `id`: INTEGER, Primärschlüssel\n- `vorname`: TEXT\n- `nachname`: TEXT\n- `klasse_id`: INTEGER, Fremdschlüssel\n\nVerknüpfe `schueler.klasse_id` mit `klassen.id`.",
+              text: "Arbeite in der SQL-IDE (https://paulmassmann.github.io/sql-playground/).\n\nDu musst keine Datenbank importieren.\n\nErstelle zwei Tabellen für ein vereinfachtes Schulbeispiel:\n\n**Tabelle `klassen`:**\n\n- `id`: INTEGER, Primärschlüssel\n- `name`: TEXT\n\n**Tabelle `schueler`:**\n\n- `id`: INTEGER, Primärschlüssel\n- `vorname`: TEXT\n- `nachname`: TEXT\n- `klasse_id`: INTEGER, NOT NULL und Fremdschlüssel\n\nVerknüpfe `schueler.klasse_id` mit `klassen.id`.",
               hint: "Erstelle zuerst die Tabelle `klassen`. Anschließend kannst du in der Tabelle `schueler` den Fremdschlüssel definieren.",
               solution: "CREATE TABLE klassen (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL\n);" +
                       "\n\n--------------------------"+
-                      "\n\nCREATE TABLE schueler (\n  id INTEGER PRIMARY KEY,\n  vorname TEXT NOT NULL,\n  nachname TEXT NOT NULL,\n  klasse_id INTEGER,\n  FOREIGN KEY (klasse_id)\n    REFERENCES klassen(id)\n);",
-              explain: "Die Tabelle `schueler` enthält den Fremdschlüssel `klasse_id`. \n\nEr verweist auf eine Klasse. \n\nMehrere Schüler können dieselbe `klasse_id` besitzen. \n\nDeshalb entsteht eine 1:n-Beziehung."
+                      "\n\nCREATE TABLE schueler (\n  id INTEGER PRIMARY KEY,\n  vorname TEXT NOT NULL,\n  nachname TEXT NOT NULL,\n  klasse_id INTEGER NOT NULL,\n  FOREIGN KEY (klasse_id)\n    REFERENCES klassen(id)\n);",
+              explain: "Die Tabelle `schueler` enthält den Fremdschlüssel `klasse_id`. Er verweist auf eine Klasse. `NOT NULL` stellt sicher, dass jeder Schüler einer Klasse zugeordnet werden muss. Mehrere Schüler können dieselbe `klasse_id` besitzen. Deshalb entsteht eine 1:n-Beziehung."
             },
             {
               type: "quiz",
@@ -5346,7 +5346,7 @@ const COURSE = {
               type: "task",
               title: "Unsere n:m-Beziehung erstellen",
               level: "Mittel",
-              text: "Arbeite in der online SQL IDE: `https://paulmassmann.github.io/sql-playground/`. \n\nImportiere die Datenbank `lehrer_faecher_beziehung.sqlite`, welche du im Ordner `**datenbanken**` findest. \n\nErstelle die zusätzliche Tabelle `lehrer_faecher`.\n\nSie soll folgende Attribute besitzen:\n\n- `lehrer_id`: INTEGER, Fremdschlüssel auf `lehrer.id`\n- `fach_id`: INTEGER, Fremdschlüssel auf `faecher.id`\n\nVerwende beide Attribute gemeinsam als Primärschlüssel.\n\nDie Tabellen `lehrer` und `faecher` existieren bereits.",
+              text: "Arbeite in der SQL-IDE (https://paulmassmann.github.io/sql-playground/).\n\nImportiere die Datenbank `lehrer_faecher_beziehung.sqlite` aus dem Ordner **`Datenbanken`**.\n\nErstelle die zusätzliche Tabelle `lehrer_faecher` mit folgenden Attributen:\n\n- `lehrer_id`: INTEGER, Fremdschlüssel auf `lehrer.id`\n- `fach_id`: INTEGER, Fremdschlüssel auf `faecher.id`\n\nVerwende beide Attribute gemeinsam als Primärschlüssel. Die Tabellen `lehrer` und `faecher` existieren bereits.",
               hint: "Du benötigst zwei Fremdschlüssel und einen zusammengesetzten Primärschlüssel. Dieser besteht aus beiden Attributen.",
               solution: "CREATE TABLE lehrer_faecher (\n  lehrer_id INTEGER,\n  fach_id INTEGER,\n  PRIMARY KEY (lehrer_id, fach_id),\n  FOREIGN KEY (lehrer_id)\n    REFERENCES lehrer(id),\n  FOREIGN KEY (fach_id)\n    REFERENCES faecher(id)\n);",
               explain: "Die Tabelle verbindet Lehrer und Fächer. Der zusammengesetzte Primärschlüssel sorgt dafür, dass dieselbe Kombination aus Lehrer und Fach nicht mehrfach gespeichert werden kann."
@@ -5381,7 +5381,7 @@ const COURSE = {
               text: "Füge in `lehrer_faecher` die zwei folgenden Zuordnungen ein.\n\nVerwende dafür den Befehl `INSERT INTO`.\n\n- Frau Johanna Beck unterrichtet Englisch.\n- Herr Luca Roth unterrichtet Physik.",
               hint: "Verwende `INSERT INTO lehrer_faecher (lehrer_id, fach_id) VALUES (...);`. \n\nDu findest die den Lehrern und Fächern entsprechenden `ids` in den Tabellen `lehrer` und `faecher`.",
               solution: "INSERT INTO lehrer_faecher (lehrer_id, fach_id)\nVALUES (1, 3);\n\nINSERT INTO lehrer_faecher (lehrer_id, fach_id)\nVALUES (2, 4);",
-              explain: "Frau Johanna Beck `(id = 1)` unterrichtet Englisch `(id = 3)`, also: `VALUES(1, 3)`. \n\n Herr Luca Roth `(id = 2)` unterrichtet Physik `(id = 4)`, also: `VALUES(1, 4)`."
+              explain: "Frau Johanna Beck (`id = 1`) unterrichtet Englisch (`id = 3`), also lautet die Zuordnung `VALUES (1, 3)`.\n\nHerr Luca Roth (`id = 2`) unterrichtet Physik (`id = 4`), also lautet sie `VALUES (2, 4)`."
             },
             {
               type: "summary",
@@ -5419,7 +5419,7 @@ const COURSE = {
               type: "syntax",
               title: "JOIN: Grundstruktur",
               text: "Mit `JOIN` werden nur Datensätze ausgegeben, bei denen die Verknüpfungsbedingung erfüllt ist.",
-              code: "SELECT tabelle1.attribut1, tabelle2.attribut1,\nFROM tabelle1\nJOIN tabelle2\nON tabelle1.fremdschluessel = tabelle2.primaerschluessel;",
+              code: "SELECT tabelle1.attribut1, tabelle2.attribut1\nFROM tabelle1\nJOIN tabelle2\nON tabelle1.fremdschluessel = tabelle2.primaerschluessel;",
               note: "**Aufbau:**\n\n- `SELECT`: Legt fest, welche Informationen ausgegeben werden.\n- `FROM`: Gibt die erste Tabelle an.\n- `JOIN`: Verknüpft eine weitere Tabelle.\n- `ON`: Legt fest, über welche Attribute die Tabellen verbunden werden."
             },
             {
@@ -5456,9 +5456,9 @@ const COURSE = {
               type: "task",
               title: "Schüler und Schülerausweis gemeinsam anzeigen",
               level: "Mittel",
-              text: "**Ziel:** Wir möchten die zwei Tabellen `schueler` und `schuelerausweise` miteinander verknüpfen." +
-                      "\n\n**Material:** Nutze die **online SQL IDE** (`https://paulmassmann.github.io/sql-playground/`) und importiere die DB `schule.sql` aus dem Ordner `**datenbanken**` " +
-                      "\n\n**Aufgabe:** Zeige die Attribute `vorname` und `nachname` aus der Tabelle `**schueler**` mit der entsprechenden `ausweisnummer` aus der Tabelle `**schuelerausweise**` an.",
+              text: "**Ziel:** Verknüpfe die Tabellen `schueler` und `schuelerausweise`." +
+                      "\n\n**Material:** Arbeite in der SQL-IDE (https://paulmassmann.github.io/sql-playground/) und importiere die Datenbank `schule.sqlite` aus dem Ordner **`Datenbanken`**." +
+                      "\n\n**Aufgabe:** Zeige die Attribute `vorname` und `nachname` aus der Tabelle `schueler` zusammen mit der zugehörigen `ausweisnummer` aus der Tabelle `schuelerausweise` an.",
               hint: "Verwende `JOIN` und verknüpfe `schuelerausweise.schueler_id` mit `schueler.id`.",
               solution: "SELECT schueler.vorname, schueler.nachname, schuelerausweise.ausweisnummer\n" +
                       "FROM schuelerausweise\n" +
@@ -5500,7 +5500,7 @@ const COURSE = {
               points: [
                 "**Beziehungen:** Verbinden zusammengehörige Datensätze aus unterschiedlichen Tabellen.",
                 "**Beziehungstypen:**",
-                "**1:1:** Ein Datensatz ist genau einem anderen Datensatz zugeordnet.",
+                "**1:1:** Jeder Datensatz ist höchstens einem Datensatz der anderen Tabelle zugeordnet; ob die Zuordnung verpflichtend ist, hängt vom Modell ab.",
                 "**1:n:** Ein Datensatz kann mehreren Datensätzen zugeordnet sein.",
                 "**n:m:** Mehrere Datensätze können mehreren anderen Datensätzen zugeordnet sein."
               ]
@@ -5994,9 +5994,9 @@ const COURSE = {
               title: "Eine große Tabelle aufteilen",
               level: "Mittel",
               text: "**Ziel:** Wir möchten die Datenbank eines Onlineshops verbessern.\n\n" +
-                      "**Material:** Importiere die Datenbank `onlineshop.sqlite` aus dem Ordner `**datenbanken**`. Arbeite in der online SQL IDE: `https://paulmassmann.github.io/sql-playground/`" +
-                    "**Aufgabe:** In der Datenbank existiert aktuell nur die Tabelle `bestellungen`. \n\n- Überlege dir, welche Probleme durch diese große Tabelle entstehen können. \n\n- Überlege dir, wie man die Tabelle in Themenbereiche unterteilen kann, sodass die gefundenen Probleme nicht mehr entsehen können. \n\n- Erstelle passende Tabellen, welche die große Tabelle in kleinere Tabellen zerlegen. Denke auch daran, Beziehungen zwischen den einzelnen Tabellen zu implementieren.",
-              hint: "Drei Tabellen wie `kunden`, `produkte` und `kaufvorgaenge` lösen das Problem redundanter Daten und entstehenden Anomalien.",
+                      "**Material:** Importiere die Datenbank `onlineshop.sqlite` aus dem Ordner **`Datenbanken`**. Arbeite in der SQL-IDE (https://paulmassmann.github.io/sql-playground/).\n\n" +
+                      "**Aufgabe:** In der Datenbank existiert aktuell nur die Tabelle `bestellungen`.\n\n- Überlege dir, welche Probleme durch diese große Tabelle entstehen können.\n\n- Überlege dir, wie sich die Tabelle in Themenbereiche aufteilen lässt, damit diese Probleme vermieden werden.\n\n- Erstelle passende Tabellen, die die große Tabelle aufteilen. Denke auch daran, Beziehungen zwischen den Tabellen zu definieren.",
+              hint: "Drei Tabellen wie `kunden`, `produkte` und `kaufvorgaenge` können redundante Daten und daraus entstehende Anomalien vermeiden.",
               solution: "-- Kundentabelle\n" +
                       "CREATE TABLE kunden (\n" +
                       "    kunden_id INTEGER PRIMARY KEY,\n" +
@@ -6016,7 +6016,7 @@ const COURSE = {
                       "    kaufvorgang_id INTEGER PRIMARY KEY,\n" +
                       "    kunden_id INTEGER,\n" +
                       "    produkt_id INTEGER,\n" +
-                      "    bestelldatum DATE,\n" +
+                      "    bestelldatum TEXT,\n" +
                       "\n" +
                       "    FOREIGN KEY (kunden_id) REFERENCES kunden(kunden_id),\n" +
                       "    FOREIGN KEY (produkt_id) REFERENCES produkte(produkt_id)\n" +
@@ -6385,7 +6385,7 @@ ON kunden.kunden_id = bestellungen.kunden_id;`
               title: "SQL-Spickzettel",
               points: [
                 "`CREATE TABLE`: Tabelle erstellen",
-                "`ALTER TABLE``: Tabelle verändern",
+                "`ALTER TABLE`: Tabelle verändern",
                 "`DROP TABLE`: Tabelle löschen",
                 "`INSERT INTO`: Datensatz einfügen",
                 "`SELECT`: Daten abfragen",
